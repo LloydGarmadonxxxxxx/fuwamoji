@@ -10,7 +10,7 @@
 <link rel="icon" href="favicon.svg?v=__BUILD__" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700;900&family=Mochiy+Pop+P+One&family=ZCOOL+KuaiLe&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fffafc,#141218);--grid:light-dark(#fcecf3,#1c1a22);
@@ -262,6 +262,47 @@ footer b{font-weight:800}
 .chip{font-size:14px;padding:6px 13px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* ===== round 6: cuter type + real frosted glass ===== */
+:root{--ui:"Fredoka","Zen Maru Gothic","M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+--pop:"Fredoka","Mochiy Pop P One","Zen Maru Gothic","M PLUS Rounded 1c","Hiragino Maru Gothic ProN","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+--gfill:linear-gradient(180deg,light-dark(rgba(255,255,255,.62),rgba(255,255,255,.14)),light-dark(rgba(255,226,238,.34),rgba(255,180,210,.06)));
+--gring:0 0 0 .5px light-dark(rgba(225,130,170,.28),rgba(255,255,255,.12));
+--gin:inset 0 1.5px 0 light-dark(rgba(255,255,255,.95),rgba(255,255,255,.18)),inset 0 -2px 6px light-dark(rgba(255,170,205,.22),rgba(0,0,0,.2));
+--gsh:var(--gring),0 2px 6px light-dark(rgba(220,110,155,.10),rgba(0,0,0,.3)),0 10px 24px light-dark(rgba(240,140,185,.16),rgba(0,0,0,.35));
+--gsh2:var(--gring),0 4px 10px light-dark(rgba(220,110,155,.14),rgba(0,0,0,.3)),0 16px 34px light-dark(rgba(240,140,185,.26),rgba(0,0,0,.45))}
+html:lang(zh){--ui:"Fredoka","ZCOOL KuaiLe","PingFang SC","Microsoft YaHei","Zen Maru Gothic",system-ui,sans-serif;--pop:"Fredoka","ZCOOL KuaiLe","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+body{font-family:var(--ui);font-weight:500;
+background:radial-gradient(520px 420px at 6% 8%,light-dark(rgba(255,182,212,.55),rgba(140,60,100,.3)),transparent 70%),
+radial-gradient(560px 460px at 96% 2%,light-dark(rgba(255,214,200,.5),rgba(130,70,90,.25)),transparent 70%),
+radial-gradient(640px 520px at 80% 70%,light-dark(rgba(255,196,224,.45),rgba(120,50,90,.25)),transparent 72%),
+radial-gradient(600px 520px at 12% 88%,light-dark(rgba(255,220,236,.55),rgba(110,50,85,.22)),transparent 72%),
+linear-gradient(var(--grid) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/28px 28px,var(--bg);
+background-attachment:fixed,fixed,fixed,fixed,scroll,scroll,scroll}
+h1,h2,.eye,.count,.lbl,.gb,.chip,.lang button,.seg button,select,.mk{font-family:var(--pop)}
+h1,h2,.eye,.count,.lbl,.gb,.chip,.lang button,.seg button,select,.mk{font-weight:600;font-synthesis:none}
+h1{letter-spacing:0}
+.lead,.lab{font-family:var(--ui)}
+.feat,.panel{background:light-dark(rgba(255,255,255,.52),rgba(31,28,37,.6));-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%)}
+.gb,.chip,select,.stat{background:var(--gfill);border:1px solid light-dark(rgba(255,255,255,.85),rgba(255,255,255,.16));
+-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);box-shadow:var(--gin),var(--gsh);
+transition:transform .45s var(--spring),box-shadow .3s,background .3s,filter .2s}
+.gb::before,.chip::before{inset:1px 3px 55% 3px;background:linear-gradient(180deg,light-dark(rgba(255,255,255,.85),rgba(255,255,255,.14)),transparent);opacity:1}
+.gb:hover,.chip:hover{box-shadow:var(--gin),var(--gsh2)}
+.gb:active,.chip:active,select:active,.lang button:active{transform:scale(.93);filter:brightness(.97)}
+select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23d77aa2' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 15px center/12px 8px,var(--gfill)}
+.gb.pri{background:linear-gradient(180deg,light-dark(rgba(250,170,202,.88),rgba(232,145,180,.8)),light-dark(rgba(236,120,163,.86),rgba(201,101,144,.8)));color:#fff;border:1px solid rgba(255,255,255,.55);
+box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -2px 6px rgba(200,70,120,.25),0 0 0 .5px rgba(220,100,150,.3),0 4px 10px rgba(220,100,150,.2),0 12px 28px rgba(240,120,170,.32)}
+.gb.pri::before{background:linear-gradient(180deg,rgba(255,255,255,.55),transparent)}
+.chip.on{background:linear-gradient(180deg,light-dark(rgba(255,236,244,.8),rgba(190,90,130,.5)),light-dark(rgba(252,200,222,.6),rgba(150,60,100,.4)));color:var(--oni);
+border-color:light-dark(rgba(255,255,255,.95),rgba(240,160,195,.35));box-shadow:var(--gin),0 0 0 .5px rgba(225,120,165,.4),0 8px 20px light-dark(rgba(240,140,185,.3),rgba(0,0,0,.35))}
+.lang,.seg{background:light-dark(rgba(255,255,255,.4),rgba(255,255,255,.07));border:1px solid light-dark(rgba(255,255,255,.85),rgba(255,255,255,.14));
+-webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%);box-shadow:inset 0 1px 3px light-dark(rgba(220,120,160,.12),rgba(0,0,0,.3)),var(--gsh)}
+.lang button{transition:transform .4s var(--spring),background .25s,color .25s}
+.lang button[aria-pressed=true],.seg i{background:var(--gfill);border:1px solid light-dark(rgba(255,255,255,.9),rgba(255,255,255,.18));box-shadow:var(--gin),0 0 0 .5px rgba(225,130,170,.25),0 3px 10px light-dark(rgba(220,110,155,.18),rgba(0,0,0,.4));color:var(--oni)}
+input,textarea{background:light-dark(rgba(255,255,255,.5),rgba(20,18,26,.6));border:1px solid light-dark(rgba(255,255,255,.9),rgba(255,255,255,.12));
+-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);box-shadow:inset 0 1px 3px light-dark(rgba(220,120,160,.12),rgba(0,0,0,.3)),0 0 0 .5px light-dark(rgba(225,130,170,.2),transparent)}
+input:focus,textarea:focus{background:light-dark(rgba(255,255,255,.78),rgba(20,18,26,.8));box-shadow:0 0 0 4px light-dark(rgba(246,170,200,.35),rgba(187,106,142,.35))}
 </style>
 </head>
 <body>
