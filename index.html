@@ -508,7 +508,11 @@ html{scrollbar-color:#f2a9c6 transparent}
 .hero .lead{word-break:auto-phrase;text-wrap:pretty}
 /* Animated video background (Lloyd's own clip) */
 body{background:transparent!important}
-.bgv{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;object-fit:cover;object-position:center 30%;z-index:-2;pointer-events:none;background:#f4f1f2 url(bg/poster.jpg) center 30%/cover no-repeat}
+.bgv{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:-2;pointer-events:none;overflow:hidden;background:#f4f1f2 url(bg/poster.jpg) center 30%/cover no-repeat}
+.bgv video{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+/* phones and tablets: an animated picture instead of <video>, because many phone browsers (UC, Quark, QQ, WeChat, some built-in ones) pull a <video> out and play it over the whole page */
+.bgv.pic{background:#f4f1f2 url(bg/poster_m.jpg) center/cover no-repeat}
+.bgv.pic.on{background-image:url(bg/bg_m.webp),url(bg/poster_m.jpg)}
 body::before{background:linear-gradient(180deg,rgba(255,250,252,.52) 0%,rgba(255,246,250,.6) 45%,rgba(255,248,251,.72) 100%)!important;z-index:-1!important}
 @media(prefers-reduced-motion:reduce){.bgv{display:none}html{background:#f4f1f2 url(bg/poster.jpg) center 30%/cover fixed no-repeat}}
 /* Meng signature band: fully visible */
@@ -521,8 +525,14 @@ body::before{background:linear-gradient(180deg,rgba(255,250,252,.52) 0%,rgba(255
 </style>
 </head>
 <body>
-<video class="bgv" src="bg/bg.mp4" poster="bg/poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
-<script>(function(){var v=document.querySelector(".bgv");if(!v)return;var r=matchMedia("(prefers-reduced-motion: reduce)");function s(){if(r.matches||document.hidden){v.pause()}else{var p=v.play();p&&p.catch(function(){})}}r.addEventListener&&r.addEventListener("change",s);document.addEventListener("visibilitychange",s);s()})();</script>
+<div class="bgv" aria-hidden="true"></div>
+<script>(function(){var b=document.querySelector(".bgv");if(!b)return;var r=matchMedia("(prefers-reduced-motion: reduce)");
+/* only a real computer with a mouse gets the <video>; everything touch gets the animated picture */
+var desk=matchMedia("(hover: hover) and (pointer: fine)").matches&&!/Android|iPhone|iPad|iPod|Mobile|MicroMessenger|UCBrowser|Quark|MQQBrowser|HuaweiBrowser|MiuiBrowser|VivoBrowser|HeyTapBrowser/i.test(navigator.userAgent);
+if(!desk){b.className="bgv pic";if(!r.matches)b.className="bgv pic on";return}
+var v=document.createElement("video");v.src="bg/bg.mp4";v.poster="bg/poster.jpg";v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.preload="auto";
+v.setAttribute("muted","");v.setAttribute("playsinline","");v.setAttribute("tabindex","-1");v.setAttribute("disablepictureinpicture","");b.appendChild(v);
+function s(){if(r.matches||document.hidden){v.pause()}else{var p=v.play();p&&p.catch(function(){})}}r.addEventListener&&r.addEventListener("change",s);document.addEventListener("visibilitychange",s);s()})();</script>
 <header class="hero">
  <div class="spk" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i></div>
  <div class="hin">
