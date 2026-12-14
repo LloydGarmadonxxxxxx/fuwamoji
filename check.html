@@ -8,7 +8,7 @@ body{margin:0;font:12px/1.3 sans-serif;background:#fff}
 .c{border:1px solid #ddd;padding:4px 6px;overflow:hidden}
 .c b{color:#c33}
 #out{white-space:pre-wrap;font:11px monospace}
-.sp{display:inline-block;width:var(--sp)}
+.sp,.bx{display:inline-block;width:var(--sp);text-align:center}.bx{width:var(--bw);overflow:visible}
 </style>
 <div id="g"></div><pre id="out"></pre>
 <script>
@@ -24,7 +24,8 @@ m[1].split('\n').forEach((line,i)=>{line=line.replace(/[ \t\r]+$/,'');
  if(multi){if(line==='~~')flush();else{if(!buf.length)start=ln0+i;buf.push(line)}}});flush()}
 const loc=s=>s.replace(/\[\[([^\]]*)\]\]/g,(_,x)=>x.split('|')[0]);
 const SP=q.get('sp');if(SP)document.documentElement.style.setProperty('--sp',SP+'em');
-const esc0=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));const esc=s=>SP?esc0(s).replace(/ /g,'<span class="sp"> </span>'):esc0(s);
+const esc0=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));const BW=q.get('bw');if(BW)document.documentElement.style.setProperty('--bw',BW+'em');
+const esc=s=>{let t=esc0(s);if(SP)t=t.replace(/ /g,'<span class="sp"> </span>');if(BW)t=t.replace(/[\u2800-\u28ff]/g,c=>'<span class="bx">'+c+'</span>');return t};
 const box=document.createElement('pre');box.className='art';box.style.cssText='position:absolute;left:0;top:0;visibility:hidden';document.body.append(box);
 const res=[];const mb=document.createElement('pre');mb.className='art';mb.style.cssText='position:absolute;visibility:hidden;display:inline-block';document.body.append(mb);const mw=t=>{mb.innerHTML=esc(t);return mb.getBoundingClientRect().width};
 for(const [k,o] of out.entries()){
