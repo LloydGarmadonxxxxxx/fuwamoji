@@ -2,9 +2,9 @@
 <style>
 body{margin:0;font:12px/1.3 sans-serif;background:#fff}
 :root{--art:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic","Meiryo","Apple Symbols","Segoe UI Symbol",sans-serif}
-.art{font-family:var(--art);font-weight:400;letter-spacing:0;white-space:pre;margin:0;font-size:15px}
+.art{font-family:var(--art);font-weight:400;letter-spacing:0;white-space:pre;margin:0;font-size:var(--fs,14px)}
 .ln{display:block;height:1.5em;line-height:1.5em;white-space:pre}
-#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:6px;padding:6px}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cw,260px),1fr));gap:6px;padding:6px}
 .c{border:1px solid #ddd;padding:4px 6px;overflow:hidden}
 .c b{color:#c33}
 #out{white-space:pre-wrap;font:11px monospace}
@@ -12,7 +12,7 @@ body{margin:0;font:12px/1.3 sans-serif;background:#fff}
 <div id="g"></div><pre id="out"></pre>
 <script>
 (async()=>{
-const q=new URLSearchParams(location.search),P=+(q.get('p')||0),N=+(q.get('n')||24),TH=+(q.get('th')||1),only=q.get('src');
+const q=new URLSearchParams(location.search);if(q.get('cw'))document.documentElement.style.setProperty('--cw',q.get('cw')+'px');if(q.get('fs'))document.documentElement.style.setProperty('--fs',q.get('fs')+'px');const P=+(q.get('p')||0),N=+(q.get('n')||24),TH=+(q.get('th')||1),only=q.get('src');
 const h=await (await fetch('index.html?x='+Date.now())).text();
 const out=[];
 for(const id of ['data','sozai']){const m=h.match(new RegExp('<script type="text/plain" id="'+id+'">([\\s\\S]*?)</'+'script>'));if(!m)continue;
@@ -21,19 +21,20 @@ const flush=()=>{if(multi){while(buf.length&&!buf[0].trim())buf.shift();while(bu
 m[1].split('\n').forEach((line,i)=>{line=line.replace(/[ \t\r]+$/,'');
  if(line.startsWith('@')){flush();const p=line.slice(1).split(' ');multi=p[0]==='art'||p[0]==='txt2';t=p[0];g=p[1];return}
  if(multi){if(line==='~~')flush();else{if(!buf.length)start=ln0+i;buf.push(line)}}});flush()}
+const loc=s=>s.replace(/\[\[([^\]]*)\]\]/g,(_,x)=>x.split('|')[0]);
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const box=document.createElement('pre');box.className='art';box.style.cssText='position:absolute;left:0;top:0;visibility:hidden';document.body.append(box);
 const res=[];
 for(const [k,o] of out.entries()){
- const L=o.s.split('\n');box.innerHTML=L.map(l=>`<span class="ln">${esc(l)||' '}</span>`).join('');
+ o.s=loc(o.s);const L=o.s.split('\n');box.innerHTML=L.map(l=>`<span class="ln">${esc(l)||' '}</span>`).join('');
  const em=15,cs=[];
  [...box.children].forEach((sp,i)=>{const l=L[i];if(!l.trim()||/^\[\[/.test(l.trim())||l.includes('{}'))return;const tn=sp.firstChild;const a=l.length-l.replace(/^[\s　⠀]+/,'').length;
   const r=document.createRange();r.setStart(tn,a);r.setEnd(tn,l.length);const b=r.getBoundingClientRect();cs.push((b.left+b.right)/2)});
- if(cs.length<2)continue;const sorted=[...cs].sort((a,b)=>a-b),med=sorted[sorted.length>>1];
+ if(cs.length<2){res.push({k,o,dev:0,w:0});continue}const sorted=[...cs].sort((a,b)=>a-b),med=sorted[sorted.length>>1];
  const dev=Math.max(...cs.map(c=>Math.abs(c-med)))/em;
  res.push({k,o,dev,w:box.scrollWidth});
 }
-let r=res.filter(x=>x.dev>=TH&&(!only||x.o.src===only)).sort((a,b)=>b.dev-a.dev);
+let r=res.filter(x=>x.dev>=TH&&(!only||x.o.src===only));if(q.get('sort')!=='0')r.sort((a,b)=>b.dev-a.dev);
 document.title='check '+r.length;
 $=s=>document.querySelector(s);
 $('#out').textContent='flagged '+r.length+' of '+res.length+'\n'+r.map(x=>x.k+' '+x.o.src+' L'+x.o.line+' '+x.o.t+' '+x.o.g+' dev='+x.dev.toFixed(2)).join('\n');
