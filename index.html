@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fuwamoji ふわもじ</title>
+<meta name="claude:search" content="Fuwamoji is a cute kaomoji and text-decoration material site. Tap any card to copy a kaomoji, sparkle decoration, divider line or multi-line ASCII art, filter by kind and mood, save favourites and see copy history. Soft pink and pale blue pastel look with rounded white cards and glassy buttons, like a Japanese kawaii emoticon library.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f9f8fa,#141218);--grid:light-dark(#efedf3,#1c1a22);
+--card:light-dark(#fff,#1f1c25);--line:light-dark(#ebe5ee,#2f2a36);
+--ink:light-dark(#41434e,#efebf4);--sub:light-dark(#956f86,#d9afc8);--mut:light-dark(#8a7f8c,#a89fb0);
+--pk:light-dark(#eee0e9,#3a2f3a);--on:light-dark(#d8e3ff,#2a3658);--onl:light-dark(#c3d3f2,#46598c);--oni:light-dark(#364e79,#d5e1ff);
+--hov:light-dark(#fafbff,#232837);--hovl:light-dark(#b5cceb,#6a86bb);
+--h1:light-dark(#f8e5ed,#2a1e29);--h2:light-dark(#f9f2f6,#1f1b25);--h3:light-dark(#edf2f9,#1a2131);
+--glass:light-dark(rgba(255,255,255,.62),rgba(40,36,48,.55));--glassl:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.1));
+--pu:light-dark(#8562a7,#b293d6);--hrt:light-dark(#d4729f,#ee9cc4);
+--sh:light-dark(0 1px 2px rgba(90,60,110,.05),0 8px 24px rgba(0,0,0,.35)),light-dark(0 8px 24px rgba(120,90,140,.08),0 1px 0 rgba(255,255,255,.03));
+--spring:cubic-bezier(.34,1.56,.64,1);
+--ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Hiragino Sans","Helvetica Neue","Microsoft YaHei",system-ui,sans-serif;
+--km:-apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC","Noto Sans JP","Noto Sans SC","Segoe UI Symbol","Microsoft YaHei",system-ui,sans-serif;
+--rd:"M PLUS Rounded 1c",var(--ui)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ui);overflow-x:clip;-webkit-font-smoothing:antialiased;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+pre{margin:0;font-family:var(--km);white-space:pre}
+button,select,input{font:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent}
+
+/* glass buttons, Apple-like */
+.gb{appearance:none;border:.5px solid var(--glassl);background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+border-radius:999px;min-height:44px;padding:10px 20px;font-weight:600;font-size:15px;letter-spacing:-.01em;cursor:pointer;
+box-shadow:0 1px 1px rgba(0,0,0,.04),0 4px 14px light-dark(rgba(110,80,140,.12),rgba(0,0,0,.4)),inset 0 1px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.08));
+transition:transform .45s var(--spring),box-shadow .3s,background .3s,color .3s}
+.gb:hover{transform:translateY(-1px)}
+.gb:active{transform:scale(.95);transition-duration:.12s}
+.gb:focus-visible,.chip:focus-visible,.seg button:focus-visible,select:focus-visible{outline:3px solid var(--hovl);outline-offset:2px}
+.gb.pri{background:linear-gradient(180deg,light-dark(#9575b8,#a585cc),light-dark(#7d5a9f,#8a68b0));color:#fff;border-color:rgba(255,255,255,.25);
+box-shadow:0 1px 2px rgba(60,30,90,.2),0 6px 18px rgba(133,98,167,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+
+.hero{background:linear-gradient(115deg,var(--h1),var(--h2) 50%,var(--h3));border-bottom:1px solid var(--line)}
+.hin{max-width:1180px;margin:auto;padding:48px 20px 44px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center}
+.eye{color:var(--sub);font:800 15px/1 var(--rd);letter-spacing:.04em;margin:0 0 10px}
+h1{font:800 clamp(40px,7.5vw,60px)/1.02 var(--rd);margin:0 0 14px;letter-spacing:-.01em}
+h1 span{color:var(--sub)}
+.lead{color:var(--mut);margin:0 0 20px;max-width:28em;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stat{padding:7px 15px;font-size:14px;color:var(--mut);min-height:0;cursor:default;font-weight:500}
+.stat:hover,.stat:active{transform:none}
+.stat b{color:var(--ink);font-weight:700}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--sh);padding:18px 18px 16px;display:grid;gap:10px}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.feat h2{font:800 15px/1.2 var(--rd);color:var(--sub);margin:0}
+.fdate{font-size:13px;color:var(--mut)}
+#feat{min-height:190px;display:grid;place-items:center;overflow-x:auto;scrollbar-width:none}
+#feat pre{font-size:18px;line-height:1.45}
+.fbtns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+
+main{max-width:1180px;margin:auto;padding:24px 16px 110px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--sh);display:grid;gap:16px}
+.row2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
+.field{position:relative}
+.field svg{position:absolute;left:15px;top:50%;width:18px;height:18px;transform:translateY(-50%);stroke:var(--mut);fill:none;stroke-width:2}
+input{width:100%;font-size:16px;min-height:46px;border-radius:14px;border:1px solid var(--line);background:light-dark(#f6f4f8,#18161d);padding:10px 16px;outline:none;transition:box-shadow .25s,border-color .25s,background .25s}
+.field input{padding-left:42px}
+input:focus{border-color:var(--hovl);background:var(--card);box-shadow:0 0 0 4px light-dark(rgba(181,204,235,.45),rgba(106,134,187,.35))}
+.lbl{font-size:13px;color:var(--mut);font-weight:600;margin:0 0 8px}
+.wl{display:flex;align-items:center;gap:10px}
+.wl .lbl{margin:0;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;font-size:15px;min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid var(--pk);background:var(--card);color:var(--mut);cursor:pointer;font-weight:500;
+transition:transform .45s var(--spring),background .25s,border-color .25s,color .25s,box-shadow .25s}
+.chip:hover{border-color:var(--hovl);color:var(--ink)}
+.chip:active{transform:scale(.94);transition-duration:.1s}
+.chip.on{background:var(--on);border-color:var(--onl);color:var(--oni);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 8px light-dark(rgba(54,78,121,.12),rgba(0,0,0,.3))}
+
+.seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:4px;border-radius:999px;margin:26px 0 0;max-width:100%;
+background:light-dark(rgba(118,118,128,.1),rgba(118,118,128,.22));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--card);box-shadow:0 3px 8px rgba(0,0,0,.1),0 1px 1px rgba(0,0,0,.05),inset 0 0 0 .5px rgba(0,0,0,.04);
+transition:transform .5s var(--spring),width .5s var(--spring)}
+.seg button{position:relative;z-index:1;appearance:none;border:0;background:none;min-height:38px;padding:6px 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mut);cursor:pointer;white-space:nowrap;transition:color .25s}
+.seg button[aria-selected=true]{color:var(--ink)}
+.seg b{font-weight:600;color:var(--sub);margin-left:2px}
+
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 14px;flex-wrap:wrap}
+.count{font:800 24px/1.2 var(--rd);margin:0}
+.count small{font:600 14px var(--ui);color:var(--mut);margin-left:6px}
+.sort{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px}
+select{appearance:none;font-size:15px;font-weight:600;min-height:40px;border-radius:999px;border:1px solid var(--pk);padding:6px 38px 6px 16px;cursor:pointer;
+background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23956f86' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px}
+.clear{min-height:40px;padding:6px 16px;font-size:14px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;grid-auto-flow:dense}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;min-height:132px;padding:40px 12px 34px;display:grid;place-items:center;cursor:pointer;box-shadow:var(--sh);
+transition:transform .5s var(--spring),background .25s,border-color .25s,box-shadow .3s;outline:none}
+.card.w{grid-column:span 2}
+.card.ml{min-height:210px;padding:46px 16px 38px}
+.card:hover{background:var(--hov);border-color:var(--hovl);transform:translateY(-2px)}
+.card:active{transform:scale(.97);transition-duration:.12s}
+.card:focus-visible{border-color:var(--hovl);box-shadow:0 0 0 4px light-dark(rgba(181,204,235,.5),rgba(106,134,187,.4))}
+.card pre{font-size:19px;line-height:1.35;overflow-x:auto;max-width:100%;scrollbar-width:none;padding:2px}
+.card.t-short pre{font-size:23px}
+.card.ml pre{font-size:15px;line-height:1.5}
+.heart{position:absolute;top:9px;right:9px;width:36px;height:36px;padding:0;min-height:0;display:grid;place-items:center;color:var(--hrt)}
+.heart::after{content:"";position:absolute;inset:-5px}
+.heart svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .45s var(--spring)}
+.heart.on svg{fill:currentColor}
+.heart.pop svg{animation:pop .5s var(--spring)}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.lab{position:absolute;left:14px;bottom:11px;font-size:12px;color:var(--mut);pointer-events:none}
+.ok{position:absolute;top:13px;left:13px;font-size:12px;font-weight:700;color:var(--oni);background:var(--on);border-radius:999px;padding:3px 10px;opacity:0;transform:translateY(-4px) scale(.9);transition:opacity .25s,transform .45s var(--spring);pointer-events:none}
+.card.done .ok{opacity:1;transform:none}
+.adder{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;background:var(--card);border:1px dashed var(--onl);border-radius:22px;padding:14px}
+.adder p{grid-column:1/-1;margin:0;font-size:14px;color:var(--mut)}
+textarea{width:100%;font:16px/1.45 var(--km);color:inherit;min-height:84px;resize:vertical;border-radius:14px;border:1px solid var(--line);background:light-dark(#f6f4f8,#18161d);padding:10px 14px;outline:none;transition:box-shadow .25s,border-color .25s}
+textarea:focus{border-color:var(--hovl);background:var(--card);box-shadow:0 0 0 4px light-dark(rgba(181,204,235,.45),rgba(106,134,187,.35))}
+.del{font-size:18px;font-weight:500;color:var(--mut)}
+.empty{grid-column:1/-1;text-align:center;padding:56px 16px;color:var(--mut);background:var(--card);border:1px dashed var(--pk);border-radius:22px}
+.empty pre{font-size:22px;color:var(--ink);margin-bottom:10px}
+
+.fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:6px;opacity:0;pointer-events:none;transform:translateY(16px) scale(.9)}
+.fab.show{opacity:1;pointer-events:auto;transform:none}
+.fab svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.2}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:9;transform:translate(-50%,24px) scale(.92);opacity:0;pointer-events:none;
+padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;color:#fff;background:rgba(40,32,50,.72);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+box-shadow:0 10px 30px rgba(0,0,0,.2);transition:opacity .25s,transform .5s var(--spring);white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:0 16px 40px}
+footer b{font:800 15px var(--rd);color:var(--sub)}
+
+@media(max-width:760px){
+.hin{grid-template-columns:minmax(0,1fr);padding:30px 16px 26px;gap:22px}
+.lead{font-size:16px;margin-bottom:16px}
+.row2{grid-template-columns:minmax(0,1fr)}
+.panel{padding:16px;border-radius:22px}
+.seg{display:grid;width:100%}
+.seg button{padding:6px 8px;font-size:13px}
+}
+@media(max-width:430px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{border-radius:20px;min-height:118px}
+.card pre{font-size:17px}.card.t-short pre{font-size:21px}.card.ml pre{font-size:14px}
+.chip{font-size:14px;padding:6px 13px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="hin">
+  <div>
+   <p class="eye">ふわもじ ୨୧ 软乎乎的颜文字</p>
+   <h1>Fuwamoji <span>♡</span></h1>
+   <p class="lead">一整间可爱颜文字和小装饰的素材屋。点一下卡片就复制好了，喜欢的点 ♡ 收起来。</p>
+   <div class="stats">
+    <span class="gb stat">素材 <b id="sTotal">0</b> 个</span>
+    <span class="gb stat">已收藏 <b id="sFav">0</b></span>
+    <span class="gb stat">复制过 <b id="sHist">0</b></span>
+   </div>
+  </div>
+  <section class="feat" aria-label="今日份颜文字">
+   <div class="fhead"><h2>今日份的一只 ⋆˚✿</h2><span class="fdate" id="fdate"></span></div>
+   <div id="feat"><pre></pre></div>
+   <div class="fbtns">
+    <button class="gb" id="featNext" type="button">换一只</button>
+    <button class="gb pri" id="featCopy" type="button">复制这只</button>
+   </div>
+  </section>
+ </div>
+</header>
+
+<main>
+ <section class="panel" id="panel" aria-label="筛选">
+  <div class="row2">
+   <label class="field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="搜一搜：猫猫、爱心、晚安、星星…" autocomplete="off"></label>
+   <label class="wl"><span class="lbl">装饰字</span><input id="word" type="text" maxlength="24" placeholder="输入你的字" autocomplete="off"></label>
+  </div>
+  <div><p class="lbl">种类</p><div class="chips" id="types"></div></div>
+  <div><p class="lbl">主题</p><div class="chips" id="tags"></div></div>
+ </section>
+
+ <div class="seg" id="seg" role="tablist">
+  <i aria-hidden="true"></i>
+  <button type="button" role="tab" data-view="all" aria-selected="true">全部素材</button>
+  <button type="button" role="tab" data-view="fav" aria-selected="false">♡ 收藏 <b id="nFav">0</b></button>
+  <button type="button" role="tab" data-view="hist" aria-selected="false">复制记录 <b id="nHist">0</b></button>
+  <button type="button" role="tab" data-view="mine" aria-selected="false">＋ 我收的 <b id="nMine">0</b></button>
+ </div>
+
+ <div class="bar">
+  <p class="count"><span id="count">0</span> 个素材<small id="hint">点卡片就能复制</small></p>
+  <div class="sort">
+   <button class="gb clear" id="clear" type="button" hidden>清空记录</button>
+   <label for="sort">排序</label>
+   <select id="sort">
+    <option value="rec">推荐顺序</option>
+    <option value="rand">随机打乱</option>
+    <option value="short">短的在前</option>
+    <option value="long">长的在前</option>
+   </select>
+  </div>
+ </div>
+
+ <div class="grid" id="grid"></div>
+</main>
+
+<footer><b>Fuwamoji</b> · made by Kɪɴɢ ୨୧<br>收藏和复制记录只存在你自己的浏览器里</footer>
+
+<button class="gb pri fab" id="fab" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>搜索筛选</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="text/plain" id="data">
+@short 星星
+⋆˚✿˖°
+✧˖°
+⋆｡°✩
+✩°｡⋆
+˚₊‧✦‧₊˚
+⊹ ࣪ ˖
+✦ ⋆ ✧
+⋆⭒˚｡⋆
+☆彡
+★彡
+˚✧₊⁎
+⁎⁺˳✧༚
+✮⋆˙
+✧*。
+｡ﾟ✧
+✦˚₊
+₊✩‧₊˚
+⋆ ˚｡⋆
+⟡ ⋆ ˚
+✩ ⋆ ✩
+@short 爱心
+♡⃛
+₊˚⊹♡
+♡⸝⸝
+୨♡୧
+˗ˏˋ ♡ ˎˊ˗
+♡ ﾟ･
+⸜♡⸝
+ʚ♡ɞ
+♡︎ ⋆
+❣ ⋆
+♥︎ ♡ ♥︎
+♡⋆｡˚
+˚₊♡₊˚
+ღ ⋆
+♡ˎˊ˗
+@short 花花
+✿
+❀ ⋆
+ꕤ ⋆
+✾ ˚
+✿˖°
+❁ ⋆｡
+⚘ ˚
+✿ ⸝⸝
+❀⊹
+✽ ⋆ ✽
+✿ ♡ ✿
+⋆❀⋆
+@short 天气
+☁︎ ⋆
+☾ ⋆｡
+⋆ ☾ ˚
+☼ ˚
+☂︎ ⸝⸝
+❄︎ ˚₊
+☁︎｡⋆
+☾⋆｡°
+☀︎ ⋆
+❅ ⋆ ❆
+@short 音乐
+♪ ♫
+♬ ⋆
+♩ ♪ ♫
+⋆♪˚
+♫ ˚₊
+♪₊˚
+@short 小物件
+୨୧
+꒰ა ໒꒱
+ᐢ. .ᐢ
+⸝⸝⸝
+⌯⌲
+✉︎ ⋆
+ᯓ★
+꒦꒷
+⊹˚.
+‧₊˚
+˚ ༘ ೀ⋆｡˚
+.ᐟ.ᐟ
+✎ ⋆
+⌕ ⋆
+☕︎ ˚
+@long 分割线
+‧₊˚✩ ── ୨୧ ── ✩˚₊‧
+・。・゜☆・。・゜★・。・゜☆
+꒰ঌ ┈┈┈┈┈ ♡ ┈┈┈┈┈ ໒꒱
+✿━━━━━━ ✿ ━━━━━━✿
+˚ ₊ ‧ ✦ ‧ ₊ ˚ ₊ ‧ ✦ ‧ ₊ ˚
+︶꒦︶꒦︶꒦︶꒦︶꒦︶
+⊹₊ ˚‧︵‿₊୨୧₊‿︵‧ ˚ ₊⊹
+。゜✧・。・✧゜。・。✧゜
+❀ ⋆ ❀ ⋆ ❀ ⋆ ❀ ⋆ ❀
+♡ ━━━━━━━━━━ ♡
+⋆ ˚｡⋆୨୧˚ ✦ ˚୨୧⋆｡˚ ⋆
+₊˚ʚ ━━━━━ ♡ ━━━━━ ɞ˚₊
+‿︵‿︵ʚ˚ɞ‿︵‿︵
+✦ ── ⋆ ── ✧ ── ⋆ ── ✦
+꒷꒦꒷꒦꒷꒦꒷꒦꒷꒦꒷
+.・゜゜・ ♡ ・゜゜・.
+♪ ┈┈┈ ♫ ┈┈┈ ♪ ┈┈┈ ♫
+≻───── ⋆✩⋆ ─────≺
+⋆｡‧˚ʚ♡ɞ˚‧｡⋆
+◦•●◉✿ ✿◉●•◦
+ﾟ*☆*ﾟ ゜ﾟ*☆*ﾟ ゜ﾟ*☆*ﾟ
+━━━━━ ･ﾟ✧ ･ﾟ✧ ━━━━━
+⊱ ────── ⋅ ✯ ⋅ ────── ⊰
+˗ˏˋ ★ ˎˊ˗ ─────── ˗ˏˋ ★ ˎˊ˗
+⋆ ⋆ ⋆ ୨ ♡ ୧ ⋆ ⋆ ⋆
+✿.｡.:* ☆:**:. .:**:☆ *:.｡.✿
+@long 星空
+⋆｡ﾟ☁︎｡⋆｡ ﾟ☾ ﾟ｡⋆
+┈┈┈┈ ⋆ ☾ ⋆ ┈┈┈┈
+⋆⁺₊⋆ ☾ ⋆⁺₊⋆ ☁︎ ⋆⁺₊⋆
+✩ ⋆ ✩ ⋆ ✩ ⋆ ✩ ⋆ ✩ ⋆ ✩
+☁︎ ⋆ ☁︎ ⋆ ☁︎ ⋆ ☁︎ ⋆ ☁︎
+˚ ☽ ˚｡⋆ ✦ ⋆｡˚ ☾ ˚
+.｡*ﾟ+.*.｡ ☾ ｡.*.+ﾟ*｡.
+⋆ ˚ ｡ ⋆ ☾ ⋆ ｡ ˚ ⋆ ✧ ⋆ ˚ ｡ ⋆
+@kao 开心
+(｡•̀ᴗ-)✧
+٩(ˊᗜˋ*)و
+(๑˃ᴗ˂)ﻭ
+ヾ(≧▽≦*)o
+(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧
+o(≧∇≦o)
+(*´▽`*)
+(✿◡‿◡)
+(*^▽^*)
+ヽ(•‿•)ノ
+(っ˘▽˘)っ ♪
+٩(๑❛ᴗ❛๑)۶
+(˶ᵔ ᵕ ᵔ˶)
+⸜(｡˃ ᵕ ˂ )⸝♡
+(๑ᵔ⤙ᵔ๑)
+꒰ᐢ. .ᐢ꒱ ₊˚⊹
+(ᗒᗨᗕ)
+\(^ヮ^)/
+(≧◡≦) ♡
+(˶ˆᗜˆ˵)
+(*ˊᗜˋ*)
+ヽ(*⌒▽⌒*)ﾉ
+@kao 爱心
+(｡♥‿♥｡)
+(´∩｡• ᵕ •｡∩`) ♡
+(っ´ω`c)♡
+(*˘︶˘*).｡.:*♡
+( ˘ ³˘)♥
+(づ｡◕‿‿◕｡)づ
+(๑♡⌓♡๑)
+♡〜٩( ˃▿˂ )۶〜♡
+(灬º‿º灬)♡
+(ɔˆ ³(ˆ⌣ˆc)
+(*ﾟ∀ﾟ*)ﾉ♡
+♡＼(￣▽￣)／♡
+(っ˘з(˘⌣˘ ) ♡
+( ˶ˆ꒳ˆ˵ ) ♡
+♡(ӦｖӦ｡)
+@kao 害羞
+(⁄ ⁄•⁄ω⁄•⁄ ⁄)
+(〃▽〃)
+(*/ω＼*)
+(//▽//)
+(*ﾉωﾉ)
+( ˶>ᴗ<˶)
+(⸝⸝⸝°_°⸝⸝⸝)
+(〃ﾉωﾉ)
+(˶˃ ᵕ ˂˶)
+(*´艸`*)
+(⸝⸝ᵕᴗᵕ⸝⸝)
+(///_ ///)
+@kao 哭哭
+(｡•́︿•̀｡)
+(ಥ﹏ಥ)
+(´；ω；`)
+(╥﹏╥)
+( ˃̣̣̥⌓˂̣̣̥)
+(っ- ‸ – ς)
+(｡ŏ﹏ŏ)
+｡ﾟ(ﾟ´Д｀ﾟ)ﾟ｡
+(T▽T)
+( ´•̥̥̥ω•̥̥̥` )
+(இ﹏இ`｡)
+(ᗒᗣᗕ)՞
+@kao 生气
+(｀へ´)
+(╬ Ò﹏Ó)
+ヽ(#`Д´)ﾉ
+(｀Д´)ﾉ
+(・`ω´・)
+(҂ `з´ )
+( ╯°□°)╯ ┻━┻
+(•̀へ •́ ╮ )
+(¬_¬")
+(｀・ω・´)
+(╯‵□′)╯︵┻━┻
+(๑•̀ㅁ•́๑)
+@kao 惊讶
+(⊙_⊙)
+Σ(°△°|||)
+(°ロ°) !
+w(ﾟДﾟ)w
+(ﾟoﾟ;)
+⊙﹏⊙
+(゜o゜)
+(*°ｏ°*)
+( ⚆ _ ⚆ )
+Σ(っ °Д °;)っ
+@kao 无语
+(￣ー￣)
+( ˙-˙ )
+(¬‿¬)
+(ー_ー)!!
+(  ¯꒳¯ )
+(￣_￣)・・・
+( ´_ゝ`)
+(-_-;)・・・
+(눈_눈)
+(￣▽￣*)ゞ
+@kao 打招呼
+(｡･ω･)ﾉﾞ
+ヾ(＾∇＾)
+(＾▽＾)／
+(*・ω・)ﾉ
+( ・∀・)ﾉ
+(✿╹◡╹)ﾉ
+ヾ(•ω•`)o
+(˶ˆᗜˆ˵)ﾉ hi!
+(｡・∀・)ノ゛
+(≧▽≦)/ 早安
+(ﾉ´ヮ`)ﾉ*: ･ﾟ
+(*ˊᗜˋ*)/ 谢谢你
+@kao 晚安
+(￣o￣) . z Z
+(－_－) zzZ
+(∪｡∪)｡｡｡zzz
+( ˘ω˘ )ｽﾔｧ
+(ᴗ˳ᴗ)ᶻᶻ
+(-ω-) zzZ
+(。-ω-)zzz
+☾ (ᴗ ᴗ̥ ) .｡o
+(´-ω-`)..zzZ
+@kao 小动物
+ʕ•ᴥ•ʔ
+ʕ ᵔᴥᵔ ʔ
+ʕっ•ᴥ•ʔっ
+ʕ·͡ᴥ·ʔ
+(=^･ω･^=)
+(=①ω①=)
+ฅ^•ﻌ•^ฅ
+ᓚᘏᗢ
+/ᐠ｡ꞈ｡ᐟ\
+(ᵔᴥᵔ)
+U・ᴥ・U
+∪･ω･∪
+(・(ｪ)・)
+꒰ঌ(˵ •ﻌ• ˵)໒꒱
+( ˙꒳​˙ )
+ʚ(•ө•)ɞ
+(・Θ・)
+(^・ω・^ )
+૮ ˶ᵔ ᵕ ᵔ˶ ა
+૮₍ ˃ ⤙ ˂ ₎ა
+ᐡ ᐧ ﻌ ᐧ ᐡ
+(◕ᴥ◕ʋ)
+くコ:彡
+<゜)))彡
+(=ↀωↀ=)
+꒰ᐢ⸝⸝• ༝ •⸝⸝ᐢ꒱
+@kao 吃东西
+(っ˘ڡ˘ς)
+( ˘▽˘)っ♨
+(*´ч`*)
+(○´～`○)
+( ˙༥˙ )
+(￣﹃￣)
+(っ'ヮ'c)
+(っ˘ω˘ς )旦
+旦~~( ˘▽˘)
+(๑´ڡ`๑)
+( ・ω・)o-{{[〃]}}
+ψ(｀∇´)ψ
+@kao 加油
+ᕦ(ò_óˇ)ᕤ
+(ง •̀_•́)ง
+ᕙ(⇀‸↼‶)ᕗ
+٩(ˊ〇ˋ*)و
+(๑•̀ㅂ•́)و✧
+(ง'̀-'́)ง
+ᕦ(・ᴗ・)ᕤ
+o(*≧▽≦)ツ
+＼(＾O＾)／ 冲鸭
+(•̀ᴗ•́)و ̑̑
+@kao 音乐
+ヾ(´〇`)ﾉ♪♪♪
+♪(´▽｀)
+(〜￣▽￣)〜
+〜(꒪꒳꒪)〜
+♪～(´ε｀ )
+ヽ(⌐■_■)ノ♪♬
+┌(・。・)┘♪
+(ﾉ≧∀≦)ﾉ ♪
+♬♩♪♩ ヽ(•‿•)ノ
+@art 小动物
+　 ∩ ∩
+　(｡•ㅅ•｡)
+　 c(♡)っ
+送你一颗小心心
+~~
+　ᕱ ᕱ　⋆
+　( • ̫ • )
+　/　 ⊃♡
+~~
+⋆｡˚　　　˚｡⋆
+　ʕっ•ᴥ•ʔっ
+　　抱抱你～
+⋆｡˚　　　˚｡⋆
+~~
+　 ∧,,,∧
+　(  ̳• · • ̳)
+　/　 づ旦~~
+今天也辛苦啦
+~~
+　(\ /)
+　( . .) ♡
+　c(")(")
+~~
+　　∪･ω･∪
+　 ⊂_ヽ　 ♪
+散步时间到 ₊˚
+~~
+　ฅ^•ﻌ•^ฅ
+　ฅ^•ﻌ•^ฅ
+　ฅ^•ﻌ•^ฅ
+猫猫叠叠乐
+~~
+　✿　∩∩　✿
+　 (｡•ㅅ•｡)
+今天的花开好了
+~~
+　 ( ˙꒳​˙ )
+　 /⌒ ⌒\
+啃瓜子中 ⋆ ˚
+~~
+　 ૮ ˶ᵔ ᵕ ᵔ˶ ა
+　 /　づ　づ
+狗狗在等你回家
+@art 星空
+　⋆　 ˚｡　　✦
+　　☾　　　 ⋆
+　 ᐢ..ᐢ　 ˚
+　( ˘ᵕ˘ ) zzz
+　⋆ 晚安好梦 ⋆
+~~
+　　　✦
+　 ⋆ ˚｡ ⋆
+　(っ˘ω˘ς)
+许个愿吧 ˚₊‧
+~~
+　⋆　☾　˚
+　/ᐠ｡ꞈ｡ᐟ\
+喵～晚安 ⋆
+~~
+　˚　 ⋆ 　✦　 ˚
+　　☾　　　 ⋆
+　⋆　　✧　　 ˚
+　　 ˚　⋆　 ☆
+~~
+⋆　 ᐢ ᐢ　　 ✦
+　（˶ᵔ ᵕ ᵔ˶）
+　　 ⸝⸝ ⸝⸝
+♪　HAPPY DAY .ᐟ.ᐟ　˚
+@art 爱心
+　♡♡　　♡♡
+♡　　♡　　♡
+　♡　　　　♡
+　　♡　　♡
+　　　♡
+~~
+　ʕ•ᴥ•ʔ ♡ ʕ•ᴥ•ʔ
+　　 永远一起
+~~
+　 ♡　 ♡
+　(っ˘ω˘ς )
+比个心给你
+~~
+　 ┌─────┐
+　 │ ✉︎ ♡ │
+　 └─────┘
+⸜(｡˃ ᵕ ˂ )⸝ 有你的信～
+@art 日常
+　☁︎ ☁︎ ☁︎
+　 ⸝ ⸝ ⸝ ⸝
+　(｡•́︿•̀｡)☂
+下雨天也要好好的
+~~
+　❄︎　 ˚ 　❄︎
+　 ˚　❄︎　 ˚
+　( ˘ ᵕ ˘ )
+下雪啦 ˚₊‧
+~~
+　＼　 ／
+　 ٩(๑•̀ㅂ•́)و
+　／　 ＼
+冲鸭 ✧
+~~
+♪ ヽ(•‿•)ノ ♪
+　　 (　 )
+　　 ノ　＞
+~~
+　 ╭ ─ ─ ╮
+　 │ • ᴗ • │ boo～
+　 │　 　 │
+　 ╰∪∪∪╯
+@art 节日
+　　˚ ⋆ ｡ ˚
+　　ｉｉｉｉ
+　┏┷┷┷┷┓
+　┃生日快乐┃
+　┗━━━━┛
+　 ٩(ˊᗜˋ*)و♡
+~~
+　　　★
+　　 ⋆✿⋆
+　　✿⋆✿⋆
+　 ⋆✿⋆✿⋆
+　　　┃
+Merry Christmas ⋆
+~~
+　 ✧ ⋆ ✧
+　(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧
+新年快乐 ₊˚⊹
+@txt 装饰字
+‧₊˚✩ {} ✩˚₊‧
+꒰ა {} ໒꒱
+⋆｡˚ ☁︎ {} ☁︎ ˚｡⋆
+✿ ⸝⸝ {} ⸝⸝ ✿
+ʚ {} ɞ
+.ᐟ.ᐟ {} .ᐟ.ᐟ
+₊˚⊹♡ {} ♡⊹˚₊
+˗ˏˋ {} ˎˊ˗
+『 {} 』✧
+⸜ {} ⸝
+❝ {} ❞
+⋆ ☾ {} ☽ ⋆
+⊹ ࣪ ˖ {} ˖ ࣪ ⊹
+╰┈➤ {}
+✉︎ {} ⌯⌲
+彡☆ {} ☆彡
+୨୧ {} ୨୧
+꒰ ♡ {} ♡ ꒱
+・*:.｡. {} .｡.:*・
+【 {} 】♡
+✧*。{}。*✧
+♪♫ {} ♫♪
+{} ‧₊˚♡
+{} (๑•̀ㅂ•́)و✧
+{} ʕ•ᴥ•ʔ
+ฅ {} ฅ
+⋆ʚ {} ɞ⋆
+@txt2 卡片
+╭┈┈┈┈┈┈┈┈╮
+　 ˚₊‧ {} ‧₊˚
+╰┈┈┈┈┈┈┈┈╯
+　 ʕ•ᴥ•ʔ ﾉ
+~~
+　∧,,,∧
+(　̳• · • ̳)
+/　 づ♡ {}
+~~
+┏━━━━━━━━┓
+　　✧ {} ✧
+┗━━━━━━━━┛
+~~
+⋆｡˚ ☁︎ ˚｡⋆｡˚☽˚｡⋆
+　　　 {}
+⋆｡˚ ☁︎ ˚｡⋆｡˚☽˚｡⋆
+~~
+　 ∩ ∩
+　(｡•ㅅ•｡)⊃ {}
+~~
+✿ ⋆ ✿ ⋆ ✿
+　　{}
+✿ ⋆ ✿ ⋆ ✿
+~~
+　ᐢ ᐢ
+　(˶ᵔ ᵕ ᵔ˶) < {}
+~~
+꒰ঌ ┈┈┈┈┈ ໒꒱
+　　 {}
+꒰ঌ ┈┈┈┈┈ ໒꒱
+@short 星星
+✶ ⋆ ✶
+⋆⁺₊⋆
+˚ ✦ ˚
+✧ ⋆ ˚
+⋆｡ ﾟ✩
+✦⋆˚
+ﾟ+*:ꔫ:*﹤
+☆ﾟ.*･｡ﾟ
+✩₊˚.⋆
+⋆✴︎˚｡⋆
+✰ ⋆
+⭑ ⋆ ⭑
+.ˎˊ˗ ✧
+✩ ˚｡
+₊⁺⋆
+@short 爱心
+♡ ⋆ ♡
+⸝⸝♡⸝⸝
+♡゙
+₊ ⊹ ♡
+♡ ᵕ̈
+♡⃝
+♡ ໒꒱
+꒰♡꒱
+❤︎ ˚
+♡ ‧₊˚
+⋆ ♡ ⋆ ♡
+♡ ゛
+@short 花花
+❀ ⸝⸝
+✿ ˚ ₊
+❁ ˚
+⚘ ⋆ ⚘
+❀˖°
+✿⑅
+❃ ⋆
+✿ ༘ ⋆
+❀ ̖́-
+@short 天气
+☁︎ ☁︎
+☾ ⸝⸝
+☽ ˚｡
+☁︎ ⋆ ☀︎
+❄︎ ⋆ ❄︎
+☂︎ ⋆
+⋆ ☁︎ ⋆
+☾ ✧
+@short 小物件
+⑅
+⊹ ♡ ⊹
+✉︎ ♡
+✎ ᝰ
+⌒ ⌒
+⋆ ꒰ ꒱ ⋆
+｡･:*:･ﾟ
+⸜ ⸝
+ᐟ ᐟ
+⁺ ‧ ₊ ˚
+‧ ̍̊˙· 
+∗ ⁎ ∗
+⊹ ⋆
+@short 音乐
+♪ ♪ ♪
+♫ ⋆ ♪
+ᯓ ♪
+♬ ˚
+@long 分割线
+⋆ ┈ ⋆ ┈ ⋆ ┈ ⋆ ┈ ⋆ ┈ ⋆
+✿ ┈┈ ✿ ┈┈ ✿ ┈┈ ✿
+・゜・。☆。・゜・。☆。・゜・
+︵‿︵‿୨♡୧‿︵‿︵
+﹏﹏﹏﹏﹏ ♡ ﹏﹏﹏﹏﹏
+⊹ ⊹ ⊹ ⊹ ⊹ ⊹ ⊹ ⊹ ⊹ ⊹
+‧₊˚ ┈┈┈┈ ⋆ ┈┈┈┈ ˚₊‧
+ʚ ┈┈┈┈┈┈┈┈┈┈┈┈ ɞ
+♡ ⋆ ♡ ⋆ ♡ ⋆ ♡ ⋆ ♡ ⋆ ♡
+˚₊‧꒰ა ┈┈┈┈┈ ໒꒱‧₊˚
+╭┈ ✿ ┈┈┈┈┈┈┈┈ ✿ ┈╮
+╰┈ ✿ ┈┈┈┈┈┈┈┈ ✿ ┈╯
+・。・ ✿ ・。・ ✿ ・。・ ✿ ・。・
+⋆ ˚ ꒰ ✧ ꒱ ˚ ⋆ ˚ ꒰ ✧ ꒱ ˚ ⋆
+─── ⋆⋅☆⋅⋆ ───
+⟡ ── ⟡ ── ⟡ ── ⟡ ── ⟡
+୨୧ ┈┈┈ ୨୧ ┈┈┈ ୨୧ ┈┈┈ ୨୧
+⋆.ೃ࿔*:･ ⋆.ೃ࿔*:･ ⋆.ೃ࿔*:･
+♪ ⋆ ♫ ⋆ ♪ ⋆ ♫ ⋆ ♪ ⋆ ♫
+✧･ﾟ: *✧･ﾟ:* 　 *:･ﾟ✧*:･ﾟ✧
+༶•┈┈⛧┈♛ ♛┈⛧┈┈•༶
+@long 星空
+☾ ˚｡⋆ ☁︎ ⋆｡˚ ☽
+⋆ ｡ ˚ ☁︎ ˚ ｡ ⋆ ｡ ˚ ☽ ˚ ｡ ⋆
+✩ ˚ ｡ ⋆ ☾ ⋆ ｡ ˚ ✩
+⋆⁺₊⋆ ✦ ⋆⁺₊⋆ ✦ ⋆⁺₊⋆
+@long 爱心
+♡ ‧₊˚ ┈┈┈ ♡ ┈┈┈ ˚₊‧ ♡
+❤︎ ⋆ ♡ ⋆ ❤︎ ⋆ ♡ ⋆ ❤︎
+₊˚♡₊˚ ₊˚♡₊˚ ₊˚♡₊˚
+꒰ ♡ ꒱ ┈┈┈┈┈┈ ꒰ ♡ ꒱
+♡゛┈┈┈┈┈┈┈┈┈┈ ♡゛
+@kao 开心
+(≧▽≦)
+(◕‿◕)
+(*≧ω≦)
+(◍•ᴗ•◍)
+(｡◕‿◕｡)
+(＾▽＾)
+ヽ(＾Д＾)ﾉ
+(｡>‿<｡)
+(✧ω✧)
+(★ω★)
+╰(*°▽°*)╯
+(o^▽^o)
+ヾ(＾-＾)ノ
+(๑¯◡¯๑)
+(⌒▽⌒)☆
+(￣▽￣)ノ
+(๑˃̵ᴗ˂̵)
+(ᵔ◡ᵔ)
+(◠‿◠)
+(*•̀ᴗ•́*)و ̑̑
+⸜( ˙ᗜ˙ )⸝
+ପ(๑•̀ᴗ•̀)ଓ
+(ﾉ´ з `)ノ
+(〃＾▽＾〃)
+٩(◕‿◕｡)۶
+(^ω^)
+ヽ(o＾▽＾o)ノ
+(*^‿^*)
+(⁎˃ᴗ˂⁎)
+(∩˃o˂∩)♡
+@kao 爱心
+(´ ε ` )♡
+(◍•ᴗ•◍)❤
+(♡°▽°♡)
+(●♡∀♡)
+♡(◡‿◡)
+(˘︶˘).｡*♡
+(´｡• ω •｡`) ♡
+ʕ♡˙ᴥ˙♡ʔ
+(っ˘з˘)っ♡
+(๑˘︶˘๑)♡
+(♥ω♥*)
+(✿ ♥‿♥)
+(｡・//ε//・｡)
+♡(˘▽˘>ԅ( ˘⌣˘)
+(*˘︶˘*)♡
+♡ (˃͈ દ ˂͈ ༶ )
+(∗ᵒ̶̶̷̀ω˂̶́∗)੭₎₎̊₊♡
+(ꈍᴗꈍ)♡
+@kao 害羞
+(*^.^*)
+(〃▽〃)ゞ
+(/ω＼)
+(ノ*゜▽゜*)
+(⁄ ⁄>⁄ ▽ ⁄<⁄ ⁄)
+(*ﾉ∀`*)
+(〃∀〃)ゞ
+(〃ω〃)
+(｡>﹏<｡)
+(*/▽＼*)
+(●´ω｀●)
+(///ω///)
+@kao 哭哭
+(；へ：)
+(ToT)
+(T_T)
+(；＿；)
+(〒﹏〒)
+(╯︵╰,)
+(っ˘̩╭╮˘̩)っ
+(っ◞‸◟ c)
+( ꒦ິ⌑꒦ີ )
+(｡ﾉω＼｡)
+(´°̥̥̥̥̥̥̥̥ω°̥̥̥̥̥̥̥̥｀)
+(｡•́‿•̀｡)
+(ノД`)・゜・。
+(ﾟ´Д｀ﾟ)ﾟ
+(´；д；`)
+@kao 生气
+(＃｀Д´)
+(`皿´＃)
+ヽ(`⌒´メ)ノ
+(*｀へ´*)
+(￣^￣)
+(＞﹏＜)
+(╬ಠ益ಠ)
+(ꐦ°᷄д°᷅)
+(｀ε´)
+(｀Д´)
+凸(￣ヘ￣)
+(ʘ言ʘ╬)
+@kao 惊讶
+(°o°)
+(◎_◎;)
+(⊙ˍ⊙)
+(；ﾟдﾟ)
+Σ(ﾟДﾟ)
+(O_O)
+(o_O)
+(°_°)
+∑(O_O；)
+(ᗒᗩᗕ)
+@kao 无语
+(￢_￢)
+(；一_一)
+(━┳━ _ ━┳━)
+(￣～￣;)
+(-_-)
+(・_・;)
+(￣ω￣;)
+(ーー;)
+┐(￣ヘ￣)┌
+¯\_(ツ)_/¯
+┐(´ー｀)┌
+ㄟ( ▔, ▔ )ㄏ
+@kao 打招呼
+(・ω・)ノ
+ヾ(・ω・*)
+(＾０＾)ノ
+(•◡•) /
+( ´ ▽ ` )ﾉ
+(｡•̀ᴗ-)و ̑̑ hi
+(*ﾟーﾟ)ﾉ
+ヾ(´∀`)ﾉ
+(✿◠‿◠)ﾉ
+ヾ(^▽^*)))
+(*￣▽￣)ノ 拜拜
+(っ´▽`)っ 来啦
+@kao 晚安
+(_ _).｡o○
+(ᴗ_ ᴗ。)
+(⸝⸝ᴗ﹏ᴗ⸝⸝) ᶻ 𝗓
+(っ- ‸ - ς) zzz
+(⌒‿⌒)ﾉ 晚安
+(~﹃~)~zZ
+(-.-)Zzz...
+☾ ⋆ (˘ᵕ˘) ⋆
+@kao 小动物
+ʕ •́؈•̀ ₎
+ʕ ꈍᴥꈍʔ
+ʕ•̀ω•́ʔ✧
+ʕ´•ᴥ•`ʔ
+ʕ ´•̥̥̥ ᴥ•̥̥̥`ʔ
+(=ｘェｘ=)
+(=ↀωↀ=)✧
+(=｀ω´=)
+/ᐠ｡▿｡ᐟ\*ᵖᵘʳʳ*
+ฅ(•ㅅ•❀)ฅ
+ฅ(^ω^ฅ)
+(^._.^)ﾉ
+ᓚ₍ ^. .^₎
+૮ ・ﻌ・ა
+૮ ˘ﻌ˘ ა
+૮(˶ᵔᵕᵔ˶)ა
+∪＾ェ＾∪
+U^ェ^U
+(ᐡ-ܫ•ᐡ)
+(・ε・)
+(・ε・)ﾉ ピヨ
+(°ㅂ°╬)
+(•ө•)♡
+ヾ(・ω・)ノ🐾
+(っ•ﻌ•)っ
+꒰ ˶• ༝ •˶꒱
+₍ᐢ. ̫.ᐢ₎
+₍ᐢ•ﻌ•ᐢ₎
+꒰⑅ᵕ༚ᵕ꒱˖♡
+(^=◕ᴥ◕=^)
+〜〜(／￣▽)／
+くコ:彡 ~
+<コ:彡
+ϵ( 'Θ' )϶
+(:3 」∠)
+ᘛ⁐̤ᕐᐷ
+𓆉 ⋆
+<°)))><
+@kao 吃东西
+(*￣▽￣)旦
+( ˘ ³˘)♨
+(っ´ω`)ﾉ ⌒●
+(๑╹ڡ╹)╭ ～ ♡
+( ˙▿˙ )🍡
+(*´﹃｀*)
+(っ˘ڡ˘ς) 好吃
+ヾ(*´∀｀*)ﾉ 开饭啦
+( ˘ᵕ˘ )っ🍵
+(っ'-')╮ =͟͟͞͞🍩
+( ・ω・)っ旦~ 请喝茶
+(o´〰`o)
+@kao 加油
+(ง •̀ω•́)ง✧
+(ง ˙o˙)ว
+٩(๑•̀ω•́๑)۶
+(*•̀ㅂ•́)و
+ᕦ(⩾﹏⩽)ᕥ
+(۶ૈ ᵒ̌ Дᵒ̌)۶ૈ=͟͟͞͞ ⌨
+٩(ˊ〰ˋ*)و
+(๑•̀ㅁ•́ฅ)
+( •̀ᄇ• ́)ﻭ✧
+(ﾉ>ω<)ﾉ 加油
+@kao 音乐
+♪(๑ᴖ◡ᴖ๑)♪
+♪ (｡´＿●`)ﾉ┌iii┐ヾ(´○＿`*) ♪
+(ﾉ^_^)ﾉ ♫
+♪♪ ヽ(ˇ∀ˇ )ゞ
+ヾ(^∇^)ﾉ♪
+~(˘▾˘~)
+(~˘▾˘)~
+@kao 动作
+(ノ°∀°)ノ⌒･*:.｡. .｡.:*･゜ﾟ･*☆
+(っ•̀ω•́)っ✎⁾⁾
+( ̄▽ ̄)ノ 🎁
+(つ✧ω✧)つ
+(*￣▽￣)b
+(￣ー￣)ｂ
+(＾～＾)ゞ
+(｡•̀ᴗ-)✧ 好耶
+(☞ﾟヮﾟ)☞
+☜(ﾟヮﾟ☜)
+(>人<;)
+(´・ω・)っ由
+( ・_・)ノ⌒●~*
+(っ ᐛ )っ
+(｀・ω・´)ゞ
+(⌐■_■)
+(•_•) ( •_•)>⌐■-■ (⌐■_■)
+@art 小动物
+　 ／l、
+　(ﾟ､ ｡ ７
+　 l　~ヽ
+　 じしf_,)ノ
+~~
+　　∧_∧
+　 ( ･ω･)
+　 (っ　 ⊂)
+　　 しーＪ
+~~
+　 (\__/)
+　 (•ㅅ•)
+　 /　 づ 给你
+~~
+　ʕ•ᴥ•ʔ
+　(っ ⊂)
+　 U U
+熊熊站岗中
+~~
+　 ∧＿∧
+　 ( ˘ω˘ )
+　 (つ　つ
+　 しーＪ　zzZ
+~~
+　∩　∩
+(　・ω・)
+｜ つ　つ
+しーＪ 偷看
+~~
+　 ⋆ ᘛ⁐̤ᕐᐷ ⋆
+　小老鼠路过 ₊˚
+~~
+　 ＿＿
+　(・Θ・)
+　 /⌒⌒\
+　小鸡一只
+~~
+　<°)))><
+　　 <°)))><
+　<°)))><
+鱼群出动 ⋆
+~~
+　 ૮ ・ﻌ・ა
+　 /っ　っ
+　　しーＪ
+等你摸摸头
+~~
+　 ʕ•ᴥ•ʔ ʕ•ᴥ•ʔ ʕ•ᴥ•ʔ
+　　熊熊三兄弟
+~~
+　　₍ᐢ. ̫.ᐢ₎
+　 ⊂(　　 )⊃
+　　 し　J
+抱一下嘛 ♡
+@art 爱心
+　 ♡　　♡
+♡ (˶ᵔ ᵕ ᵔ˶) ♡
+　 ♡　　♡
+~~
+　ʕっ•ᴥ•ʔっ♡ʕ•ᴥ•ʔ
+　　 抱住
+~~
+　 ♡ ‧₊˚
+(っ˘з(˘⌣˘ )
+　 啾 ₊˚⊹
+~~
+　 ┏━━━━━━┓
+　 ┃ ♡ LOVE ♡ ┃
+　 ┗━━━━━━┛
+　 　(〃▽〃)
+~~
+　♡̷̷̷ ⋆ ♡̷̷̷
+　(っ´ω`c)
+你是最好的 ˚₊‧
+@art 星空
+　☾ ⋆ ˚
+　 ˚ ｡ ⋆　✦
+　 (ᴗ˳ᴗ) ᶻᶻ
+　⋆ ˚｡ 做个好梦
+~~
+　　 ✦
+　 ⋆ ˚ ⋆
+✧ 　☾　 ✧
+　 ⋆ ˚ ⋆
+　　 ✦
+~~
+　˚ ⋆ ✦ ⋆ ˚
+　流 星 许 愿
+　　 ☆彡
+(っ˘ω˘ς) 🙏
+@art 日常
+　 ┌───┐
+　 │ ˘ᵕ˘ │ 叮咚
+　 └┬─┬┘
+　快递到了 ⋆
+~~
+　 （ ）
+　 （ ）
+　┌──┐
+　│♨ │ 热乎乎
+　└──┘
+~~
+　(っ•̀ω•́)っ✎⁾⁾
+　 ＿＿＿＿＿
+　 │今天要努力│
+　 ￣￣￣￣￣
+~~
+　☀︎　 ˚　 ☁︎
+　 ヽ(•‿•)ノ
+　好天气出门啦
+~~
+　 ⌒⌒⌒⌒⌒
+　 ☂︎(｡•́︿•̀｡)
+　 ⸝ ⸝ ⸝ ⸝ ⸝
+~~
+　 ♪ ♫
+(〜￣▽￣)〜
+　 跳个舞
+~~
+　(｀・ω・´)ゞ
+　　 收到！
+~~
+　 ＿＿＿
+　│ OFF│
+　 ￣￣￣
+(ᴗ_ ᴗ。) 下班啦
+
+~~
+　 ⋆ ˚ 🎈
+　 ٩(ˊᗜˋ*)و
+　 HAPPY BIRTHDAY .ᐟ
+~~
+　　 ✦
+　　 ⋆✿⋆
+　 ⋆❀⋆✿⋆
+　 ⋆✿⋆❀⋆✿⋆
+　　 ┃┃
+　 ⋆ 圣诞快乐 ⋆
+~~
+　 ⊹ ˚ ₊ ⊹
+　ʕ•ᴥ•ʔ♡ʕ•ᴥ•ʔ
+　情人节快乐
+~~
+　 ✿　 ✿
+　(｡•ᴗ•｡)ﾉ
+　 春天来啦 ˚₊‧
+~~
+
+@txt 装饰字
+₊˚ʚ {} ɞ˚₊
+⋆｡‧˚ʚ {} ɞ˚‧｡⋆
+✧ {} ✧
+☆ {} ☆
+★彡 {} 彡★
+❀ {} ❀
+✿ {} ✿
+♡ {} ♡
+꒰ {} ꒱
+« {} »
+⊹ {} ⊹
+｡･:*:･ﾟ★ {} ★ﾟ･:*:･｡
+.･ﾟﾟ･ {} ･ﾟﾟ･.
+‧₊˚ {} ˚₊‧
+ʚ♡ɞ {} ʚ♡ɞ
+{} ⸝⸝♡⸝⸝
+{} ₊˚⊹
+{} ♡ ‧₊˚
+{} ꒰ᐢ. .ᐢ꒱
+{} (˶ᵔ ᵕ ᵔ˶)
+{} ٩(ˊᗜˋ*)و
+{} (っ˘ω˘ς)
+{} ฅ^•ﻌ•^ฅ
+✉︎ {} ♡
+☾ {} ⋆
+☁︎ {} ☁︎
+♪ {} ♪
+【 {} 】
+〖 {} 〗
+『 {} 』
+┊ {} ┊
+╰ {} ╯
+⌜ {} ⌟
+@txt2 卡片
+⋆ ˚｡⋆୨୧˚
+　{}
+˚୨୧⋆｡˚ ⋆
+~~
+╭─────────╮
+　　 {}
+╰─────────╯
+~~
+┏━ ♡ ━━━━━━┓
+　　 {}
+┗━━━━━━ ♡ ━┛
+~~
+
+~~
+‧₊˚ ┈┈┈┈┈┈ ˚₊‧
+　 {}
+‧₊˚ ┈┈┈┈┈┈ ˚₊‧
+~~
+　 ∧＿∧
+　(｡･ω･｡)つ━☆・*。
+　⊂　　 ノ 　　　・゜+.
+　 しーＪ　　　°。+ *´¨)
+　　　　　　　　　.· ´¸.·*´¨) ¸.·*¨)
+　　　　　　　　　　(¸.·´ (¸.·'* {}
+~~
+　　{}
+　 ＼(˶ᵔ ᵕ ᵔ˶)／
+~~
+　 ʕ•ᴥ•ʔ
+　┏┻━━━━┻┓
+　┃ {} ┃
+　┗━━━━━━┛
+~~
+☁︎ ⋆ ☁︎ ⋆ ☁︎
+　 {}
+☁︎ ⋆ ☁︎ ⋆ ☁︎
+</script>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TYPES=[['all','全部'],['short','短装饰'],['long','长装饰'],['kao','颜文字'],['art','多行图'],['txt','文字装饰']];
+const TN=Object.fromEntries(TYPES);TN.mine='我收的';
+const items=[],byId={};
+const hash=s=>{let h=5381;for(const c of s)h=(Math.imul(h,33)+c.codePointAt(0))>>>0;return h.toString(36)};
+{
+ let t,g,multi,buf=[];
+ const add=s=>{if(!s||!t)return;const id=hash(t+'|'+s);if(byId[id])return;const it={id,t,g,s,ml:s.includes('\n')};items.push(it);byId[id]=it};
+ const flush=()=>{if(multi){while(buf.length&&!buf[0].trim())buf.shift();while(buf.length&&!buf[buf.length-1].trim())buf.pop();add(buf.join('\n'))}buf=[]};
+ for(let line of $('#data').textContent.split('\n')){
+  line=line.replace(/[ \t\r]+$/,'');
+  if(line.startsWith('@')){flush();const p=line.slice(1).split(' ');multi=p[0]==='art'||p[0]==='txt2';t=p[0]==='txt2'?'txt':p[0];g=p[1];continue}
+  if(multi){if(line==='~~')flush();else buf.push(line)}
+  else if(line.trim())add(line.trim());
+ }
+ flush();
+}
+
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const fav=new Set(ls.get('fuwa.fav',[]).filter(id=>byId[id]));
+let mine=ls.get('fuwa.mine',[]).filter(m=>m&&typeof m.s==='string');
+const mk=m=>({id:m.id,t:'mine',g:'我收的',s:m.s,ml:m.s.includes('\n')});
+mine.forEach(m=>byId[m.id]=mk(m));
+let hist=ls.get('fuwa.hist',[]).filter(id=>byId[id]);
+const st={view:'all',type:'all',tag:'all',q:'',sort:'rec',word:ls.get('fuwa.word','')};
+let rnd={};
+const word=()=>st.word.trim()||'今天也开心';
+const text=it=>it.t==='txt'?it.s.split('{}').join(word()):it.s;
+const len=s=>[...s].length;
+const wide=it=>it.ml||len(text(it))>(it.t==='long'||it.t==='txt'?10:12);
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" stroke-linejoin="round"/></svg>';
+
+const chip=(k,l,on,a)=>`<button type="button" class="chip${on?' on':''}" data-${a}="${esc(k)}" aria-pressed="${on}">${esc(l)}</button>`;
+function drawChips(){
+ $('#types').innerHTML=TYPES.map(([k,l])=>chip(k,l,st.type===k,'type')).join('');
+ const tags=[...new Set(items.filter(i=>st.type==='all'||i.t===st.type).map(i=>i.g))];
+ if(st.tag!=='all'&&!tags.includes(st.tag))st.tag='all';
+ $('#tags').innerHTML=chip('all','全部',st.tag==='all','tag')+tags.map(g=>chip(g,g,st.tag===g,'tag')).join('');
+}
+function list(){
+ if(st.view==='mine'){const q=st.q.trim().toLowerCase();return mine.map(m=>byId[m.id]).filter(i=>!q||i.s.toLowerCase().includes(q))}
+ let a=st.view==='fav'?items.filter(i=>fav.has(i.id)):st.view==='hist'?hist.map(id=>byId[id]).filter(Boolean):items;
+ if(st.type!=='all')a=a.filter(i=>i.t===st.type);
+ if(st.tag!=='all')a=a.filter(i=>i.g===st.tag);
+ const q=st.q.trim().toLowerCase();
+ if(q)a=a.filter(i=>(text(i)+' '+i.g+' '+TN[i.t]).toLowerCase().includes(q));
+ a=a.slice();
+ if(st.sort==='rand')a.sort((x,y)=>(rnd[x.id]||0)-(rnd[y.id]||0));
+ else if(st.sort==='short')a.sort((x,y)=>len(x.s)-len(y.s));
+ else if(st.sort==='long')a.sort((x,y)=>len(y.s)-len(x.s));
+ return a;
+}
+const card=i=>`<div class="card t-${i.t}${wide(i)?' w':''}${i.ml?' ml':''}" data-id="${i.id}" tabindex="0" role="button" aria-label="复制：${esc(TN[i.t])} ${esc(i.g)}"><span class="ok">复制好啦 ✓</span><pre>${esc(text(i))}</pre>${i.t==='mine'?`<button type="button" class="gb heart del" data-del="${i.id}" aria-label="删掉这个">×</button>`:`<button type="button" class="gb heart${fav.has(i.id)?' on':''}" data-fav="${i.id}" aria-label="收藏" aria-pressed="${fav.has(i.id)}">${HEART}</button>`}<span class="lab">${esc(TN[i.t])} · ${esc(i.g)}</span></div>`;
+const EMPTY={
+ all:['(｡•́︿•̀｡)','没找到这样的素材，换个词试试吧'],
+ fav:['ʕ•ᴥ•ʔ ♡','还没有收藏哦，点卡片右上角的 ♡ 收进来吧'],
+ hist:['( ˘ω˘ )','还没有复制过，点任意一张卡片试试'],
+ mine:['꒰ᐢ. .ᐢ꒱','在上面粘贴你在别处看到的颜文字，就能收进这里']};
+const ADDER='<div class="adder"><p>把在别处看到的颜文字粘贴进来，只存在你这台设备的浏览器里 ⋆</p><textarea id="addTx" placeholder="粘贴到这里…" aria-label="要收进来的颜文字"></textarea><button type="button" class="gb pri" id="addBtn">＋ 收进来</button></div>';
+function drawGrid(){
+ const a=list();
+ $('#count').textContent=a.length;
+ $('#hint').textContent=st.view==='hist'?'最近复制的在前面':st.view==='mine'?'你自己收进来的':'点卡片就能复制';
+ const pre=st.view==='mine'?ADDER:'';
+ const keep=$('#addTx')?$('#addTx').value:'';
+ if(!a.length){const e=(st.q||(st.view!=='mine'&&(st.type!=='all'||st.tag!=='all')))?EMPTY.all:EMPTY[st.view];$('#grid').innerHTML=pre+`<div class="empty"><pre>${esc(e[0])}</pre>${esc(e[1])}</div>`}
+ else $('#grid').innerHTML=pre+a.map(card).join('');
+ if($('#addTx'))$('#addTx').value=keep;
+}
+function counts(){
+ $('#sTotal').textContent=items.length;$('#sFav').textContent=fav.size;$('#sHist').textContent=hist.length;
+ $('#nFav').textContent=fav.size;$('#nHist').textContent=hist.length;$('#nMine').textContent=mine.length;
+ $('#clear').hidden=!(st.view==='hist'&&hist.length);
+}
+function seg(){
+ const btns=[...document.querySelectorAll('#seg button')],b=btns.find(x=>x.dataset.view===st.view),pill=$('#seg i');
+ btns.forEach(x=>x.setAttribute('aria-selected',x===b));
+ pill.style.width=b.offsetWidth+'px';pill.style.transform=`translateX(${b.offsetLeft-4}px)`;
+}
+function draw(){drawChips();drawGrid();counts();seg()}
+
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1600)}
+const YAY=['复制好啦 ♡','已复制 (๑•̀ㅂ•́)و✧','拿去用吧 ꒰ᐢ. .ᐢ꒱','复制成功 ₊˚⊹','好耶，复制了 ٩(ˊᗜˋ*)و'];
+async function copy(s){
+ try{await navigator.clipboard.writeText(s);return true}catch(e){
+  const ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}
+}
+async function doCopy(it,el){
+ const ok=await copy(text(it));
+ if(!ok){toast('没复制成功，长按文字手动复制吧 (｡•́︿•̀｡)');return}
+ toast(YAY[Math.floor(Math.random()*YAY.length)]);
+ hist=[it.id,...hist.filter(x=>x!==it.id)].slice(0,80);ls.set('fuwa.hist',hist);
+ if(el){el.classList.add('done');setTimeout(()=>el.classList.remove('done'),1300)}
+ if(st.view==='hist')drawGrid();
+ counts();
+}
+
+$('#types').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(!b)return;st.type=b.dataset.type;draw()});
+$('#tags').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;st.tag=b.dataset.tag;draw()});
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;st.view=b.dataset.view;draw()});
+$('#q').addEventListener('input',e=>{st.q=e.target.value;drawGrid()});
+const wi=$('#word');wi.value=st.word;
+wi.addEventListener('input',e=>{st.word=e.target.value;ls.set('fuwa.word',st.word);drawGrid()});
+$('#sort').addEventListener('change',e=>{st.sort=e.target.value;if(st.sort==='rand'){rnd={};items.forEach(i=>rnd[i.id]=Math.random())}drawGrid()});
+$('#clear').addEventListener('click',()=>{hist=[];ls.set('fuwa.hist',hist);draw();toast('记录清空啦 ✓')});
+$('#grid').addEventListener('click',e=>{
+ if(e.target.closest('#addBtn')){const v=$('#addTx').value.replace(/[ \t\r]+$/gm,'').replace(/^\n+|\n+$/g,'');
+  if(!v.trim()){toast('先粘贴点什么吧 ( ˙-˙ )');return}
+  if(mine.some(m=>m.s===v)){toast('这个已经收过啦');return}
+  const m={id:'u'+Date.now().toString(36),s:v,at:Date.now()};mine.unshift(m);byId[m.id]=mk(m);ls.set('fuwa.mine',mine);
+  $('#addTx').value='';drawGrid();counts();toast('收进来啦 ♡');return}
+ if(e.target.closest('#addTx'))return;
+ const d=e.target.closest('[data-del]');
+ if(d){e.stopPropagation();mine=mine.filter(m=>m.id!==d.dataset.del);ls.set('fuwa.mine',mine);hist=hist.filter(x=>x!==d.dataset.del);ls.set('fuwa.hist',hist);drawGrid();counts();toast('删掉了');return}
+ const f=e.target.closest('[data-fav]');
+ if(f){e.stopPropagation();const id=f.dataset.fav;const on=!fav.has(id);on?fav.add(id):fav.delete(id);ls.set('fuwa.fav',[...fav]);
+  f.classList.toggle('on',on);f.setAttribute('aria-pressed',on);f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop');
+  toast(on?'收进收藏啦 ♡':'取消收藏了');counts();if(st.view==='fav')drawGrid();return}
+ const c=e.target.closest('.card');if(c)doCopy(byId[c.dataset.id],c);
+});
+$('#grid').addEventListener('keydown',e=>{if(e.target.id==='addTx'&&e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();$('#addBtn').click();return}if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card')){e.preventDefault();doCopy(byId[e.target.dataset.id],e.target)}});
+
+const arts=items.filter(i=>i.t==='art');
+const now=new Date();
+let fi=Math.floor((now-new Date(2026,0,1))/864e5)%arts.length;if(fi<0)fi+=arts.length;
+$('#fdate').textContent=`${now.getMonth()+1}月${now.getDate()}日`;
+const drawFeat=()=>{$('#feat pre').textContent=arts[fi].s};
+$('#featNext').addEventListener('click',()=>{let n=fi;while(arts.length>1&&n===fi)n=Math.floor(Math.random()*arts.length);fi=n;drawFeat()});
+$('#featCopy').addEventListener('click',()=>doCopy(arts[fi],null));
+drawFeat();
+
+const fab=$('#fab');
+const fabObs=new IntersectionObserver(es=>{for(const x of es)fab.classList.toggle('show',!x.isIntersecting&&x.boundingClientRect.top<0)});
+fabObs.observe($('#panel'));
+fab.addEventListener('click',()=>{const r=matchMedia('(prefers-reduced-motion: reduce)').matches;$('#panel').scrollIntoView({behavior:r?'auto':'smooth',block:'start'});setTimeout(()=>$('#q').focus({preventScroll:true}),r?0:450)});
+const segObs=new ResizeObserver(seg);segObs.observe($('#seg'));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(seg);
+
+draw();
+window.__fuwa={items,st,draw};
+}
+</script>
+</body>
+</html>
