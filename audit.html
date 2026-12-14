@@ -12506,12 +12506,12 @@ window.__AUD=[{"t": "art", "s": "　　∩　 ∩\n　　| |　| |\n　 (˶ᵔ �
 (async()=>{await document.fonts.load('20px FuwaArt','\u2229');await new Promise(r=>setTimeout(r,500));
 const box=document.createElement('div');box.className='card ml';box.style.cssText='position:absolute;left:0;top:0;width:99999px;font-size:20px;visibility:visible';
 const pre=document.createElement('pre');pre.className='art';pre.style.cssText='font-size:20px;visibility:visible';box.appendChild(pre);document.body.appendChild(box);
-const bad=[];const rg=document.createRange();
+const FS=parseFloat(getComputedStyle(pre).fontSize);const bad=[];const rg=document.createRange();
 __AUD.forEach((p,i)=>{pre.innerHTML=__artHtml(p.s);const ls=[...pre.querySelectorAll('.ln')];
- const got=ls.map(l=>{rg.selectNodeContents(l);return Math.round(rg.getBoundingClientRect().width/20*1000)/1000});
+ const got=ls.map(l=>{rg.selectNodeContents(l);return Math.round(rg.getBoundingClientRect().width/FS*1000)/1000});
  const d=got.map((g,k)=>Math.abs(g-(p.s.split('\n')[k]===''?0.5:p.w[k])));
  if(d.some(x=>x>0.02))bad.push([i,got,p.w])});
 box.remove();
-const o=document.createElement('textarea');o.id='audout';o.value=JSON.stringify({n:__AUD.length,bad});o.style.cssText='position:fixed;top:0;left:0;width:100vw;height:40vh;z-index:99999;font:12px monospace';document.body.appendChild(o);document.title='AUDIT '+bad.length+'/'+__AUD.length})();
+const o=document.createElement('textarea');o.id='audout';o.value=JSON.stringify({n:__AUD.length,FS,bad});o.style.cssText='position:fixed;top:0;left:0;width:100vw;height:40vh;z-index:99999;font:12px monospace';document.body.appendChild(o);document.title='AUDIT '+bad.length+'/'+__AUD.length})();
 </script></body>
 </html>
