@@ -376,6 +376,8 @@ pre,.art{font-family:var(--art);font-weight:400;letter-spacing:0;word-spacing:0;
 .ln{display:block;height:1.5em;line-height:1.5em;white-space:pre}
 #feat pre .ln{height:1.45em;line-height:1.45em}
 .card,#feat{overflow:hidden}
+.art .s{display:inline-block;width:.25em}
+.art .b{display:inline-block;width:.5em;text-align:center}
 
 @media(max-width:760px){
 .hin{padding-top:66px;padding-bottom:24px;gap:28px}
@@ -12295,7 +12297,9 @@ const word=()=>st.word.trim()||tr('word');
 const loc=s=>s.replace(/\[\[([^\]]*)\]\]/g,(_,x)=>{const p=x.split('|');return p[li()]??p[0]});
 const text=it=>{if(it.t==='mine'||it.imp)return it.s;const s=loc(it.s);return it.t==='txt'?s.split('{}').join(word()):s};
 const len=s=>[...s].length;
-const artHtml=s=>s.includes('\n')?s.split('\n').map(l=>`<span class="ln">${esc(l)||' '}</span>`).join(''):esc(s);
+/* multi-line art: every half-width space and every braille dot cell gets one fixed width, so the columns line up the same on every phone */
+const cell=l=>esc(l).replace(/ /g,'<span class="s"> </span>').replace(/[\u2800-\u28ff]/g,c=>`<span class="b">${c}</span>`);
+const artHtml=s=>s.includes('\n')?s.split('\n').map(l=>`<span class="ln">${l?cell(l):' '}</span>`).join(''):esc(s);
 const wide=it=>it.ml||len(text(it))>(it.t==='long'||it.t==='txt'?10:12);
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" stroke-linejoin="round"/></svg>';
 
