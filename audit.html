@@ -12498,6 +12498,7 @@ fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():nul
 const k='fuwa.rl.'+v.b;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}
 location.replace(location.pathname+'?v='+v.b+location.hash)}).catch(()=>{})})();
 window.__fuwa={items,st,draw,text};
+window.__artHtml=artHtml;
 }
 </script>
 <script>
@@ -12506,7 +12507,7 @@ window.__AUD=[{"t": "art", "s": "　　∩　 ∩\n　　| |　| |\n　 (˶ᵔ �
 const box=document.createElement('div');box.className='card ml';box.style.cssText='position:absolute;left:0;top:0;width:99999px;font-size:20px;visibility:visible';
 const pre=document.createElement('pre');pre.className='art';pre.style.cssText='font-size:20px;visibility:visible';box.appendChild(pre);document.body.appendChild(box);
 const bad=[];const rg=document.createRange();
-__AUD.forEach((p,i)=>{pre.innerHTML=artHtml(p.s);const ls=[...pre.querySelectorAll('.ln')];
+__AUD.forEach((p,i)=>{pre.innerHTML=__artHtml(p.s);const ls=[...pre.querySelectorAll('.ln')];
  const got=ls.map(l=>{rg.selectNodeContents(l);return Math.round(rg.getBoundingClientRect().width/20*1000)/1000});
  const d=got.map((g,k)=>Math.abs(g-(p.s.split('\n')[k]===''?0.5:p.w[k])));
  if(d.some(x=>x>0.02))bad.push([i,got,p.w])});
