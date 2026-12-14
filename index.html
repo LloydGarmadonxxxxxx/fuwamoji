@@ -484,6 +484,7 @@ background:radial-gradient(120% 70% at 12% -12%,rgba(255,255,255,.85),rgba(255,2
 .meng.end{animation:fwfloat 7s ease-in-out infinite}
 @keyframes fwfloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
 html{scrollbar-color:#f2a9c6 transparent}
+.meng.sig{display:inline-block;font-size:clamp(30px,3vw,40px);padding:.22em .3em .3em;margin:6px 0 -10px -.3em;background:linear-gradient(100deg,#c24c82 0%,#e0729f 30%,#fbd0e1 48%,#e0729f 64%,#c24c82 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;opacity:.85;transform:rotate(-5deg);transform-origin:left center;animation:fwsheen 10s ease-in-out infinite;filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 4px 10px rgba(224,127,171,.25))}
 /* Meng signature band: fully visible */
 .mband{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2.4vw,30px);max-width:1180px;margin:clamp(6px,1.6vw,18px) auto clamp(-14px,-1vw,-4px);padding:0 16px;position:relative;z-index:1;pointer-events:none}
 .mband .ml{flex:1;max-width:280px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,#f3aac8 70%,#e9879f);position:relative}
@@ -507,6 +508,7 @@ html{scrollbar-color:#f2a9c6 transparent}
     <span class="gb stat" id="stFav"></span>
     <span class="gb stat" id="stHist"></span>
    </div>
+   <div class="meng sig" aria-hidden="true">𝓜𝓮𝓷𝓰</div>
   </div>
   <section class="feat" data-ia="featAria">
    <div class="fhead"><h2 data-i="featH"></h2><span class="fdate" id="fdate"></span></div>
@@ -518,8 +520,6 @@ html{scrollbar-color:#f2a9c6 transparent}
   </section>
  </div>
 </header>
-
-<div class="mband" aria-hidden="true"><span class="ml"></span><span class="meng mk">𝓜𝓮𝓷𝓰</span><span class="ml r"></span></div>
 
 <main>
  <section class="panel" id="panel" data-ia="panelAria">
@@ -557,7 +557,6 @@ html{scrollbar-color:#f2a9c6 transparent}
  <div id="more" aria-hidden="true"></div>
 </main>
 
-<div class="meng end" aria-hidden="true">𝓜𝓮𝓷𝓰</div>
 <footer><b>Fuwamoji</b> · made by Kɪɴɢ ୨୧<br><span data-i="foot"></span></footer>
 
 <button class="gb pri fab" id="fab" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg><span data-i="fab"></span></button>
