@@ -500,6 +500,35 @@ html{scrollbar-color:#f2a9c6 transparent}
 .chip.on,.chip.on:hover{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.1)),var(--cg);border-color:#fff;color:#b8396f;box-shadow:var(--cgin),inset 0 0 0 1.5px rgba(236,130,175,.38),var(--cgsh2)}
 .lang button[aria-pressed=true],.seg i{background:var(--cg);border:1px solid #fff;box-shadow:var(--cgin),var(--cgsh)}
 .fab,.fab:hover{color:#c13f77;font-weight:700}
+/* ==== Polish pass: calmer, cleaner, premium ==== */
+.hero h1{animation:none;background:linear-gradient(100deg,#c9497f 0%,#e27aa5 70%,#eea0c0 100%);-webkit-background-clip:text;background-clip:text;filter:none;font-size:clamp(52px,6.2vw,80px);letter-spacing:-.015em;margin-bottom:16px}
+.hero h1 span{-webkit-text-fill-color:#e78bb1}
+.hero .eye{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;font-size:15px;letter-spacing:.1em;color:#c0567f;margin:0 0 18px}
+.hero .eye::before{width:6px;height:6px;box-shadow:none}
+.hero .lead{max-width:29em;color:#86677a}
+.stat,.gb.stat{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0 12px 0 0!important}
+.sigw{margin-top:22px}
+#feat{background:none!important;border:0!important;box-shadow:none!important}
+.feat .fhead{padding-bottom:12px;border-bottom:1px solid rgba(236,180,205,.28)}
+.lbl{font-size:11.5px;letter-spacing:.14em;color:#b48a9e;font-weight:700;margin:0 0 10px}
+.chips{gap:8px}
+.chip{min-height:34px;padding:5px 14px;font-size:13.5px;font-weight:600;color:#8a6b7c;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 .5px rgba(150,110,130,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.chip:hover{background:rgba(255,255,255,.72);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(150,110,130,.22);transform:none}
+.chip.on,.chip.on:hover{background:rgba(255,255,255,.92);color:#bd3d74;border-color:#fff;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1.5px rgba(232,128,172,.5),0 4px 12px -4px rgba(200,90,140,.28)}
+.card{background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.95);border-radius:20px;box-shadow:0 0 0 .5px rgba(190,140,165,.2),0 1px 2px rgba(150,90,120,.04),0 12px 26px -16px rgba(170,100,135,.28)}
+.card:hover{background:rgba(255,255,255,.92);border-color:#fff;transform:translateY(-2px);box-shadow:0 0 0 .5px rgba(210,130,170,.34),0 2px 4px rgba(150,90,120,.05),0 18px 34px -16px rgba(200,100,150,.34)}
+.card pre{font-size:21px}.card.t-short pre{font-size:25px}
+.lab{font-size:11px;letter-spacing:.06em;color:#c3a5b4}
+.heart{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#d97fa7;transition:opacity .2s,transform .25s}
+.heart::before{display:none}
+@media(hover:hover){.card .heart:not(.on){opacity:0}.card:hover .heart,.card:focus-within .heart{opacity:1}}
+@media(max-width:760px){
+ #tags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 28px),transparent)}
+ #tags::-webkit-scrollbar{display:none}
+ #tags .chip{flex:none}
+ .hero h1{font-size:52px}
+ .card pre{font-size:19px}.card.t-short pre{font-size:23px}
+}
 /* Meng signature band: fully visible */
 .mband{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2.4vw,30px);max-width:1180px;margin:clamp(6px,1.6vw,18px) auto clamp(-14px,-1vw,-4px);padding:0 16px;position:relative;z-index:1;pointer-events:none}
 .mband .ml{flex:1;max-width:280px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,#f3aac8 70%,#e9879f);position:relative}
@@ -511,7 +540,6 @@ html{scrollbar-color:#f2a9c6 transparent}
 </head>
 <body>
 <header class="hero">
- <div class="spk" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i></div>
  <div class="hin">
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ja" aria-pressed="true">日本語</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="zh" aria-pressed="false">中文</button></div>
   <div>
