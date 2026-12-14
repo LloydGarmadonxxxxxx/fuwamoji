@@ -8,11 +8,13 @@
 <title>Fuwamoji ふわもじ</title>
 <meta name="claude:search" content="Fuwamoji is a cute kaomoji and text-decoration material site. Tap any card to copy a kaomoji, sparkle decoration, divider line or multi-line ASCII art, filter by kind and mood, save favourites and see copy history. Soft pink and white pastel look with rounded white cards and glassy buttons, like a Japanese kawaii emoticon library.">
 <link rel="icon" href="favicon.svg?v=__BUILD__" type="image/svg+xml">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#fde6ef">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700;900&family=Mochiy+Pop+P+One&family=ZCOOL+KuaiLe&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light only;
 --bg:light-dark(#fffafc,#141218);--grid:light-dark(#fcecf3,#1c1a22);
 --card:light-dark(#fff,#1f1c25);--line:light-dark(#f7e2eb,#2f2a36);
 --ink:light-dark(#4b3f46,#efebf4);--sub:light-dark(#d77aa2,#d9afc8);--mut:light-dark(#a08b95,#a89fb0);
@@ -26,7 +28,7 @@
 --ui:"M PLUS Rounded 1c",-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Hiragino Sans","Helvetica Neue","Microsoft YaHei",system-ui,sans-serif;
 --km:-apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC","Noto Sans JP","Noto Sans SC","Segoe UI Symbol","Microsoft YaHei",system-ui,sans-serif;
 --rd:"M PLUS Rounded 1c",var(--ui)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html,:root[data-theme]{color-scheme:light only}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ui);overflow-x:clip;-webkit-font-smoothing:antialiased;
@@ -303,6 +305,8 @@ border-color:light-dark(rgba(255,255,255,.95),rgba(240,160,195,.35));box-shadow:
 input,textarea{background:light-dark(rgba(255,255,255,.5),rgba(20,18,26,.6));border:1px solid light-dark(rgba(255,255,255,.9),rgba(255,255,255,.12));
 -webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);box-shadow:inset 0 1px 3px light-dark(rgba(220,120,160,.12),rgba(0,0,0,.3)),0 0 0 .5px light-dark(rgba(225,130,170,.2),transparent)}
 input:focus,textarea:focus{background:light-dark(rgba(255,255,255,.78),rgba(20,18,26,.8));box-shadow:0 0 0 4px light-dark(rgba(246,170,200,.35),rgba(187,106,142,.35))}
+html{background:#fffafc;scrollbar-color:#f4b4cc #fff5f9}
+input,textarea,select,button{color-scheme:light}
 </style>
 </head>
 <body>
