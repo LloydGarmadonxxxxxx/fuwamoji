@@ -505,7 +505,7 @@ html{scrollbar-color:#f2a9c6 transparent}
 .hero h1 span{-webkit-text-fill-color:#e78bb1}
 .hero .eye{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;font-size:15px;letter-spacing:.1em;color:#c0567f;margin:0 0 18px}
 .hero .eye::before{width:6px;height:6px;box-shadow:none}
-.hero .lead{max-width:29em;color:#86677a}
+.hero .lead{max-width:29em;color:#86677a;word-break:auto-phrase;text-wrap:pretty}
 .stat,.gb.stat{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0 12px 0 0!important}
 .sigw{margin-top:22px}
 #feat{background:none!important;border:0!important;box-shadow:none!important}
@@ -529,6 +529,33 @@ html{scrollbar-color:#f2a9c6 transparent}
  .hero h1{font-size:52px}
  .card pre{font-size:19px}.card.t-short pre{font-size:23px}
 }
+/* ==== Liquid glass, for real: colour behind, clear glass in front ==== */
+html{background:#fff6fa}
+body{background:#fff6fa!important}
+body::before{background:
+ radial-gradient(34vmax 30vmax at 6% 8%,rgba(255,150,196,.62),transparent 62%),
+ radial-gradient(30vmax 26vmax at 96% 4%,rgba(255,190,160,.55),transparent 62%),
+ radial-gradient(32vmax 30vmax at 82% 52%,rgba(200,170,255,.48),transparent 62%),
+ radial-gradient(30vmax 28vmax at 12% 70%,rgba(150,205,255,.42),transparent 62%),
+ radial-gradient(34vmax 28vmax at 55% 100%,rgba(255,165,205,.5),transparent 62%),
+ radial-gradient(22vmax 18vmax at 48% 28%,rgba(255,215,235,.7),transparent 70%)!important}
+:root{--lgx:radial-gradient(120% 70% at 50% -20%,rgba(255,255,255,.65),rgba(255,255,255,0) 58%),linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.14));
+--lgxe:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(255,255,255,.55),inset 1px 0 0 rgba(255,255,255,.45),inset -1px 0 0 rgba(255,255,255,.45),inset 0 0 22px rgba(255,255,255,.28);
+--lgxs:0 1px 2px rgba(140,70,110,.06),0 10px 28px -10px rgba(150,70,115,.28);
+--lgbf:blur(22px) saturate(210%) brightness(1.05)}
+.feat,.panel,.card,.gb,.chip,.lang,.seg,input,textarea,.sigw{-webkit-backdrop-filter:var(--lgbf)!important;backdrop-filter:var(--lgbf)!important}
+.feat,.panel{background:var(--lgx)!important;border:1px solid rgba(255,255,255,.6)!important;box-shadow:var(--lgxe),0 2px 6px rgba(140,70,110,.06),0 30px 60px -24px rgba(150,70,115,.32)!important}
+.card{background:var(--lgx);border:1px solid rgba(255,255,255,.62);box-shadow:var(--lgxe),var(--lgxs)}
+.card:hover{background:radial-gradient(120% 70% at 50% -20%,rgba(255,255,255,.8),rgba(255,255,255,0) 58%),linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.24));border-color:rgba(255,255,255,.9);box-shadow:var(--lgxe),0 2px 4px rgba(140,70,110,.06),0 20px 38px -14px rgba(150,70,115,.36)}
+.gb,.chip,.lang,.seg,.sigw{background:var(--lgx);border:1px solid rgba(255,255,255,.66);box-shadow:var(--lgxe),var(--lgxs)}
+.gb:not(.pri):not(.stat):hover,.chip:hover{background:radial-gradient(120% 70% at 50% -20%,rgba(255,255,255,.85),rgba(255,255,255,0) 60%),linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.26));border-color:rgba(255,255,255,.95);box-shadow:var(--lgxe),0 14px 30px -12px rgba(150,70,115,.34)}
+.gb.pri,.gb.pri:hover{background:radial-gradient(120% 70% at 50% -20%,rgba(255,255,255,.7),rgba(255,255,255,0) 58%),linear-gradient(180deg,rgba(255,210,228,.36),rgba(255,180,212,.22));border:1px solid rgba(255,255,255,.75);color:#bd3a73;box-shadow:var(--lgxe),var(--lgxs)}
+.chip.on,.chip.on:hover{background:radial-gradient(120% 70% at 50% -20%,rgba(255,255,255,.95),rgba(255,255,255,.2) 60%),linear-gradient(180deg,rgba(255,255,255,.66),rgba(255,255,255,.4));color:#bd3a73;border-color:#fff;box-shadow:var(--lgxe),inset 0 0 0 1.5px rgba(232,128,172,.45),0 10px 22px -10px rgba(200,80,140,.4)}
+.lang button[aria-pressed=true],.seg i,.seg [aria-selected=true]{background:radial-gradient(120% 70% at 50% -20%,#fff,rgba(255,255,255,.4) 70%)!important;border:1px solid #fff!important;box-shadow:inset 0 1px 0 #fff,0 4px 12px -4px rgba(150,70,115,.3)!important}
+input,textarea{background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.22))!important;border:1px solid rgba(255,255,255,.7)!important;box-shadow:inset 0 1px 2px rgba(140,70,110,.08),inset 0 -1px 0 rgba(255,255,255,.7),0 0 0 .5px rgba(150,100,125,.14)!important}
+input:focus,textarea:focus{background:rgba(255,255,255,.62)!important;box-shadow:inset 0 1px 2px rgba(140,70,110,.08),0 0 0 4px rgba(255,170,205,.3)!important}
+.stat,.gb.stat{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.feat,.panel,.card,.gb,.chip,.lang,.seg{background:rgba(255,255,255,.86)!important}}
 /* Meng signature band: fully visible */
 .mband{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2.4vw,30px);max-width:1180px;margin:clamp(6px,1.6vw,18px) auto clamp(-14px,-1vw,-4px);padding:0 16px;position:relative;z-index:1;pointer-events:none}
 .mband .ml{flex:1;max-width:280px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,#f3aac8 70%,#e9879f);position:relative}
