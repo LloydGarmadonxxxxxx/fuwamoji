@@ -422,6 +422,13 @@ input:focus,textarea:focus{background:rgba(255,255,255,.88);border-color:#fff;bo
 .stat,.stat:hover{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;transform:none}
 .stat::before{display:none}
 .stat+.stat::before{display:inline;content:"·";position:static;inset:auto;border-radius:0;background:none;margin:0 12px;color:#e0b3c6;opacity:1}
+
+/* ===== Meng signature accent ===== */
+@font-face{font-family:FuwaSign;src:url(data:font/woff2;base64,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)format("woff2");font-display:block}
+h1{position:relative;display:inline-block}
+.sig{position:absolute;left:100%;bottom:-.2em;margin-left:.12em;font:400 .5em/1 FuwaSign,"Cambria Math","STIX Two Math","Noto Sans Math",serif;background:linear-gradient(100deg,#f29bbf 0%,#d9709f 60%,#c86497 100%);-webkit-background-clip:text;background-clip:text;color:transparent;transform:rotate(-9deg);transform-origin:0 100%;white-space:nowrap;pointer-events:none;user-select:none;letter-spacing:.01em;filter:drop-shadow(0 2px 6px rgba(230,130,175,.25))}
+.sig::after{content:"";position:absolute;left:.1em;right:-.1em;bottom:-.14em;height:.09em;border-radius:1em;background:linear-gradient(90deg,rgba(242,155,191,.0),rgba(242,155,191,.85) 30%,rgba(217,112,159,.7) 80%,rgba(217,112,159,0))}
+footer .fsig{font-family:FuwaSign,"Cambria Math",serif;color:var(--sub);font-size:1.15em;margin-left:.15em}
 </style>
 </head>
 <body>
@@ -429,7 +436,7 @@ input:focus,textarea:focus{background:rgba(255,255,255,.88);border-color:#fff;bo
  <div class="hin">
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ja" aria-pressed="true">日本語</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="zh" aria-pressed="false">中文</button></div>
   <div>
-   <h1>Fuwamoji <span>♡</span></h1>
+   <h1>Fuwamoji <span>♡</span><i class="sig" aria-hidden="true">𝓜𝓮𝓷𝓰</i></h1>
    <p class="eye" data-i="eye"></p>
    <p class="lead" data-i="lead"></p>
    <div class="stats">
@@ -485,7 +492,7 @@ input:focus,textarea:focus{background:rgba(255,255,255,.88);border-color:#fff;bo
  <div id="more" aria-hidden="true"></div>
 </main>
 
-<footer><b>Fuwamoji</b> · made by Kɪɴɢ ୨୧<br><span data-i="foot"></span></footer>
+<footer><b>Fuwamoji</b> · made by Kɪɴɢ ୨୧ <span class="fsig">𝓜𝓮𝓷𝓰</span><br><span data-i="foot"></span></footer>
 
 <button class="gb pri fab" id="fab" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg><span data-i="fab"></span></button>
 <input type="file" id="impFile" accept=".txt,text/plain" tabindex="-1" aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0">
