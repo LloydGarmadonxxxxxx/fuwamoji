@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -134,8 +134,16 @@ box-shadow:0 10px 30px rgba(0,0,0,.2);transition:opacity .25s,transform .5s var(
 footer{text-align:center;color:var(--mut);font-size:14px;padding:0 16px 40px}
 footer b{font:800 15px var(--rd);color:var(--sub)}
 
+.hin{position:relative}
+.lang{position:absolute;top:14px;right:20px;z-index:2;display:flex;padding:3px;border-radius:999px;background:var(--glass);border:.5px solid var(--glassl);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 2px 10px light-dark(rgba(110,80,140,.12),rgba(0,0,0,.4))}
+.lang button{appearance:none;border:0;background:none;min-height:32px;min-width:44px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer;transition:background .3s,color .3s,transform .45s var(--spring)}
+.lang button:active{transform:scale(.94)}
+.lang button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.lang button:focus-visible{outline:3px solid var(--hovl);outline-offset:1px}
+
 @media(max-width:760px){
-.hin{grid-template-columns:minmax(0,1fr);padding:30px 16px 26px;gap:22px}
+.hin{grid-template-columns:minmax(0,1fr);padding:62px 16px 26px;gap:22px}
+.lang{top:14px;right:16px}
 .lead{font-size:16px;margin-bottom:16px}
 .row2{grid-template-columns:minmax(0,1fr)}
 .panel{padding:16px;border-radius:22px}
@@ -154,55 +162,56 @@ footer b{font:800 15px var(--rd);color:var(--sub)}
 <body>
 <header class="hero">
  <div class="hin">
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ja" aria-pressed="true">日本語</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
   <div>
-   <p class="eye">ふわもじ ୨୧ 软乎乎的颜文字</p>
+   <p class="eye" data-i="eye"></p>
    <h1>Fuwamoji <span>♡</span></h1>
-   <p class="lead">一整间可爱颜文字和小装饰的素材屋。点一下卡片就复制好了，喜欢的点 ♡ 收起来。</p>
+   <p class="lead" data-i="lead"></p>
    <div class="stats">
-    <span class="gb stat">素材 <b id="sTotal">0</b> 个</span>
-    <span class="gb stat">已收藏 <b id="sFav">0</b></span>
-    <span class="gb stat">复制过 <b id="sHist">0</b></span>
+    <span class="gb stat" id="stTotal"></span>
+    <span class="gb stat" id="stFav"></span>
+    <span class="gb stat" id="stHist"></span>
    </div>
   </div>
-  <section class="feat" aria-label="今日份颜文字">
-   <div class="fhead"><h2>今日份的一只 ⋆˚✿</h2><span class="fdate" id="fdate"></span></div>
+  <section class="feat" data-ia="featAria">
+   <div class="fhead"><h2 data-i="featH"></h2><span class="fdate" id="fdate"></span></div>
    <div id="feat"><pre></pre></div>
    <div class="fbtns">
-    <button class="gb" id="featNext" type="button">换一只</button>
-    <button class="gb pri" id="featCopy" type="button">复制这只</button>
+    <button class="gb" id="featNext" type="button" data-i="featNext"></button>
+    <button class="gb pri" id="featCopy" type="button" data-i="featCopy"></button>
    </div>
   </section>
  </div>
 </header>
 
 <main>
- <section class="panel" id="panel" aria-label="筛选">
+ <section class="panel" id="panel" data-ia="panelAria">
   <div class="row2">
-   <label class="field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="搜一搜：猫猫、爱心、晚安、星星…" autocomplete="off"></label>
-   <label class="wl"><span class="lbl">装饰字</span><input id="word" type="text" maxlength="24" placeholder="输入你的字" autocomplete="off"></label>
+   <label class="field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg><input id="q" type="search" data-ip="qPh" autocomplete="off"></label>
+   <label class="wl"><span class="lbl" data-i="wordLbl"></span><input id="word" type="text" maxlength="24" data-ip="wordPh" autocomplete="off"></label>
   </div>
-  <div><p class="lbl">种类</p><div class="chips" id="types"></div></div>
-  <div><p class="lbl">主题</p><div class="chips" id="tags"></div></div>
+  <div><p class="lbl" data-i="typesLbl"></p><div class="chips" id="types"></div></div>
+  <div><p class="lbl" data-i="tagsLbl"></p><div class="chips" id="tags"></div></div>
  </section>
 
  <div class="seg" id="seg" role="tablist">
   <i aria-hidden="true"></i>
-  <button type="button" role="tab" data-view="all" aria-selected="true">全部素材</button>
-  <button type="button" role="tab" data-view="fav" aria-selected="false">♡ 收藏 <b id="nFav">0</b></button>
-  <button type="button" role="tab" data-view="hist" aria-selected="false">复制记录 <b id="nHist">0</b></button>
-  <button type="button" role="tab" data-view="mine" aria-selected="false">＋ 我收的 <b id="nMine">0</b></button>
+  <button type="button" role="tab" data-view="all" aria-selected="true"><span data-i="segAll"></span></button>
+  <button type="button" role="tab" data-view="fav" aria-selected="false"><span data-i="segFav"></span> <b id="nFav">0</b></button>
+  <button type="button" role="tab" data-view="hist" aria-selected="false"><span data-i="segHist"></span> <b id="nHist">0</b></button>
+  <button type="button" role="tab" data-view="mine" aria-selected="false"><span data-i="segMine"></span> <b id="nMine">0</b></button>
  </div>
 
  <div class="bar">
-  <p class="count"><span id="count">0</span> 个素材<small id="hint">点卡片就能复制</small></p>
+  <p class="count"><span id="count"></span><small id="hint"></small></p>
   <div class="sort">
-   <button class="gb clear" id="clear" type="button" hidden>清空记录</button>
-   <label for="sort">排序</label>
+   <button class="gb clear" id="clear" type="button" hidden data-i="clear"></button>
+   <label for="sort" data-i="sortLbl"></label>
    <select id="sort">
-    <option value="rec">推荐顺序</option>
-    <option value="rand">随机打乱</option>
-    <option value="short">短的在前</option>
-    <option value="long">长的在前</option>
+    <option value="rec" data-i="sRec"></option>
+    <option value="rand" data-i="sRand"></option>
+    <option value="short" data-i="sShort"></option>
+    <option value="long" data-i="sLong"></option>
    </select>
   </div>
  </div>
@@ -210,9 +219,9 @@ footer b{font:800 15px var(--rd);color:var(--sub)}
  <div class="grid" id="grid"></div>
 </main>
 
-<footer><b>Fuwamoji</b> · made by Kɪɴɢ ୨୧<br>收藏和复制记录只存在你自己的浏览器里</footer>
+<footer><b>Fuwamoji</b> · made by Kɪɴɢ ୨୧<br><span data-i="foot"></span></footer>
 
-<button class="gb pri fab" id="fab" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>搜索筛选</button>
+<button class="gb pri fab" id="fab" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg><span data-i="fab"></span></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="text/plain" id="data">
@@ -446,9 +455,9 @@ w(ﾟДﾟ)w
 ヾ(•ω•`)o
 (˶ˆᗜˆ˵)ﾉ hi!
 (｡・∀・)ノ゛
-(≧▽≦)/ 早安
+(≧▽≦)/ [[おはよう|good morning]]
 (ﾉ´ヮ`)ﾉ*: ･ﾟ
-(*ˊᗜˋ*)/ 谢谢你
+(*ˊᗜˋ*)/ [[ありがとう|thank you]]
 @kao 晚安
 (￣o￣) . z Z
 (－_－) zzZ
@@ -508,7 +517,7 @@ U・ᴥ・U
 (ง'̀-'́)ง
 ᕦ(・ᴗ・)ᕤ
 o(*≧▽≦)ツ
-＼(＾O＾)／ 冲鸭
+＼(＾O＾)／ [[いくぞー|let’s go]]
 (•̀ᴗ•́)و ̑̑
 @kao 音乐
 ヾ(´〇`)ﾉ♪♪♪
@@ -524,7 +533,7 @@ o(*≧▽≦)ツ
 　 ∩ ∩
 　(｡•ㅅ•｡)
 　 c(♡)っ
-送你一颗小心心
+[[小さなハートをどうぞ|a little heart for you]]
 ~~
 　ᕱ ᕱ　⋆
 　( • ̫ • )
@@ -532,13 +541,13 @@ o(*≧▽≦)ツ
 ~~
 ⋆｡˚　　　˚｡⋆
 　ʕっ•ᴥ•ʔっ
-　　抱抱你～
+　　[[ぎゅーっ～|hugs～]]
 ⋆｡˚　　　˚｡⋆
 ~~
 　 ∧,,,∧
 　(  ̳• · • ̳)
 　/　 づ旦~~
-今天也辛苦啦
+[[今日もおつかれさま|you did great today]]
 ~~
 　(\ /)
 　( . .) ♡
@@ -546,39 +555,39 @@ o(*≧▽≦)ツ
 ~~
 　　∪･ω･∪
 　 ⊂_ヽ　 ♪
-散步时间到 ₊˚
+[[おさんぽタイム|walk time]] ₊˚
 ~~
 　ฅ^•ﻌ•^ฅ
 　ฅ^•ﻌ•^ฅ
 　ฅ^•ﻌ•^ฅ
-猫猫叠叠乐
+[[ねこタワー|cat tower]]
 ~~
 　✿　∩∩　✿
 　 (｡•ㅅ•｡)
-今天的花开好了
+[[今日のお花が咲いたよ|today’s flowers bloomed]]
 ~~
 　 ( ˙꒳​˙ )
 　 /⌒ ⌒\
-啃瓜子中 ⋆ ˚
+[[ひまわりの種もぐもぐ|nom nom seeds]] ⋆ ˚
 ~~
 　 ૮ ˶ᵔ ᵕ ᵔ˶ ა
 　 /　づ　づ
-狗狗在等你回家
+[[わんこがおかえりを待ってるよ|doggo is waiting for you]]
 @art 星空
 　⋆　 ˚｡　　✦
 　　☾　　　 ⋆
 　 ᐢ..ᐢ　 ˚
 　( ˘ᵕ˘ ) zzz
-　⋆ 晚安好梦 ⋆
+　⋆ [[おやすみ いい夢を|good night, sweet dreams]] ⋆
 ~~
 　　　✦
 　 ⋆ ˚｡ ⋆
 　(っ˘ω˘ς)
-许个愿吧 ˚₊‧
+[[願いごとしよ|make a wish]] ˚₊‧
 ~~
 　⋆　☾　˚
 　/ᐠ｡ꞈ｡ᐟ\
-喵～晚安 ⋆
+[[にゃ～おやすみ|meow～ good night]] ⋆
 ~~
 　˚　 ⋆ 　✦　 ˚
 　　☾　　　 ⋆
@@ -597,31 +606,31 @@ o(*≧▽≦)ツ
 　　　♡
 ~~
 　ʕ•ᴥ•ʔ ♡ ʕ•ᴥ•ʔ
-　　 永远一起
+　　 [[ずっといっしょ|together forever]]
 ~~
 　 ♡　 ♡
 　(っ˘ω˘ς )
-比个心给你
+[[ハートをあげる|sending you a heart]]
 ~~
 　 ┌─────┐
 　 │ ✉︎ ♡ │
 　 └─────┘
-⸜(｡˃ ᵕ ˂ )⸝ 有你的信～
+⸜(｡˃ ᵕ ˂ )⸝ [[お手紙です～|you’ve got mail～]]
 @art 日常
 　☁︎ ☁︎ ☁︎
 　 ⸝ ⸝ ⸝ ⸝
 　(｡•́︿•̀｡)☂
-下雨天也要好好的
+[[雨の日もいい日に|have a cozy rainy day]]
 ~~
 　❄︎　 ˚ 　❄︎
 　 ˚　❄︎　 ˚
 　( ˘ ᵕ ˘ )
-下雪啦 ˚₊‧
+[[雪だ～|it’s snowing]] ˚₊‧
 ~~
 　＼　 ／
 　 ٩(๑•̀ㅂ•́)و
 　／　 ＼
-冲鸭 ✧
+[[いくぞー|let’s go]] ✧
 ~~
 ♪ ヽ(•‿•)ノ ♪
 　　 (　 )
@@ -634,9 +643,9 @@ o(*≧▽≦)ツ
 @art 节日
 　　˚ ⋆ ｡ ˚
 　　ｉｉｉｉ
-　┏┷┷┷┷┓
-　┃生日快乐┃
-　┗━━━━┛
+　┏[[┷┷┷┷┷┷┷|┷┷┷┷┷┷┷┷]]┓
+　┃[[おたんじょうび|ＢＩＲＴＨＤＡＹ]]┃
+　┗[[━━━━━━━|━━━━━━━━]]┛
 　 ٩(ˊᗜˋ*)و♡
 ~~
 　　　★
@@ -648,7 +657,7 @@ Merry Christmas ⋆
 ~~
 　 ✧ ⋆ ✧
 　(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧
-新年快乐 ₊˚⊹
+[[あけおめ|happy new year]] ₊˚⊹
 @txt 装饰字
 ‧₊˚✩ {} ✩˚₊‧
 ꒰ა {} ໒꒱
@@ -935,14 +944,14 @@ Merry Christmas ⋆
 ヾ(´∀`)ﾉ
 (✿◠‿◠)ﾉ
 ヾ(^▽^*)))
-(*￣▽￣)ノ 拜拜
-(っ´▽`)っ 来啦
+(*￣▽￣)ノ [[ばいばい|bye bye]]
+(っ´▽`)っ [[来たよ|here I am]]
 @kao 晚安
 (_ _).｡o○
 (ᴗ_ ᴗ。)
 (⸝⸝ᴗ﹏ᴗ⸝⸝) ᶻ 𝗓
 (っ- ‸ - ς) zzz
-(⌒‿⌒)ﾉ 晚安
+(⌒‿⌒)ﾉ [[おやすみ|good night]]
 (~﹃~)~zZ
 (-.-)Zzz...
 ☾ ⋆ (˘ᵕ˘) ⋆
@@ -992,11 +1001,11 @@ U^ェ^U
 (๑╹ڡ╹)╭ ～ ♡
 ( ˙▿˙ )🍡
 (*´﹃｀*)
-(っ˘ڡ˘ς) 好吃
-ヾ(*´∀｀*)ﾉ 开饭啦
+(っ˘ڡ˘ς) [[おいしい|yummy]]
+ヾ(*´∀｀*)ﾉ [[いただきます|let’s eat]]
 ( ˘ᵕ˘ )っ🍵
 (っ'-')╮ =͟͟͞͞🍩
-( ・ω・)っ旦~ 请喝茶
+( ・ω・)っ旦~ [[お茶どうぞ|have some tea]]
 (o´〰`o)
 @kao 加油
 (ง •̀ω•́)ง✧
@@ -1008,7 +1017,7 @@ U^ェ^U
 ٩(ˊ〰ˋ*)و
 (๑•̀ㅁ•́ฅ)
 ( •̀ᄇ• ́)ﻭ✧
-(ﾉ>ω<)ﾉ 加油
+(ﾉ>ω<)ﾉ [[がんばれ|you got this]]
 @kao 音乐
 ♪(๑ᴖ◡ᴖ๑)♪
 ♪ (｡´＿●`)ﾉ┌iii┐ヾ(´○＿`*) ♪
@@ -1025,7 +1034,7 @@ U^ェ^U
 (*￣▽￣)b
 (￣ー￣)ｂ
 (＾～＾)ゞ
-(｡•̀ᴗ-)✧ 好耶
+(｡•̀ᴗ-)✧ [[やったー|yay]]
 (☞ﾟヮﾟ)☞
 ☜(ﾟヮﾟ☜)
 (>人<;)
@@ -1048,12 +1057,12 @@ U^ェ^U
 ~~
 　 (\__/)
 　 (•ㅅ•)
-　 /　 づ 给你
+　 /　 づ [[どうぞ|for you]]
 ~~
 　ʕ•ᴥ•ʔ
 　(っ ⊂)
 　 U U
-熊熊站岗中
+[[くまさん見張り中|bear on duty]]
 ~~
 　 ∧＿∧
 　 ( ˘ω˘ )
@@ -1063,44 +1072,44 @@ U^ェ^U
 　∩　∩
 (　・ω・)
 ｜ つ　つ
-しーＪ 偷看
+しーＪ [[ちらっ|peek]]
 ~~
 　 ⋆ ᘛ⁐̤ᕐᐷ ⋆
-　小老鼠路过 ₊˚
+　[[ねずみさん通ります|mouse passing by]] ₊˚
 ~~
 　 ＿＿
 　(・Θ・)
 　 /⌒⌒\
-　小鸡一只
+　[[ひよこ一羽|one little chick]]
 ~~
 　<°)))><
 　　 <°)))><
 　<°)))><
-鱼群出动 ⋆
+[[おさかな出動|fish squad go]] ⋆
 ~~
 　 ૮ ・ﻌ・ა
 　 /っ　っ
 　　しーＪ
-等你摸摸头
+[[なでなで待ち|waiting for head pats]]
 ~~
 　 ʕ•ᴥ•ʔ ʕ•ᴥ•ʔ ʕ•ᴥ•ʔ
-　　熊熊三兄弟
+　　[[くま三兄弟|three bear bros]]
 ~~
 　　₍ᐢ. ̫.ᐢ₎
 　 ⊂(　　 )⊃
 　　 し　J
-抱一下嘛 ♡
+[[ぎゅってして|hug me]] ♡
 @art 爱心
 　 ♡　　♡
 ♡ (˶ᵔ ᵕ ᵔ˶) ♡
 　 ♡　　♡
 ~~
 　ʕっ•ᴥ•ʔっ♡ʕ•ᴥ•ʔ
-　　 抱住
+　　 [[ぎゅっ|hug]]
 ~~
 　 ♡ ‧₊˚
 (っ˘з(˘⌣˘ )
-　 啾 ₊˚⊹
+　 [[ちゅっ|smooch]] ₊˚⊹
 ~~
 　 ┏━━━━━━┓
 　 ┃ ♡ LOVE ♡ ┃
@@ -1109,12 +1118,12 @@ U^ェ^U
 ~~
 　♡̷̷̷ ⋆ ♡̷̷̷
 　(っ´ω`c)
-你是最好的 ˚₊‧
+[[あなたが一番|you’re the best]] ˚₊‧
 @art 星空
 　☾ ⋆ ˚
 　 ˚ ｡ ⋆　✦
 　 (ᴗ˳ᴗ) ᶻᶻ
-　⋆ ˚｡ 做个好梦
+　⋆ ˚｡ [[いい夢を|sweet dreams]]
 ~~
 　　 ✦
 　 ⋆ ˚ ⋆
@@ -1123,29 +1132,29 @@ U^ェ^U
 　　 ✦
 ~~
 　˚ ⋆ ✦ ⋆ ˚
-　流 星 许 愿
+　[[願 い ご と|m a k e  a  w i s h]]
 　　 ☆彡
 (っ˘ω˘ς) 🙏
 @art 日常
 　 ┌───┐
-　 │ ˘ᵕ˘ │ 叮咚
+　 │ ˘ᵕ˘ │ [[ピンポーン|ding dong]]
 　 └┬─┬┘
-　快递到了 ⋆
+　[[お届けものです|delivery’s here]] ⋆
 ~~
 　 （ ）
 　 （ ）
 　┌──┐
-　│♨ │ 热乎乎
+　│♨ │ [[ほかほか|piping hot]]
 　└──┘
 ~~
 　(っ•̀ω•́)っ✎⁾⁾
-　 ＿＿＿＿＿
-　 │今天要努力│
-　 ￣￣￣￣￣
+　 [[＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿]]
+　 │[[今日もがんばる|ＤＯ　ＭＹ　ＢＥＳＴ]]│
+　 [[￣￣￣￣￣￣￣|￣￣￣￣￣￣￣￣￣￣]]
 ~~
 　☀︎　 ˚　 ☁︎
 　 ヽ(•‿•)ノ
-　好天气出门啦
+　[[いい天気だし、おでかけ|nice day for a walk]]
 ~~
 　 ⌒⌒⌒⌒⌒
 　 ☂︎(｡•́︿•̀｡)
@@ -1153,15 +1162,15 @@ U^ェ^U
 ~~
 　 ♪ ♫
 (〜￣▽￣)〜
-　 跳个舞
+　 [[おどろ～|let’s dance]]
 ~~
 　(｀・ω・´)ゞ
-　　 收到！
+　　 [[りょうかい！|got it!]]
 ~~
 　 ＿＿＿
 　│ OFF│
 　 ￣￣￣
-(ᴗ_ ᴗ。) 下班啦
+(ᴗ_ ᴗ。) [[おしごとおわり|off work]]
 
 ~~
 　 ⋆ ˚ 🎈
@@ -1173,15 +1182,15 @@ U^ェ^U
 　 ⋆❀⋆✿⋆
 　 ⋆✿⋆❀⋆✿⋆
 　　 ┃┃
-　 ⋆ 圣诞快乐 ⋆
+　 ⋆ [[メリクリ|merry christmas]] ⋆
 ~~
 　 ⊹ ˚ ₊ ⊹
 　ʕ•ᴥ•ʔ♡ʕ•ᴥ•ʔ
-　情人节快乐
+　[[ハッピーバレンタイン|happy valentine’s]]
 ~~
 　 ✿　 ✿
 　(｡•ᴗ•｡)ﾉ
-　 春天来啦 ˚₊‧
+　 [[春が来た|spring is here]] ˚₊‧
 ~~
 
 @txt 装饰字
@@ -1261,8 +1270,42 @@ U^ェ^U
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TYPES=[['all','全部'],['short','短装饰'],['long','长装饰'],['kao','颜文字'],['art','多行图'],['txt','文字装饰']];
-const TN=Object.fromEntries(TYPES);TN.mine='我收的';
+const I={
+ja:{eye:'ふわもじ ୨୧ ゆるかわ顔文字',lead:'かわいい顔文字と小さな飾りが集まった素材屋さん。カードをタップするとコピーできて、気に入ったものは ♡ で保存できます。',
+ stTotal:'素材 {n} 個',stFav:'お気に入り {n}',stHist:'コピー {n}',featAria:'今日の顔文字',featH:'今日のいっぴき ⋆˚✿',featNext:'チェンジ',featCopy:'これをコピー',
+ panelAria:'絞り込み',qPh:'さがす：ねこ、ハート、おやすみ、ほし…',wordLbl:'飾り文字',wordPh:'好きな言葉を入力',typesLbl:'種類',tagsLbl:'テーマ',
+ segAll:'すべて',segFav:'♡ お気に入り',segHist:'コピー履歴',segMine:'＋ マイ',count:'{n} 個',
+ hAll:'タップでコピー',hHist:'最近コピーした順',hMine:'あなたが追加したもの',clear:'履歴を消す',sortLbl:'並び順',
+ sRec:'おすすめ順',sRand:'シャッフル',sShort:'短い順',sLong:'長い順',foot:'お気に入りとコピー履歴は、あなたのブラウザの中だけに保存されます',fab:'さがす',
+ word:'今日もいい日',copyAria:'コピー：',ok:'コピーしたよ ✓',delAria:'削除',favAria:'お気に入り',
+ eAll:'見つかりませんでした。ほかの言葉でさがしてみてね',eFav:'まだお気に入りがありません。カード右上の ♡ をタップしてね',eHist:'まだコピーしていません。好きなカードをタップしてみてね',eMine:'ほかで見つけた顔文字を上に貼りつけると、ここに保存できます',
+ addP:'ほかで見つけた顔文字を貼りつけてね。このデバイスのブラウザにだけ保存されます ⋆',addPh:'ここに貼りつけ…',addAria:'追加する顔文字',addBtn:'＋ 追加',
+ yay:['コピーしたよ ♡','コピー完了 (๑•̀ㅂ•́)و✧','どうぞ使ってね ꒰ᐢ. .ᐢ꒱','コピーできた ₊˚⊹','やったー、コピー ٩(ˊᗜˋ*)و'],
+ fail:'コピーできませんでした。長押しで手動コピーしてね (｡•́︿•̀｡)',cleared:'履歴を消したよ ✓',pasteFirst:'まず何か貼りつけてね ( ˙-˙ )',dup:'これはもう追加してあるよ',added:'追加したよ ♡',deleted:'削除しました',favOn:'お気に入りに追加 ♡',favOff:'お気に入りから外しました'},
+en:{eye:'ふわもじ ୨୧ soft & fluffy kaomoji',lead:'A little shop of cute kaomoji and tiny decorations. Tap a card to copy it, and tap ♡ to save your favorites.',
+ stTotal:'{n} items',stFav:'{n} saved',stHist:'{n} copied',featAria:'Today’s kaomoji',featH:'Today’s pick ⋆˚✿',featNext:'Another',featCopy:'Copy this',
+ panelAria:'Filters',qPh:'Search: cat, heart, good night, star…',wordLbl:'Your word',wordPh:'Type your word',typesLbl:'Kind',tagsLbl:'Theme',
+ segAll:'All',segFav:'♡ Saved',segHist:'History',segMine:'＋ Mine',count:'{n} items',
+ hAll:'tap a card to copy',hHist:'most recent first',hMine:'added by you',clear:'Clear history',sortLbl:'Sort',
+ sRec:'Recommended',sRand:'Shuffle',sShort:'Shortest first',sLong:'Longest first',foot:'Favorites and copy history are saved only in your own browser',fab:'Search',
+ word:'have a nice day',copyAria:'Copy: ',ok:'Copied ✓',delAria:'Delete',favAria:'Save',
+ eAll:'Nothing found. Try another word',eFav:'Nothing saved yet. Tap the ♡ on any card',eHist:'Nothing copied yet. Tap any card to try',eMine:'Paste a kaomoji you found elsewhere above to keep it here',
+ addP:'Paste a kaomoji you found elsewhere. It’s saved only in this device’s browser ⋆',addPh:'Paste here…',addAria:'Kaomoji to add',addBtn:'＋ Add',
+ yay:['Copied ♡','Copied (๑•̀ㅂ•́)و✧','All yours ꒰ᐢ. .ᐢ꒱','Copied ₊˚⊹','Yay, copied ٩(ˊᗜˋ*)و'],
+ fail:'Couldn’t copy. Long-press the text to copy it (｡•́︿•̀｡)',cleared:'History cleared ✓',pasteFirst:'Paste something first ( ˙-˙ )',dup:'Already added',added:'Added ♡',deleted:'Deleted',favOn:'Saved ♡',favOff:'Removed from saved'}};
+const TYPEL={all:['すべて','All'],short:['ミニ飾り','Mini'],long:['ロング飾り','Long'],kao:['顔文字','Kaomoji'],art:['AA','Art'],txt:['文字飾り','Text deco'],mine:['マイ','Mine']};
+const TAGL={'星星':['ほし','Stars'],'爱心':['ハート','Hearts'],'花花':['おはな','Flowers'],'天气':['てんき','Weather'],'音乐':['おんがく','Music'],'小物件':['こもの','Bits'],
+ '分割线':['ライン','Dividers'],'星空':['よぞら','Night sky'],'开心':['うれしい','Happy'],'害羞':['てれる','Shy'],'哭哭':['かなしい','Sad'],'生气':['おこる','Angry'],
+ '惊讶':['びっくり','Surprised'],'无语':['むごん','Speechless'],'打招呼':['あいさつ','Hello'],'晚安':['おやすみ','Good night'],'小动物':['どうぶつ','Animals'],
+ '吃东西':['たべもの','Food'],'加油':['がんばれ','Cheer'],'日常':['にちじょう','Everyday'],'节日':['イベント','Holidays'],'装饰字':['かざり文字','Word deco'],
+ '卡片':['カード','Cards'],'动作':['うごき','Actions'],'mine':['マイ','Mine']};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=ls.get('fuwa.lang','ja');if(!I[lang])lang='ja';
+const li=()=>lang==='en'?1:0;
+const tr=k=>I[lang][k];
+const TYPES=['all','short','long','kao','art','txt'];
+const tn=t=>(TYPEL[t]||[t,t])[li()];
+const gn=g=>(TAGL[g]||[g,g])[li()];
 const items=[],byId={};
 const hash=s=>{let h=5381;for(const c of s)h=(Math.imul(h,33)+c.codePointAt(0))>>>0;return h.toString(36)};
 {
@@ -1278,59 +1321,57 @@ const hash=s=>{let h=5381;for(const c of s)h=(Math.imul(h,33)+c.codePointAt(0))>
  flush();
 }
 
-const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const fav=new Set(ls.get('fuwa.fav',[]).filter(id=>byId[id]));
 let mine=ls.get('fuwa.mine',[]).filter(m=>m&&typeof m.s==='string');
-const mk=m=>({id:m.id,t:'mine',g:'我收的',s:m.s,ml:m.s.includes('\n')});
+const mk=m=>({id:m.id,t:'mine',g:'mine',s:m.s,ml:m.s.includes('\n')});
 mine.forEach(m=>byId[m.id]=mk(m));
 let hist=ls.get('fuwa.hist',[]).filter(id=>byId[id]);
 const st={view:'all',type:'all',tag:'all',q:'',sort:'rec',word:ls.get('fuwa.word','')};
 let rnd={};
-const word=()=>st.word.trim()||'今天也开心';
-const text=it=>it.t==='txt'?it.s.split('{}').join(word()):it.s;
+const word=()=>st.word.trim()||tr('word');
+const loc=s=>s.replace(/\[\[([^|\]]*)\|([^\]]*)\]\]/g,(_,a,b)=>lang==='en'?b:a);
+const text=it=>{if(it.t==='mine')return it.s;const s=loc(it.s);return it.t==='txt'?s.split('{}').join(word()):s};
 const len=s=>[...s].length;
 const wide=it=>it.ml||len(text(it))>(it.t==='long'||it.t==='txt'?10:12);
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" stroke-linejoin="round"/></svg>';
 
 const chip=(k,l,on,a)=>`<button type="button" class="chip${on?' on':''}" data-${a}="${esc(k)}" aria-pressed="${on}">${esc(l)}</button>`;
 function drawChips(){
- $('#types').innerHTML=TYPES.map(([k,l])=>chip(k,l,st.type===k,'type')).join('');
+ $('#types').innerHTML=TYPES.map(k=>chip(k,tn(k),st.type===k,'type')).join('');
  const tags=[...new Set(items.filter(i=>st.type==='all'||i.t===st.type).map(i=>i.g))];
  if(st.tag!=='all'&&!tags.includes(st.tag))st.tag='all';
- $('#tags').innerHTML=chip('all','全部',st.tag==='all','tag')+tags.map(g=>chip(g,g,st.tag===g,'tag')).join('');
+ $('#tags').innerHTML=chip('all',tn('all'),st.tag==='all','tag')+tags.map(g=>chip(g,gn(g),st.tag===g,'tag')).join('');
 }
+const hay=i=>(text(i)+' '+(TAGL[i.g]||[]).join(' ')+' '+(TYPEL[i.t]||[]).join(' ')+' '+i.g).toLowerCase();
 function list(){
- if(st.view==='mine'){const q=st.q.trim().toLowerCase();return mine.map(m=>byId[m.id]).filter(i=>!q||i.s.toLowerCase().includes(q))}
+ const q=st.q.trim().toLowerCase();
+ if(st.view==='mine')return mine.map(m=>byId[m.id]).filter(i=>!q||i.s.toLowerCase().includes(q));
  let a=st.view==='fav'?items.filter(i=>fav.has(i.id)):st.view==='hist'?hist.map(id=>byId[id]).filter(Boolean):items;
  if(st.type!=='all')a=a.filter(i=>i.t===st.type);
  if(st.tag!=='all')a=a.filter(i=>i.g===st.tag);
- const q=st.q.trim().toLowerCase();
- if(q)a=a.filter(i=>(text(i)+' '+i.g+' '+TN[i.t]).toLowerCase().includes(q));
+ if(q)a=a.filter(i=>hay(i).includes(q));
  a=a.slice();
  if(st.sort==='rand')a.sort((x,y)=>(rnd[x.id]||0)-(rnd[y.id]||0));
- else if(st.sort==='short')a.sort((x,y)=>len(x.s)-len(y.s));
- else if(st.sort==='long')a.sort((x,y)=>len(y.s)-len(x.s));
+ else if(st.sort==='short')a.sort((x,y)=>len(text(x))-len(text(y)));
+ else if(st.sort==='long')a.sort((x,y)=>len(text(y))-len(text(x)));
  return a;
 }
-const card=i=>`<div class="card t-${i.t}${wide(i)?' w':''}${i.ml?' ml':''}" data-id="${i.id}" tabindex="0" role="button" aria-label="复制：${esc(TN[i.t])} ${esc(i.g)}"><span class="ok">复制好啦 ✓</span><pre>${esc(text(i))}</pre>${i.t==='mine'?`<button type="button" class="gb heart del" data-del="${i.id}" aria-label="删掉这个">×</button>`:`<button type="button" class="gb heart${fav.has(i.id)?' on':''}" data-fav="${i.id}" aria-label="收藏" aria-pressed="${fav.has(i.id)}">${HEART}</button>`}<span class="lab">${esc(TN[i.t])} · ${esc(i.g)}</span></div>`;
-const EMPTY={
- all:['(｡•́︿•̀｡)','没找到这样的素材，换个词试试吧'],
- fav:['ʕ•ᴥ•ʔ ♡','还没有收藏哦，点卡片右上角的 ♡ 收进来吧'],
- hist:['( ˘ω˘ )','还没有复制过，点任意一张卡片试试'],
- mine:['꒰ᐢ. .ᐢ꒱','在上面粘贴你在别处看到的颜文字，就能收进这里']};
-const ADDER='<div class="adder"><p>把在别处看到的颜文字粘贴进来，只存在你这台设备的浏览器里 ⋆</p><textarea id="addTx" placeholder="粘贴到这里…" aria-label="要收进来的颜文字"></textarea><button type="button" class="gb pri" id="addBtn">＋ 收进来</button></div>';
+const card=i=>`<div class="card t-${i.t}${wide(i)?' w':''}${i.ml?' ml':''}" data-id="${i.id}" tabindex="0" role="button" aria-label="${esc(tr('copyAria')+tn(i.t)+' · '+gn(i.g))}"><span class="ok">${esc(tr('ok'))}</span><pre>${esc(text(i))}</pre>${i.t==='mine'?`<button type="button" class="gb heart del" data-del="${i.id}" aria-label="${esc(tr('delAria'))}">×</button>`:`<button type="button" class="gb heart${fav.has(i.id)?' on':''}" data-fav="${i.id}" aria-label="${esc(tr('favAria'))}" aria-pressed="${fav.has(i.id)}">${HEART}</button>`}<span class="lab">${esc(tn(i.t))} · ${esc(gn(i.g))}</span></div>`;
+const EMPTY={all:['(｡•́︿•̀｡)','eAll'],fav:['ʕ•ᴥ•ʔ ♡','eFav'],hist:['( ˘ω˘ )','eHist'],mine:['꒰ᐢ. .ᐢ꒱','eMine']};
+const adder=()=>`<div class="adder"><p>${esc(tr('addP'))}</p><textarea id="addTx" placeholder="${esc(tr('addPh'))}" aria-label="${esc(tr('addAria'))}"></textarea><button type="button" class="gb pri" id="addBtn">${esc(tr('addBtn'))}</button></div>`;
+const num=(k,n)=>esc(tr(k)).replace('{n}',`<b>${n}</b>`);
 function drawGrid(){
  const a=list();
- $('#count').textContent=a.length;
- $('#hint').textContent=st.view==='hist'?'最近复制的在前面':st.view==='mine'?'你自己收进来的':'点卡片就能复制';
- const pre=st.view==='mine'?ADDER:'';
+ $('#count').innerHTML=num('count',a.length).replace(/<\/?b>/g,'');
+ $('#hint').textContent=tr(st.view==='hist'?'hHist':st.view==='mine'?'hMine':'hAll');
+ const pre=st.view==='mine'?adder():'';
  const keep=$('#addTx')?$('#addTx').value:'';
- if(!a.length){const e=(st.q||(st.view!=='mine'&&(st.type!=='all'||st.tag!=='all')))?EMPTY.all:EMPTY[st.view];$('#grid').innerHTML=pre+`<div class="empty"><pre>${esc(e[0])}</pre>${esc(e[1])}</div>`}
+ if(!a.length){const e=(st.q||(st.view!=='mine'&&(st.type!=='all'||st.tag!=='all')))?EMPTY.all:EMPTY[st.view];$('#grid').innerHTML=pre+`<div class="empty"><pre>${esc(e[0])}</pre>${esc(tr(e[1]))}</div>`}
  else $('#grid').innerHTML=pre+a.map(card).join('');
  if($('#addTx'))$('#addTx').value=keep;
 }
 function counts(){
- $('#sTotal').textContent=items.length;$('#sFav').textContent=fav.size;$('#sHist').textContent=hist.length;
+ $('#stTotal').innerHTML=num('stTotal',items.length);$('#stFav').innerHTML=num('stFav',fav.size);$('#stHist').innerHTML=num('stHist',hist.length);
  $('#nFav').textContent=fav.size;$('#nHist').textContent=hist.length;$('#nMine').textContent=mine.length;
  $('#clear').hidden=!(st.view==='hist'&&hist.length);
 }
@@ -1339,11 +1380,23 @@ function seg(){
  btns.forEach(x=>x.setAttribute('aria-selected',x===b));
  pill.style.width=b.offsetWidth+'px';pill.style.transform=`translateX(${b.offsetLeft-4}px)`;
 }
+const now=new Date();
+const arts=items.filter(i=>i.t==='art');
+let fi=Math.floor((now-new Date(2026,0,1))/864e5)%arts.length;if(fi<0)fi+=arts.length;
+const drawFeat=()=>{$('#feat pre').textContent=text(arts[fi])};
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=tr(e.dataset.i));
+ document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=tr(e.dataset.ip));
+ document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',tr(e.dataset.ia)));
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ $('#fdate').textContent=lang==='en'?now.toLocaleDateString('en-US',{month:'short',day:'numeric'}):`${now.getMonth()+1}月${now.getDate()}日`;
+ drawFeat();
+}
 function draw(){drawChips();drawGrid();counts();seg()}
 
 let tt;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1600)}
-const YAY=['复制好啦 ♡','已复制 (๑•̀ㅂ•́)و✧','拿去用吧 ꒰ᐢ. .ᐢ꒱','复制成功 ₊˚⊹','好耶，复制了 ٩(ˊᗜˋ*)و'];
 async function copy(s){
  try{await navigator.clipboard.writeText(s);return true}catch(e){
   const ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
@@ -1351,14 +1404,15 @@ async function copy(s){
 }
 async function doCopy(it,el){
  const ok=await copy(text(it));
- if(!ok){toast('没复制成功，长按文字手动复制吧 (｡•́︿•̀｡)');return}
- toast(YAY[Math.floor(Math.random()*YAY.length)]);
+ if(!ok){toast(tr('fail'));return}
+ const y=tr('yay');toast(y[Math.floor(Math.random()*y.length)]);
  hist=[it.id,...hist.filter(x=>x!==it.id)].slice(0,80);ls.set('fuwa.hist',hist);
  if(el){el.classList.add('done');setTimeout(()=>el.classList.remove('done'),1300)}
  if(st.view==='hist')drawGrid();
  counts();
 }
 
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===lang)return;lang=b.dataset.lang;ls.set('fuwa.lang',lang);applyLang();draw()});
 $('#types').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(!b)return;st.type=b.dataset.type;draw()});
 $('#tags').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;st.tag=b.dataset.tag;draw()});
 $('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;st.view=b.dataset.view;draw()});
@@ -1366,32 +1420,26 @@ $('#q').addEventListener('input',e=>{st.q=e.target.value;drawGrid()});
 const wi=$('#word');wi.value=st.word;
 wi.addEventListener('input',e=>{st.word=e.target.value;ls.set('fuwa.word',st.word);drawGrid()});
 $('#sort').addEventListener('change',e=>{st.sort=e.target.value;if(st.sort==='rand'){rnd={};items.forEach(i=>rnd[i.id]=Math.random())}drawGrid()});
-$('#clear').addEventListener('click',()=>{hist=[];ls.set('fuwa.hist',hist);draw();toast('记录清空啦 ✓')});
+$('#clear').addEventListener('click',()=>{hist=[];ls.set('fuwa.hist',hist);draw();toast(tr('cleared'))});
 $('#grid').addEventListener('click',e=>{
  if(e.target.closest('#addBtn')){const v=$('#addTx').value.replace(/[ \t\r]+$/gm,'').replace(/^\n+|\n+$/g,'');
-  if(!v.trim()){toast('先粘贴点什么吧 ( ˙-˙ )');return}
-  if(mine.some(m=>m.s===v)){toast('这个已经收过啦');return}
+  if(!v.trim()){toast(tr('pasteFirst'));return}
+  if(mine.some(m=>m.s===v)){toast(tr('dup'));return}
   const m={id:'u'+Date.now().toString(36),s:v,at:Date.now()};mine.unshift(m);byId[m.id]=mk(m);ls.set('fuwa.mine',mine);
-  $('#addTx').value='';drawGrid();counts();toast('收进来啦 ♡');return}
+  $('#addTx').value='';drawGrid();counts();toast(tr('added'));return}
  if(e.target.closest('#addTx'))return;
  const d=e.target.closest('[data-del]');
- if(d){e.stopPropagation();mine=mine.filter(m=>m.id!==d.dataset.del);ls.set('fuwa.mine',mine);hist=hist.filter(x=>x!==d.dataset.del);ls.set('fuwa.hist',hist);drawGrid();counts();toast('删掉了');return}
+ if(d){e.stopPropagation();mine=mine.filter(m=>m.id!==d.dataset.del);ls.set('fuwa.mine',mine);hist=hist.filter(x=>x!==d.dataset.del);ls.set('fuwa.hist',hist);drawGrid();counts();toast(tr('deleted'));return}
  const f=e.target.closest('[data-fav]');
  if(f){e.stopPropagation();const id=f.dataset.fav;const on=!fav.has(id);on?fav.add(id):fav.delete(id);ls.set('fuwa.fav',[...fav]);
   f.classList.toggle('on',on);f.setAttribute('aria-pressed',on);f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop');
-  toast(on?'收进收藏啦 ♡':'取消收藏了');counts();if(st.view==='fav')drawGrid();return}
+  toast(tr(on?'favOn':'favOff'));counts();if(st.view==='fav')drawGrid();return}
  const c=e.target.closest('.card');if(c)doCopy(byId[c.dataset.id],c);
 });
 $('#grid').addEventListener('keydown',e=>{if(e.target.id==='addTx'&&e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();$('#addBtn').click();return}if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card')){e.preventDefault();doCopy(byId[e.target.dataset.id],e.target)}});
 
-const arts=items.filter(i=>i.t==='art');
-const now=new Date();
-let fi=Math.floor((now-new Date(2026,0,1))/864e5)%arts.length;if(fi<0)fi+=arts.length;
-$('#fdate').textContent=`${now.getMonth()+1}月${now.getDate()}日`;
-const drawFeat=()=>{$('#feat pre').textContent=arts[fi].s};
 $('#featNext').addEventListener('click',()=>{let n=fi;while(arts.length>1&&n===fi)n=Math.floor(Math.random()*arts.length);fi=n;drawFeat()});
 $('#featCopy').addEventListener('click',()=>doCopy(arts[fi],null));
-drawFeat();
 
 const fab=$('#fab');
 const fabObs=new IntersectionObserver(es=>{for(const x of es)fab.classList.toggle('show',!x.isIntersecting&&x.boundingClientRect.top<0)});
@@ -1400,8 +1448,8 @@ fab.addEventListener('click',()=>{const r=matchMedia('(prefers-reduced-motion: r
 const segObs=new ResizeObserver(seg);segObs.observe($('#seg'));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(seg);
 
-draw();
-window.__fuwa={items,st,draw};
+applyLang();draw();
+window.__fuwa={items,st,draw,text};
 }
 </script>
 </body>
