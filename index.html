@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="fuwa-build" content="__BUILD__">
 <title>Fuwamoji ふわもじ</title>
 <meta name="claude:search" content="Fuwamoji is a cute kaomoji and text-decoration material site. Tap any card to copy a kaomoji, sparkle decoration, divider line or multi-line ASCII art, filter by kind and mood, save favourites and see copy history. Soft pink and pale blue pastel look with rounded white cards and glassy buttons, like a Japanese kawaii emoticon library.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=__BUILD__" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f9f8fa,#141218);--grid:light-dark(#efedf3,#1c1a22);
@@ -21,7 +23,7 @@
 --pu:light-dark(#8562a7,#b293d6);--hrt:light-dark(#d4729f,#ee9cc4);
 --sh:light-dark(0 1px 2px rgba(90,60,110,.05),0 8px 24px rgba(0,0,0,.35)),light-dark(0 8px 24px rgba(120,90,140,.08),0 1px 0 rgba(255,255,255,.03));
 --spring:cubic-bezier(.34,1.56,.64,1);
---ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Hiragino Sans","Helvetica Neue","Microsoft YaHei",system-ui,sans-serif;
+--ui:"M PLUS Rounded 1c",-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Hiragino Sans","Helvetica Neue","Microsoft YaHei",system-ui,sans-serif;
 --km:-apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC","Noto Sans JP","Noto Sans SC","Segoe UI Symbol","Microsoft YaHei",system-ui,sans-serif;
 --rd:"M PLUS Rounded 1c",var(--ui)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -141,18 +143,112 @@ footer b{font:800 15px var(--rd);color:var(--sub)}
 .lang button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.1)}
 .lang button:focus-visible{outline:3px solid var(--hovl);outline-offset:1px}
 
+/* ===== cute × premium polish ===== */
+:root{--r-xl:30px;--r-lg:24px;--r-md:18px;
+--gsheen:linear-gradient(180deg,light-dark(rgba(255,255,255,.92),rgba(255,255,255,.1)),light-dark(rgba(255,255,255,.58),rgba(255,255,255,.03)));
+--gedge:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.14));
+--gin:inset 0 1px 0 light-dark(rgba(255,255,255,1),rgba(255,255,255,.12)),inset 0 -1px 0 light-dark(rgba(120,90,140,.06),rgba(0,0,0,.25));
+--gsh:0 1px 2px light-dark(rgba(110,80,140,.06),rgba(0,0,0,.3)),0 6px 18px light-dark(rgba(150,110,170,.12),rgba(0,0,0,.35));
+--gsh2:0 2px 4px light-dark(rgba(110,80,140,.08),rgba(0,0,0,.3)),0 12px 30px light-dark(rgba(150,110,170,.2),rgba(0,0,0,.45));
+--blueg:linear-gradient(180deg,light-dark(rgba(232,240,255,.98),rgba(90,120,190,.5)),light-dark(rgba(200,217,250,.86),rgba(60,85,150,.4)));
+--pkg:light-dark(rgba(238,170,205,.35),rgba(238,156,196,.25))}
+body{font-family:var(--ui);letter-spacing:.01em;
+background:radial-gradient(900px 520px at 8% -6%,light-dark(rgba(250,214,232,.55),rgba(120,60,100,.22)),transparent 70%),
+radial-gradient(800px 520px at 100% 4%,light-dark(rgba(214,228,252,.6),rgba(60,80,140,.22)),transparent 70%),
+linear-gradient(var(--grid) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/28px 28px,var(--bg);background-attachment:fixed,fixed,scroll,scroll,scroll}
+.hero{background:linear-gradient(115deg,color-mix(in srgb,var(--h1) 88%,transparent),color-mix(in srgb,var(--h2) 70%,transparent) 50%,color-mix(in srgb,var(--h3) 88%,transparent));border-bottom:0;box-shadow:inset 0 -1px 0 var(--line)}
+.hin{padding-top:64px;padding-bottom:56px;gap:40px}
+.eye{font-weight:700;letter-spacing:.08em;font-size:14px}
+h1{font-weight:800;letter-spacing:-.02em;text-shadow:0 2px 0 light-dark(rgba(255,255,255,.8),transparent)}
+h1 span{display:inline-block;animation:beat 2.4s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes beat{0%,70%,100%{transform:scale(1)}78%{transform:scale(1.14)}86%{transform:scale(.98)}}
+.lead{line-height:1.75;font-weight:500}
+
+/* every glass control */
+.gb:not(.fab):not(.heart),.chip,select,.seg{position:relative}
+.gb,.chip,select{isolation:isolate}
+.gb,.chip,select{background:var(--gsheen);border:.5px solid var(--gedge);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+box-shadow:var(--gin),var(--gsh);font-family:var(--ui);color:var(--ink)}
+.gb{font-weight:700;letter-spacing:0}
+.gb::before,.chip::before{content:"";position:absolute;inset:1px 1px 52% 1px;border-radius:999px 999px 40% 40%/999px 999px 14px 14px;z-index:-1;pointer-events:none;
+background:linear-gradient(180deg,light-dark(rgba(255,255,255,.75),rgba(255,255,255,.08)),transparent);opacity:.9}
+.gb:hover,.chip:hover{transform:translateY(-1.5px);box-shadow:var(--gin),var(--gsh2)}
+.gb:active,.chip:active,select:active{transform:scale(.94);transition-duration:.12s}
+.gb.pri{background:linear-gradient(180deg,light-dark(#a688c7,#b195d6),light-dark(#7f5ca3,#8d6cb4));color:#fff;border:.5px solid rgba(255,255,255,.35);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(60,30,90,.2),0 2px 4px rgba(80,50,120,.18),0 10px 24px rgba(133,98,167,.32)}
+.gb.pri::before{background:linear-gradient(180deg,rgba(255,255,255,.4),transparent)}
+.stat{color:var(--mut);font-weight:500}
+.stat:hover{transform:none;box-shadow:var(--gin),var(--gsh)}
+.stat::before{opacity:.6}
+
+.chip{color:var(--mut);font-weight:500;min-height:40px;padding:6px 17px}
+.chip:hover{color:var(--ink);border-color:var(--gedge)}
+.chip.on{background:var(--blueg);color:var(--oni);font-weight:700;border-color:light-dark(rgba(255,255,255,.95),rgba(160,185,240,.35));
+box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 light-dark(rgba(54,78,121,.12),rgba(0,0,0,.25)),0 2px 4px light-dark(rgba(54,78,121,.1),rgba(0,0,0,.3)),0 8px 20px light-dark(rgba(120,150,215,.28),rgba(0,0,0,.35))}
+
+select{font-weight:700;padding-right:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23956f86' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 15px center/12px 8px,var(--gsheen);
+transition:transform .45s var(--spring),box-shadow .3s}
+select:hover{box-shadow:var(--gin),var(--gsh2)}
+select option{color:#41434e;background:#fff}
+
+.seg{background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.06));border:.5px solid var(--gedge);box-shadow:inset 0 1px 2px light-dark(rgba(110,80,140,.08),rgba(0,0,0,.3)),0 1px 0 light-dark(rgba(255,255,255,.8),transparent);padding:5px;margin-top:30px}
+.seg i{top:5px;bottom:5px;left:5px;background:var(--gsheen);border:.5px solid var(--gedge);box-shadow:var(--gin),0 3px 10px light-dark(rgba(110,80,140,.14),rgba(0,0,0,.4))}
+.seg button{font-weight:700;transition:color .25s,transform .45s var(--spring)}
+.seg button:active{transform:scale(.95)}
+.seg b{color:var(--hrt)}
+
+.lang{background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.07));border:.5px solid var(--gedge);box-shadow:var(--gin),var(--gsh);padding:4px}
+.lang button{font-weight:700;font-family:var(--ui);min-height:34px;padding:4px 13px}
+.lang button[aria-pressed=true]{background:var(--gsheen);color:var(--ink);box-shadow:var(--gin),0 2px 8px light-dark(rgba(110,80,140,.16),rgba(0,0,0,.4))}
+
+/* surfaces */
+.feat,.panel{background:light-dark(rgba(255,255,255,.78),rgba(31,28,37,.72));-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+border:.5px solid var(--gedge);box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.06)),0 1px 2px light-dark(rgba(110,80,140,.05),rgba(0,0,0,.3)),0 18px 48px light-dark(rgba(150,110,170,.14),rgba(0,0,0,.4))}
+.feat{border-radius:var(--r-xl);padding:22px 22px 20px;gap:12px}
+.feat h2{font-weight:800}
+#feat{border-radius:var(--r-lg);background:linear-gradient(160deg,light-dark(#fdf6fa,#241e27),light-dark(#f3f6fd,#1c2130));box-shadow:inset 0 1px 3px light-dark(rgba(150,110,170,.08),rgba(0,0,0,.35));padding:12px}
+.panel{border-radius:var(--r-xl);padding:26px;gap:20px}
+input,textarea{border-radius:16px;border:.5px solid light-dark(rgba(150,120,170,.16),rgba(255,255,255,.08));background:light-dark(rgba(246,243,249,.85),rgba(20,18,26,.7));box-shadow:inset 0 1px 2px light-dark(rgba(110,80,140,.06),rgba(0,0,0,.3));font-family:var(--ui)}
+textarea{font-family:var(--km)}
+.lbl{font-weight:700;letter-spacing:.06em;font-size:12px;text-transform:uppercase;color:var(--sub)}
+.count{font-weight:800}
+.count small{font-family:var(--ui);font-weight:500}
+
+.grid{gap:16px}
+.card{border-radius:var(--r-lg);border:.5px solid light-dark(rgba(235,226,240,1),rgba(255,255,255,.07));
+background:linear-gradient(180deg,light-dark(#fff,#221e28),light-dark(#fffafd,#1d1a23));
+box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.05)),0 1px 2px light-dark(rgba(110,80,140,.05),rgba(0,0,0,.3)),0 8px 22px light-dark(rgba(150,110,170,.08),rgba(0,0,0,.3));
+animation:rise .55s var(--spring) both}
+.card:hover{background:linear-gradient(180deg,light-dark(#fff,#252a38),light-dark(#f7f9ff,#1f2230));border-color:light-dark(rgba(181,204,235,.9),rgba(106,134,187,.6));transform:translateY(-3px);
+box-shadow:inset 0 1px 0 #fff0,0 2px 4px light-dark(rgba(110,80,140,.06),rgba(0,0,0,.3)),0 16px 36px light-dark(rgba(130,150,210,.2),rgba(0,0,0,.45))}
+@keyframes rise{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.lab{font-weight:500;letter-spacing:.02em;opacity:.85}
+.heart{width:34px;height:34px;min-height:0;padding:0;box-shadow:var(--gin),0 2px 8px light-dark(rgba(150,110,170,.12),rgba(0,0,0,.35))}
+.heart::before{inset:1px 1px 50% 1px}
+.heart.on{background:linear-gradient(180deg,light-dark(rgba(255,236,245,.98),rgba(120,60,95,.6)),light-dark(rgba(250,214,232,.85),rgba(90,45,72,.5)))}
+.heart:hover{transform:scale(1.08)}
+.ok{background:var(--blueg);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 4px 12px rgba(120,150,215,.25)}
+.adder{border-radius:var(--r-lg);border:1px dashed light-dark(rgba(181,204,235,.9),rgba(106,134,187,.6));background:light-dark(rgba(255,255,255,.7),rgba(31,28,37,.7));padding:16px}
+.empty{border-radius:var(--r-lg);background:light-dark(rgba(255,255,255,.7),rgba(31,28,37,.7))}
+.toast{font-family:var(--ui);font-weight:700;background:light-dark(rgba(60,45,75,.7),rgba(20,16,26,.75));border:.5px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 12px 32px rgba(40,20,60,.25)}
+.fab{padding:10px 18px}
+footer b{font-weight:800}
+
 @media(max-width:760px){
 .hin{grid-template-columns:minmax(0,1fr);padding:62px 16px 26px;gap:22px}
 .lang{top:14px;right:16px}
 .lead{font-size:16px;margin-bottom:16px}
 .row2{grid-template-columns:minmax(0,1fr)}
-.panel{padding:16px;border-radius:22px}
+.panel{padding:18px;border-radius:26px}
+.hin{padding-top:66px;padding-bottom:30px}
+.feat{padding:18px}
 .seg{display:grid;width:100%}
 .seg button{padding:6px 8px;font-size:13px}
 }
 @media(max-width:430px){
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .card{border-radius:20px;min-height:118px}
+.grid{gap:11px}
 .card pre{font-size:17px}.card.t-short pre{font-size:21px}.card.ml pre{font-size:14px}
 .chip{font-size:14px;padding:6px 13px}
 }
@@ -162,7 +258,7 @@ footer b{font:800 15px var(--rd);color:var(--sub)}
 <body>
 <header class="hero">
  <div class="hin">
-  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ja" aria-pressed="true">日本語</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ja" aria-pressed="true">日本語</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="zh" aria-pressed="false">中文</button></div>
   <div>
    <p class="eye" data-i="eye"></p>
    <h1>Fuwamoji <span>♡</span></h1>
@@ -455,9 +551,9 @@ w(ﾟДﾟ)w
 ヾ(•ω•`)o
 (˶ˆᗜˆ˵)ﾉ hi!
 (｡・∀・)ノ゛
-(≧▽≦)/ [[おはよう|good morning]]
+(≧▽≦)/ [[おはよう|good morning|早安]]
 (ﾉ´ヮ`)ﾉ*: ･ﾟ
-(*ˊᗜˋ*)/ [[ありがとう|thank you]]
+(*ˊᗜˋ*)/ [[ありがとう|thank you|谢谢你]]
 @kao 晚安
 (￣o￣) . z Z
 (－_－) zzZ
@@ -517,7 +613,7 @@ U・ᴥ・U
 (ง'̀-'́)ง
 ᕦ(・ᴗ・)ᕤ
 o(*≧▽≦)ツ
-＼(＾O＾)／ [[いくぞー|let’s go]]
+＼(＾O＾)／ [[いくぞー|let’s go|冲鸭]]
 (•̀ᴗ•́)و ̑̑
 @kao 音乐
 ヾ(´〇`)ﾉ♪♪♪
@@ -529,11 +625,183 @@ o(*≧▽≦)ツ
 ┌(・。・)┘♪
 (ﾉ≧∀≦)ﾉ ♪
 ♬♩♪♩ ヽ(•‿•)ノ
+@art 大只萌物
+　　∩　 ∩
+　　| |　| |
+　 (˶ᵔ ᵕ ᵔ˶)
+　 /　 ♡　 \
+　(　　　　　)
+　　し――J
+[[ふわふわうさぎ|fluffy bunny|软乎乎小兔]]
+~~
+　　∩ ∩
+　 (˶•ᴗ•˶)
+　 /づ✿づ
+[[おはなをどうぞ|a flower for you|送你一朵花]]
+~~
+　　∩　∩
+　 (・x・ )
+―――∪―∪―――
+[[のぞいてるよ|peekaboo|偷偷看你]]
+~~
+　∩∩　　　∩∩
+ (•x•)　　(•x•)
+ c(　)っ♡c(　)っ
+[[なかよしうさぎ|bunny besties|好朋友兔兔]]
+~~
+　⋆　　∩ ∩　　⋆
+　　ヽ(˶>ᴗ<˶)ﾉ
+　　　 /　 \
+　　　 ᘏ　ᘏ
+[[ぴょーん！|boing!|蹦～！]]
+~~
+　　　∩∩
+　　 (˘ᴗ˘ )　ᶻᶻ
+　 ／つ　 つ
+～(＿＿＿＿)～
+[[うさぎもねんね|bunny nap|兔兔睡着了]]
+~~
+　　∩　∩
+　 ( ˃̣̣̥ᴗ˂̣̣̥ )
+　 /づ　づ
+ [[ないてないもん|I'm not crying|才没有哭呢]]
+~~
+　　 ∧＿∧
+　　(　•ω•)
+　 ／￣￣￣＼
+　(＿＿＿＿＿)
+[[ねこパン|cat loaf|猫猫面包]]
+~~
+　　∧,,∧
+　 (　•ω•)
+　 /　つ━☆⋆｡˚✩
+　しーＪ
+[[まほうをかけるよ|magic time|变个魔法～]]
+~~
+　∧,,∧
+ (　•ω•)～～～～⊃
+ ⊂＿＿＿＿＿ノ
+[[のび～～|streeetch|伸～懒腰～]]
+~~
+　　/ᐠ｡ꞈ｡ᐟ\
+　 (　つ ⊂)　 ><>
+　　しーＪ
+[[おさかなちょうだい|fish please|想吃小鱼干]]
+~~
+　∧＿∧　　∧＿∧
+ (・ω・)　(・ω・ )
+ (っ♡⊂)　(⊃♡ c)
+[[ねこのおともだち|kitty friends|猫猫好朋友]]
+~~
+　　ʕ ·ᴥ·ʔ
+　 ⊂(　♡　)つ
+　　 し―Ｊ
+[[くまのぎゅー|bear hug|小熊抱抱]]
+~~
+　　∩＿＿＿∩
+　　| ノ　　 ヽ
+　 /　•　 • |
+　| 　 ( ᴥ )ミ
+　 ヽ　 ‿ 　ノ
+[[おおきいくまさん|big bear|大熊熊]]
+~~
+　 ⋆˚ ʕ•ᴥ•ʔ ˚⋆
+　 ⊂(　🍯 )つ
+　　 し―Ｊ
+[[はちみつだいすき|honey lover|最爱蜂蜜]]
+~~
+　　∪＾ェ＾∪
+　　(　つ⊂ )
+　　 し―Ｊ ～♪
+[[わんこおさんぽ|doggy walk|小狗散步]]
+~~
+　∪・ω・∪　
+　(つ ⊂ )　〇
+　 ∪―∪
+[[ボールなげて！|throw the ball!|扔球球！]]
+~~
+　　　 ,~~,
+　　 (˶•ㅅ•˶)
+　 ⊂(　 ∪　)⊃
+　　　 ∪∪
+[[ほっぺぱんぱんハムスター|chubby hamster|鼓腮帮仓鼠]]
+~~
+　　 ⌒⌒
+　 (・Θ・)
+　 ⊂(　 )⊃
+　　 ∪∪
+[[ぴよぴよ|tweet tweet|叽叽叽]]
+~~
+　　 ＿＿
+　 ( ・ᴗ・ )
+　 /|　 |\
+　　|＿＿|
+　　 ∪ ∪
+[[ペンギンよちよち|waddle waddle|企鹅摇摇摆摆]]
+~~
+　　 ⌒　⌒
+　 ( ◉ ‿ ◉ )
+　 /　 ¨　 \
+　(＿＿＿＿＿)
+[[けろけろ|ribbit|呱呱]]
+~~
+　　　　　　　 ⋆
+　 ＿＿＿＿＿
+ ／ •　　　　 ＼～
+｜　　 ᴗ　　　　 ｜
+ ＼＿＿＿＿＿＿／
+[[くじらさん|little whale|小鲸鱼]]
+~~
+　　 ＿＿＿
+　 ／　　　＼
+　｜ •　ᴗ　•｜
+　｜　　　　 ｜
+　 ＼/＼/＼/
+[[おばけだぞ～|boo～|我是小幽灵～]]
+~~
+　　 .-~~-.
+　 (　 ˘ᴗ˘　 )
+　 (＿＿＿＿＿)
+　　 ﾟ ﾟ ﾟ ﾟ
+[[あめふりくもさん|rainy cloud|下雨的云朵]]
+~~
+　　 ＿＿＿
+　 (　˶ᵔᴗᵔ˶　)
+　(＿＿＿＿＿＿)
+[[もちもちおもち|squishy mochi|软糯小麻薯]]
+~~
+　　 ˏˋ✿ˎˊ
+　　 ／∵＼
+　 （ •ᴗ• ）
+　　 ＼∵／
+[[いちごちゃん|little strawberry|草莓宝宝]]
+~~
+　　∩　∩　　　 ∧＿∧
+　 (•x•)　　 (•ω• )
+　 c(　)っ ♡ ⊂(　)っ
+[[うさぎとねこ|bunny & kitty|兔兔和猫猫]]
+~~
+　 ⋆｡ﾟ☁︎｡⋆｡ ﾟ☾ ﾟ｡⋆
+　　　∩ ∩
+　　 (˘ᴗ˘ )
+　　 c(　 )っ　ᶻᶻ
+　 ⋆｡ﾟ☁︎｡⋆｡ ﾟ⋆
+[[うさぎのゆめ|bunny dreams|兔兔的梦]]
+~~
+　　 ∩　 ∩
+　 (˶ᵔ ᵕ ᵔ˶)
+　 / >🎂<　\
+[[おたんじょうびおめでとう|happy birthday|生日快乐]]
+~~
+　 ∩ ∩　 ✧
+　(•ᴗ• )ﾉ　 ✧
+　/ っ💌
+[[おてがみだよ|a letter for you|给你的信]]
 @art 小动物
 　 ∩ ∩
 　(｡•ㅅ•｡)
 　 c(♡)っ
-[[小さなハートをどうぞ|a little heart for you]]
+[[小さなハートをどうぞ|a little heart for you|送你一颗小心心]]
 ~~
 　ᕱ ᕱ　⋆
 　( • ̫ • )
@@ -541,13 +809,13 @@ o(*≧▽≦)ツ
 ~~
 ⋆｡˚　　　˚｡⋆
 　ʕっ•ᴥ•ʔっ
-　　[[ぎゅーっ～|hugs～]]
+　　[[ぎゅーっ～|hugs～|抱抱你～]]
 ⋆｡˚　　　˚｡⋆
 ~~
 　 ∧,,,∧
 　(  ̳• · • ̳)
 　/　 づ旦~~
-[[今日もおつかれさま|you did great today]]
+[[今日もおつかれさま|you did great today|今天也辛苦啦]]
 ~~
 　(\ /)
 　( . .) ♡
@@ -555,39 +823,39 @@ o(*≧▽≦)ツ
 ~~
 　　∪･ω･∪
 　 ⊂_ヽ　 ♪
-[[おさんぽタイム|walk time]] ₊˚
+[[おさんぽタイム|walk time|散步时间到]] ₊˚
 ~~
 　ฅ^•ﻌ•^ฅ
 　ฅ^•ﻌ•^ฅ
 　ฅ^•ﻌ•^ฅ
-[[ねこタワー|cat tower]]
+[[ねこタワー|cat tower|猫猫叠叠乐]]
 ~~
 　✿　∩∩　✿
 　 (｡•ㅅ•｡)
-[[今日のお花が咲いたよ|today’s flowers bloomed]]
+[[今日のお花が咲いたよ|today’s flowers bloomed|今天的花开好了]]
 ~~
 　 ( ˙꒳​˙ )
 　 /⌒ ⌒\
-[[ひまわりの種もぐもぐ|nom nom seeds]] ⋆ ˚
+[[ひまわりの種もぐもぐ|nom nom seeds|啃瓜子中]] ⋆ ˚
 ~~
 　 ૮ ˶ᵔ ᵕ ᵔ˶ ა
 　 /　づ　づ
-[[わんこがおかえりを待ってるよ|doggo is waiting for you]]
+[[わんこがおかえりを待ってるよ|doggo is waiting for you|狗狗在等你回家]]
 @art 星空
 　⋆　 ˚｡　　✦
 　　☾　　　 ⋆
 　 ᐢ..ᐢ　 ˚
 　( ˘ᵕ˘ ) zzz
-　⋆ [[おやすみ いい夢を|good night, sweet dreams]] ⋆
+　⋆ [[おやすみ いい夢を|good night, sweet dreams|晚安好梦]] ⋆
 ~~
 　　　✦
 　 ⋆ ˚｡ ⋆
 　(っ˘ω˘ς)
-[[願いごとしよ|make a wish]] ˚₊‧
+[[願いごとしよ|make a wish|许个愿吧]] ˚₊‧
 ~~
 　⋆　☾　˚
 　/ᐠ｡ꞈ｡ᐟ\
-[[にゃ～おやすみ|meow～ good night]] ⋆
+[[にゃ～おやすみ|meow～ good night|喵～晚安]] ⋆
 ~~
 　˚　 ⋆ 　✦　 ˚
 　　☾　　　 ⋆
@@ -606,31 +874,31 @@ o(*≧▽≦)ツ
 　　　♡
 ~~
 　ʕ•ᴥ•ʔ ♡ ʕ•ᴥ•ʔ
-　　 [[ずっといっしょ|together forever]]
+　　 [[ずっといっしょ|together forever|永远一起]]
 ~~
 　 ♡　 ♡
 　(っ˘ω˘ς )
-[[ハートをあげる|sending you a heart]]
+[[ハートをあげる|sending you a heart|比个心给你]]
 ~~
 　 ┌─────┐
 　 │ ✉︎ ♡ │
 　 └─────┘
-⸜(｡˃ ᵕ ˂ )⸝ [[お手紙です～|you’ve got mail～]]
+⸜(｡˃ ᵕ ˂ )⸝ [[お手紙です～|you’ve got mail～|有你的信～]]
 @art 日常
 　☁︎ ☁︎ ☁︎
 　 ⸝ ⸝ ⸝ ⸝
 　(｡•́︿•̀｡)☂
-[[雨の日もいい日に|have a cozy rainy day]]
+[[雨の日もいい日に|have a cozy rainy day|下雨天也要好好的]]
 ~~
 　❄︎　 ˚ 　❄︎
 　 ˚　❄︎　 ˚
 　( ˘ ᵕ ˘ )
-[[雪だ～|it’s snowing]] ˚₊‧
+[[雪だ～|it’s snowing|下雪啦]] ˚₊‧
 ~~
 　＼　 ／
 　 ٩(๑•̀ㅂ•́)و
 　／　 ＼
-[[いくぞー|let’s go]] ✧
+[[いくぞー|let’s go|冲鸭]] ✧
 ~~
 ♪ ヽ(•‿•)ノ ♪
 　　 (　 )
@@ -643,9 +911,9 @@ o(*≧▽≦)ツ
 @art 节日
 　　˚ ⋆ ｡ ˚
 　　ｉｉｉｉ
-　┏[[┷┷┷┷┷┷┷|┷┷┷┷┷┷┷┷]]┓
-　┃[[おたんじょうび|ＢＩＲＴＨＤＡＹ]]┃
-　┗[[━━━━━━━|━━━━━━━━]]┛
+　┏[[┷┷┷┷┷┷┷|┷┷┷┷┷┷┷┷|┷┷┷┷]]┓
+　┃[[おたんじょうび|ＢＩＲＴＨＤＡＹ|生日快乐]]┃
+　┗[[━━━━━━━|━━━━━━━━|━━━━]]┛
 　 ٩(ˊᗜˋ*)و♡
 ~~
 　　　★
@@ -657,7 +925,7 @@ Merry Christmas ⋆
 ~~
 　 ✧ ⋆ ✧
 　(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧
-[[あけおめ|happy new year]] ₊˚⊹
+[[あけおめ|happy new year|新年快乐]] ₊˚⊹
 @txt 装饰字
 ‧₊˚✩ {} ✩˚₊‧
 ꒰ა {} ໒꒱
@@ -944,14 +1212,14 @@ Merry Christmas ⋆
 ヾ(´∀`)ﾉ
 (✿◠‿◠)ﾉ
 ヾ(^▽^*)))
-(*￣▽￣)ノ [[ばいばい|bye bye]]
-(っ´▽`)っ [[来たよ|here I am]]
+(*￣▽￣)ノ [[ばいばい|bye bye|拜拜]]
+(っ´▽`)っ [[来たよ|here I am|来啦]]
 @kao 晚安
 (_ _).｡o○
 (ᴗ_ ᴗ。)
 (⸝⸝ᴗ﹏ᴗ⸝⸝) ᶻ 𝗓
 (っ- ‸ - ς) zzz
-(⌒‿⌒)ﾉ [[おやすみ|good night]]
+(⌒‿⌒)ﾉ [[おやすみ|good night|晚安]]
 (~﹃~)~zZ
 (-.-)Zzz...
 ☾ ⋆ (˘ᵕ˘) ⋆
@@ -1001,11 +1269,11 @@ U^ェ^U
 (๑╹ڡ╹)╭ ～ ♡
 ( ˙▿˙ )🍡
 (*´﹃｀*)
-(っ˘ڡ˘ς) [[おいしい|yummy]]
-ヾ(*´∀｀*)ﾉ [[いただきます|let’s eat]]
+(っ˘ڡ˘ς) [[おいしい|yummy|好吃]]
+ヾ(*´∀｀*)ﾉ [[いただきます|let’s eat|开饭啦]]
 ( ˘ᵕ˘ )っ🍵
 (っ'-')╮ =͟͟͞͞🍩
-( ・ω・)っ旦~ [[お茶どうぞ|have some tea]]
+( ・ω・)っ旦~ [[お茶どうぞ|have some tea|请喝茶]]
 (o´〰`o)
 @kao 加油
 (ง •̀ω•́)ง✧
@@ -1017,7 +1285,7 @@ U^ェ^U
 ٩(ˊ〰ˋ*)و
 (๑•̀ㅁ•́ฅ)
 ( •̀ᄇ• ́)ﻭ✧
-(ﾉ>ω<)ﾉ [[がんばれ|you got this]]
+(ﾉ>ω<)ﾉ [[がんばれ|you got this|加油]]
 @kao 音乐
 ♪(๑ᴖ◡ᴖ๑)♪
 ♪ (｡´＿●`)ﾉ┌iii┐ヾ(´○＿`*) ♪
@@ -1034,7 +1302,7 @@ U^ェ^U
 (*￣▽￣)b
 (￣ー￣)ｂ
 (＾～＾)ゞ
-(｡•̀ᴗ-)✧ [[やったー|yay]]
+(｡•̀ᴗ-)✧ [[やったー|yay|好耶]]
 (☞ﾟヮﾟ)☞
 ☜(ﾟヮﾟ☜)
 (>人<;)
@@ -1057,12 +1325,12 @@ U^ェ^U
 ~~
 　 (\__/)
 　 (•ㅅ•)
-　 /　 づ [[どうぞ|for you]]
+　 /　 づ [[どうぞ|for you|给你]]
 ~~
 　ʕ•ᴥ•ʔ
 　(っ ⊂)
 　 U U
-[[くまさん見張り中|bear on duty]]
+[[くまさん見張り中|bear on duty|熊熊站岗中]]
 ~~
 　 ∧＿∧
 　 ( ˘ω˘ )
@@ -1072,44 +1340,44 @@ U^ェ^U
 　∩　∩
 (　・ω・)
 ｜ つ　つ
-しーＪ [[ちらっ|peek]]
+しーＪ [[ちらっ|peek|偷看]]
 ~~
 　 ⋆ ᘛ⁐̤ᕐᐷ ⋆
-　[[ねずみさん通ります|mouse passing by]] ₊˚
+　[[ねずみさん通ります|mouse passing by|小老鼠路过]] ₊˚
 ~~
 　 ＿＿
 　(・Θ・)
 　 /⌒⌒\
-　[[ひよこ一羽|one little chick]]
+　[[ひよこ一羽|one little chick|小鸡一只]]
 ~~
 　<°)))><
 　　 <°)))><
 　<°)))><
-[[おさかな出動|fish squad go]] ⋆
+[[おさかな出動|fish squad go|鱼群出动]] ⋆
 ~~
 　 ૮ ・ﻌ・ა
 　 /っ　っ
 　　しーＪ
-[[なでなで待ち|waiting for head pats]]
+[[なでなで待ち|waiting for head pats|等你摸摸头]]
 ~~
 　 ʕ•ᴥ•ʔ ʕ•ᴥ•ʔ ʕ•ᴥ•ʔ
-　　[[くま三兄弟|three bear bros]]
+　　[[くま三兄弟|three bear bros|熊熊三兄弟]]
 ~~
 　　₍ᐢ. ̫.ᐢ₎
 　 ⊂(　　 )⊃
 　　 し　J
-[[ぎゅってして|hug me]] ♡
+[[ぎゅってして|hug me|抱一下嘛]] ♡
 @art 爱心
 　 ♡　　♡
 ♡ (˶ᵔ ᵕ ᵔ˶) ♡
 　 ♡　　♡
 ~~
 　ʕっ•ᴥ•ʔっ♡ʕ•ᴥ•ʔ
-　　 [[ぎゅっ|hug]]
+　　 [[ぎゅっ|hug|抱住]]
 ~~
 　 ♡ ‧₊˚
 (っ˘з(˘⌣˘ )
-　 [[ちゅっ|smooch]] ₊˚⊹
+　 [[ちゅっ|smooch|啾]] ₊˚⊹
 ~~
 　 ┏━━━━━━┓
 　 ┃ ♡ LOVE ♡ ┃
@@ -1118,12 +1386,12 @@ U^ェ^U
 ~~
 　♡̷̷̷ ⋆ ♡̷̷̷
 　(っ´ω`c)
-[[あなたが一番|you’re the best]] ˚₊‧
+[[あなたが一番|you’re the best|你是最好的]] ˚₊‧
 @art 星空
 　☾ ⋆ ˚
 　 ˚ ｡ ⋆　✦
 　 (ᴗ˳ᴗ) ᶻᶻ
-　⋆ ˚｡ [[いい夢を|sweet dreams]]
+　⋆ ˚｡ [[いい夢を|sweet dreams|做个好梦]]
 ~~
 　　 ✦
 　 ⋆ ˚ ⋆
@@ -1132,29 +1400,29 @@ U^ェ^U
 　　 ✦
 ~~
 　˚ ⋆ ✦ ⋆ ˚
-　[[願 い ご と|m a k e  a  w i s h]]
+　[[願 い ご と|m a k e  a  w i s h|流 星 许 愿]]
 　　 ☆彡
 (っ˘ω˘ς) 🙏
 @art 日常
 　 ┌───┐
-　 │ ˘ᵕ˘ │ [[ピンポーン|ding dong]]
+　 │ ˘ᵕ˘ │ [[ピンポーン|ding dong|叮咚]]
 　 └┬─┬┘
-　[[お届けものです|delivery’s here]] ⋆
+　[[お届けものです|delivery’s here|快递到了]] ⋆
 ~~
 　 （ ）
 　 （ ）
 　┌──┐
-　│♨ │ [[ほかほか|piping hot]]
+　│♨ │ [[ほかほか|piping hot|热乎乎]]
 　└──┘
 ~~
 　(っ•̀ω•́)っ✎⁾⁾
-　 [[＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿]]
-　 │[[今日もがんばる|ＤＯ　ＭＹ　ＢＥＳＴ]]│
-　 [[￣￣￣￣￣￣￣|￣￣￣￣￣￣￣￣￣￣]]
+　 [[＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿]]
+　 │[[今日もがんばる|ＤＯ　ＭＹ　ＢＥＳＴ|今天要努力]]│
+　 [[￣￣￣￣￣￣￣|￣￣￣￣￣￣￣￣￣￣|￣￣￣￣￣]]
 ~~
 　☀︎　 ˚　 ☁︎
 　 ヽ(•‿•)ノ
-　[[いい天気だし、おでかけ|nice day for a walk]]
+　[[いい天気だし、おでかけ|nice day for a walk|好天气出门啦]]
 ~~
 　 ⌒⌒⌒⌒⌒
 　 ☂︎(｡•́︿•̀｡)
@@ -1162,15 +1430,15 @@ U^ェ^U
 ~~
 　 ♪ ♫
 (〜￣▽￣)〜
-　 [[おどろ～|let’s dance]]
+　 [[おどろ～|let’s dance|跳个舞]]
 ~~
 　(｀・ω・´)ゞ
-　　 [[りょうかい！|got it!]]
+　　 [[りょうかい！|got it!|收到！]]
 ~~
 　 ＿＿＿
 　│ OFF│
 　 ￣￣￣
-(ᴗ_ ᴗ。) [[おしごとおわり|off work]]
+(ᴗ_ ᴗ。) [[おしごとおわり|off work|下班啦]]
 
 ~~
 　 ⋆ ˚ 🎈
@@ -1182,15 +1450,15 @@ U^ェ^U
 　 ⋆❀⋆✿⋆
 　 ⋆✿⋆❀⋆✿⋆
 　　 ┃┃
-　 ⋆ [[メリクリ|merry christmas]] ⋆
+　 ⋆ [[メリクリ|merry christmas|圣诞快乐]] ⋆
 ~~
 　 ⊹ ˚ ₊ ⊹
 　ʕ•ᴥ•ʔ♡ʕ•ᴥ•ʔ
-　[[ハッピーバレンタイン|happy valentine’s]]
+　[[ハッピーバレンタイン|happy valentine’s|情人节快乐]]
 ~~
 　 ✿　 ✿
 　(｡•ᴗ•｡)ﾉ
-　 [[春が来た|spring is here]] ˚₊‧
+　 [[春が来た|spring is here|春天来啦]] ˚₊‧
 ~~
 
 @txt 装饰字
@@ -1292,20 +1560,31 @@ en:{eye:'ふわもじ ୨୧ soft & fluffy kaomoji',lead:'A little shop of cute 
  eAll:'Nothing found. Try another word',eFav:'Nothing saved yet. Tap the ♡ on any card',eHist:'Nothing copied yet. Tap any card to try',eMine:'Paste a kaomoji you found elsewhere above to keep it here',
  addP:'Paste a kaomoji you found elsewhere. It’s saved only in this device’s browser ⋆',addPh:'Paste here…',addAria:'Kaomoji to add',addBtn:'＋ Add',
  yay:['Copied ♡','Copied (๑•̀ㅂ•́)و✧','All yours ꒰ᐢ. .ᐢ꒱','Copied ₊˚⊹','Yay, copied ٩(ˊᗜˋ*)و'],
- fail:'Couldn’t copy. Long-press the text to copy it (｡•́︿•̀｡)',cleared:'History cleared ✓',pasteFirst:'Paste something first ( ˙-˙ )',dup:'Already added',added:'Added ♡',deleted:'Deleted',favOn:'Saved ♡',favOff:'Removed from saved'}};
-const TYPEL={all:['すべて','All'],short:['ミニ飾り','Mini'],long:['ロング飾り','Long'],kao:['顔文字','Kaomoji'],art:['AA','Art'],txt:['文字飾り','Text deco'],mine:['マイ','Mine']};
-const TAGL={'星星':['ほし','Stars'],'爱心':['ハート','Hearts'],'花花':['おはな','Flowers'],'天气':['てんき','Weather'],'音乐':['おんがく','Music'],'小物件':['こもの','Bits'],
- '分割线':['ライン','Dividers'],'星空':['よぞら','Night sky'],'开心':['うれしい','Happy'],'害羞':['てれる','Shy'],'哭哭':['かなしい','Sad'],'生气':['おこる','Angry'],
- '惊讶':['びっくり','Surprised'],'无语':['むごん','Speechless'],'打招呼':['あいさつ','Hello'],'晚安':['おやすみ','Good night'],'小动物':['どうぶつ','Animals'],
- '吃东西':['たべもの','Food'],'加油':['がんばれ','Cheer'],'日常':['にちじょう','Everyday'],'节日':['イベント','Holidays'],'装饰字':['かざり文字','Word deco'],
- '卡片':['カード','Cards'],'动作':['うごき','Actions'],'mine':['マイ','Mine']};
+ fail:'Couldn’t copy. Long-press the text to copy it (｡•́︿•̀｡)',cleared:'History cleared ✓',pasteFirst:'Paste something first ( ˙-˙ )',dup:'Already added',added:'Added ♡',deleted:'Deleted',favOn:'Saved ♡',favOff:'Removed from saved'},
+zh:{eye:'ふわもじ ୨୧ 软乎乎的颜文字',lead:'可爱颜文字和小装饰的素材小铺。点卡片就能复制，喜欢的点 ♡ 收藏起来。',
+ stTotal:'素材 {n} 个',stFav:'已收藏 {n}',stHist:'复制过 {n}',featAria:'今日颜文字',featH:'今日份的一只 ⋆˚✿',featNext:'换一只',featCopy:'复制这只',
+ panelAria:'筛选',qPh:'搜一搜：猫猫、爱心、晚安、星星…',wordLbl:'装饰字',wordPh:'输入你想要的字',typesLbl:'种类',tagsLbl:'主题',
+ segAll:'全部素材',segFav:'♡ 收藏',segHist:'复制记录',segMine:'＋ 我收的',count:'{n} 个素材',count1:'{n} 个素材',
+ hAll:'点卡片就能复制',hHist:'最近复制的在前',hMine:'你自己加的',clear:'清空记录',sortLbl:'排序',
+ sRec:'推荐顺序',sRand:'随机打乱',sShort:'短的在前',sLong:'长的在前',foot:'收藏和复制记录只存在你自己的浏览器里',fab:'搜索筛选',
+ word:'今天也开心',copyAria:'复制：',ok:'已复制 ✓',delAria:'删除',favAria:'收藏',
+ eAll:'没找到，换个词试试',eFav:'还没有收藏，点卡片右上角的 ♡ 吧',eHist:'还没复制过，点一张喜欢的卡片试试',eMine:'把别处看到的颜文字贴到上面，就能存在这里',
+ addP:'把别处看到的颜文字贴进来，只存在这台设备的浏览器里 ⋆',addPh:'贴在这里…',addAria:'要添加的颜文字',addBtn:'＋ 添加',
+ yay:['复制好啦 ♡','复制成功 (๑•̀ㅂ•́)و✧','拿去用吧 ꒰ᐢ. .ᐢ꒱','复制到啦 ₊˚⊹','耶，复制好了 ٩(ˊᗜˋ*)و'],
+ fail:'复制失败了，长按文字手动复制吧 (｡•́︿•̀｡)',cleared:'记录清空啦 ✓',pasteFirst:'先贴点什么进来吧 ( ˙-˙ )',dup:'这个已经加过啦',added:'加好啦 ♡',deleted:'删掉了',favOn:'收藏好啦 ♡',favOff:'取消收藏了'}};
+const TYPEL={all:['すべて','All','全部'],short:['ミニ飾り','Mini','短装饰'],long:['ロング飾り','Long','长装饰'],kao:['顔文字','Kaomoji','颜文字'],art:['AA','Art','多行图'],txt:['文字飾り','Text deco','文字装饰'],mine:['マイ','Mine','我收的']};
+const TAGL={'大只萌物':['おおきいこ','Big cuties','大只萌物'],'星星':['ほし','Stars','星星'],'爱心':['ハート','Hearts','爱心'],'花花':['おはな','Flowers','花花'],'天气':['てんき','Weather','天气'],'音乐':['おんがく','Music','音乐'],'小物件':['こもの','Bits','小物件'],
+ '分割线':['ライン','Dividers','分割线'],'星空':['よぞら','Night sky','星空'],'开心':['うれしい','Happy','开心'],'害羞':['てれる','Shy','害羞'],'哭哭':['かなしい','Sad','哭哭'],'生气':['おこる','Angry','生气'],
+ '惊讶':['びっくり','Surprised','惊讶'],'无语':['むごん','Speechless','无语'],'打招呼':['あいさつ','Hello','打招呼'],'晚安':['おやすみ','Good night','晚安'],'小动物':['どうぶつ','Animals','小动物'],
+ '吃东西':['たべもの','Food','吃东西'],'加油':['がんばれ','Cheer','加油'],'日常':['にちじょう','Everyday','日常'],'节日':['イベント','Holidays','节日'],'装饰字':['かざり文字','Word deco','装饰字'],
+ '卡片':['カード','Cards','卡片'],'动作':['うごき','Actions','动作'],'mine':['マイ','Mine','我收的']};
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let lang=ls.get('fuwa.lang','ja');if(!I[lang])lang='ja';
-const li=()=>lang==='en'?1:0;
+const LANGS=['ja','en','zh'];const li=()=>Math.max(0,LANGS.indexOf(lang));
 const tr=k=>I[lang][k];
 const TYPES=['all','short','long','kao','art','txt'];
-const tn=t=>(TYPEL[t]||[t,t])[li()];
-const gn=g=>(TAGL[g]||[g,g])[li()];
+const tn=t=>(TYPEL[t]||[t])[li()]??t;
+const gn=g=>(TAGL[g]||[g])[li()]??g;
 const items=[],byId={};
 const hash=s=>{let h=5381;for(const c of s)h=(Math.imul(h,33)+c.codePointAt(0))>>>0;return h.toString(36)};
 {
@@ -1329,7 +1608,7 @@ let hist=ls.get('fuwa.hist',[]).filter(id=>byId[id]);
 const st={view:'all',type:'all',tag:'all',q:'',sort:'rec',word:ls.get('fuwa.word','')};
 let rnd={};
 const word=()=>st.word.trim()||tr('word');
-const loc=s=>s.replace(/\[\[([^|\]]*)\|([^\]]*)\]\]/g,(_,a,b)=>lang==='en'?b:a);
+const loc=s=>s.replace(/\[\[([^\]]*)\]\]/g,(_,x)=>{const p=x.split('|');return p[li()]??p[0]});
 const text=it=>{if(it.t==='mine')return it.s;const s=loc(it.s);return it.t==='txt'?s.split('{}').join(word()):s};
 const len=s=>[...s].length;
 const wide=it=>it.ml||len(text(it))>(it.t==='long'||it.t==='txt'?10:12);
@@ -1385,7 +1664,7 @@ const arts=items.filter(i=>i.t==='art');
 let fi=Math.floor((now-new Date(2026,0,1))/864e5)%arts.length;if(fi<0)fi+=arts.length;
 const drawFeat=()=>{$('#feat pre').textContent=text(arts[fi])};
 function applyLang(){
- document.documentElement.lang=lang;
+ document.documentElement.lang=lang==='zh'?'zh-CN':lang;
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=tr(e.dataset.i));
  document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=tr(e.dataset.ip));
  document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',tr(e.dataset.ia)));
@@ -1449,6 +1728,11 @@ const segObs=new ResizeObserver(seg);segObs.observe($('#seg'));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(seg);
 
 applyLang();draw();
+/* always serve the newest version */
+(()=>{const B='__BUILD__';if(B.startsWith('__'))return;
+fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(!v||!v.b||v.b===B)return;
+const k='fuwa.rl.'+v.b;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}
+location.replace(location.pathname+'?v='+v.b+location.hash)}).catch(()=>{})})();
 window.__fuwa={items,st,draw,text};
 }
 </script>

@@ -15,7 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir _site && cp index.html favicon.svg _site/
+      - name: Build with cache-busting version
+        run: |
+          mkdir _site && cp index.html favicon.svg _site/
+          V="${GITHUB_SHA::8}"
+          sed -i "s/__BUILD__/$V/g" _site/index.html
+          printf '{"b":"%s"}' "$V" > _site/version.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
