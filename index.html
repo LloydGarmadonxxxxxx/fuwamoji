@@ -12108,7 +12108,8 @@ const TAGL={'大只萌物':['おおきいこ','Big cuties','大只萌物'],'星�
  '吃东西':['たべもの','Food','吃东西'],'加油':['がんばれ','Cheer','加油'],'日常':['にちじょう','Everyday','日常'],'节日':['イベント','Holidays','节日'],'装饰字':['かざり文字','Word deco','装饰字'],
  '卡片':['カード','Cards','卡片'],'动作':['うごき','Actions','动作'],'mine':['マイ','Mine','我收的']};
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let lang=ls.get('fuwa.lang','ja');if(!I[lang])lang='ja';
+try{localStorage.removeItem('fuwa.lang')}catch(e){}
+let lang='ja';try{const v=sessionStorage.getItem('fuwa.lang');if(v&&I[v])lang=v}catch(e){}
 const LANGS=['ja','en','zh'];const li=()=>Math.max(0,LANGS.indexOf(lang));
 const tr=k=>I[lang][k];
 const TYPES=['all','short','long','kao','art','txt'];
@@ -12267,7 +12268,7 @@ async function doCopy(it,el){
  counts();
 }
 
-document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===lang)return;lang=b.dataset.lang;ls.set('fuwa.lang',lang);applyLang();draw()});
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===lang)return;lang=b.dataset.lang;try{sessionStorage.setItem('fuwa.lang',lang)}catch(e){}applyLang();draw()});
 $('#types').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(!b)return;st.type=b.dataset.type;draw()});
 $('#tags').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;st.tag=b.dataset.tag;draw()});
 $('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;st.view=b.dataset.view;draw()});
