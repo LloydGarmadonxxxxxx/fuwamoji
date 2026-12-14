@@ -8,6 +8,7 @@ body{margin:0;font:12px/1.3 sans-serif;background:#fff}
 .c{border:1px solid #ddd;padding:4px 6px;overflow:hidden}
 .c b{color:#c33}
 #out{white-space:pre-wrap;font:11px monospace}
+.sp{display:inline-block;width:var(--sp)}
 </style>
 <div id="g"></div><pre id="out"></pre>
 <script>
@@ -22,14 +23,15 @@ m[1].split('\n').forEach((line,i)=>{line=line.replace(/[ \t\r]+$/,'');
  if(line.startsWith('@')){flush();const p=line.slice(1).split(' ');multi=p[0]==='art'||p[0]==='txt2';t=p[0];g=p[1];return}
  if(multi){if(line==='~~')flush();else{if(!buf.length)start=ln0+i;buf.push(line)}}});flush()}
 const loc=s=>s.replace(/\[\[([^\]]*)\]\]/g,(_,x)=>x.split('|')[0]);
-const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const SP=q.get('sp');if(SP)document.documentElement.style.setProperty('--sp',SP+'em');
+const esc0=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));const esc=s=>SP?esc0(s).replace(/ /g,'<span class="sp"> </span>'):esc0(s);
 const box=document.createElement('pre');box.className='art';box.style.cssText='position:absolute;left:0;top:0;visibility:hidden';document.body.append(box);
 const res=[];
 for(const [k,o] of out.entries()){
  o.s=loc(o.s);const L=o.s.split('\n');box.innerHTML=L.map(l=>`<span class="ln">${esc(l)||' '}</span>`).join('');
  const em=15,cs=[];
- [...box.children].forEach((sp,i)=>{const l=L[i];if(!l.trim()||/^\[\[/.test(l.trim())||l.includes('{}'))return;const tn=sp.firstChild;const a=l.length-l.replace(/^[\s　⠀]+/,'').length;
-  const r=document.createRange();r.setStart(tn,a);r.setEnd(tn,l.length);const b=r.getBoundingClientRect();cs.push((b.left+b.right)/2)});
+ [...box.children].forEach((sp,i)=>{const l=L[i];if(!l.trim()||/^\[\[/.test(l.trim())||l.includes('{}'))return;const tn=sp;const a=l.length-l.replace(/^[\s　⠀]+/,'').length;
+  const r=document.createRange();r.selectNodeContents(tn);const rs=[...r.getClientRects()];const full=tn.getBoundingClientRect();const sub=document.createElement('span');const R=document.createRange();R.selectNodeContents(tn);const W=R.getBoundingClientRect();const lead=document.createElement('span');lead.className='art';lead.style.cssText='position:absolute;visibility:hidden';lead.innerHTML=esc(l.slice(0,a));document.body.append(lead);const lw=lead.getBoundingClientRect().width;lead.remove();cs.push((W.left+lw+W.right)/2)});
  if(cs.length<2){res.push({k,o,dev:0,w:0});continue}const sorted=[...cs].sort((a,b)=>a-b),med=sorted[sorted.length>>1];
  const dev=Math.max(...cs.map(c=>Math.abs(c-med)))/em;
  res.push({k,o,dev,w:box.scrollWidth});
