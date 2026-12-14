@@ -431,11 +431,65 @@ input:focus,textarea:focus{background:rgba(255,255,255,.88);border-color:#fff;bo
 .meng.bg{position:absolute;z-index:0;left:50%;top:52%;font-size:clamp(150px,24vw,360px);transform:translate(-50%,-50%) rotate(-8deg);opacity:.2;filter:drop-shadow(0 10px 30px rgba(240,150,190,.35))}
 .meng.end{display:block;text-align:center;font-size:clamp(64px,10vw,120px);opacity:.55;margin:10px auto 2px;transform:rotate(-4deg);filter:drop-shadow(0 6px 18px rgba(240,150,190,.3))}
 @media(max-width:760px){.meng.bg{top:38%;font-size:clamp(120px,36vw,220px)}}
+
+/* ===== round 9: Apple liquid glass, weighted up ===== */
+:root{
+--g8:linear-gradient(180deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.5) 46%,rgba(255,232,242,.34) 54%,rgba(255,222,236,.6) 100%);
+--g8in:inset 0 1.5px 0 rgba(255,255,255,1),inset 0 -1.5px 2px rgba(236,140,180,.24),inset 0 0 0 1px rgba(255,255,255,.55),inset 0 -8px 16px -8px rgba(255,190,218,.35);
+--g8sh:0 0 0 .5px rgba(214,128,166,.28),0 2px 5px rgba(214,110,155,.09),0 10px 24px -4px rgba(230,130,175,.2);
+--g8sh2:0 0 0 .5px rgba(214,128,166,.34),0 4px 9px rgba(214,110,155,.11),0 18px 36px -6px rgba(230,130,175,.3);
+--lgfill:linear-gradient(155deg,rgba(255,255,255,.62) 0%,rgba(255,246,250,.4) 45%,rgba(255,232,242,.3) 100%);
+--lgrim:inset 0 1.5px 0 rgba(255,255,255,1),inset 0 0 0 1px rgba(255,255,255,.5),inset 0 -1px 0 rgba(236,150,186,.22),inset 0 -24px 48px -24px rgba(255,190,218,.32);
+--lgsh:0 0 0 .5px rgba(214,128,166,.22),0 2px 6px rgba(214,110,155,.06),0 28px 60px -18px rgba(225,120,170,.32)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+background:radial-gradient(520px 380px at 8% 18%,rgba(255,170,206,.42),transparent 70%),radial-gradient(560px 420px at 92% 12%,rgba(255,196,170,.30),transparent 70%),radial-gradient(640px 460px at 78% 78%,rgba(240,170,230,.28),transparent 70%),radial-gradient(560px 420px at 14% 92%,rgba(255,184,214,.30),transparent 70%)}
+.feat,.panel{position:relative;isolation:isolate;background:var(--lgfill);border:1px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);box-shadow:var(--lgrim),var(--lgsh)}
+.feat::before,.panel::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+background:radial-gradient(120% 70% at 12% -12%,rgba(255,255,255,.85),rgba(255,255,255,0) 52%),linear-gradient(118deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.28) 47%,rgba(255,255,255,0) 58%),radial-gradient(80% 60% at 100% 110%,rgba(255,200,226,.35),rgba(255,200,226,0) 60%)}
+#feat{background:linear-gradient(170deg,rgba(255,255,255,.58),rgba(255,240,247,.4));border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 3px rgba(225,130,170,.12),inset 0 -1px 0 rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.card{background:radial-gradient(110% 55% at 18% -6%,rgba(255,255,255,.95),rgba(255,255,255,0) 58%),linear-gradient(165deg,rgba(255,255,255,.8),rgba(255,243,249,.62));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(240,165,198,.2),inset 0 0 0 1px rgba(255,255,255,.4),0 0 0 .5px rgba(214,128,166,.16),0 12px 30px -12px rgba(220,125,172,.28);transition:transform .35s cubic-bezier(.3,1.3,.5,1),box-shadow .25s}
+.card:hover{border-color:#fff;box-shadow:inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(240,165,198,.24),inset 0 0 0 1px rgba(255,255,255,.55),0 0 0 .5px rgba(214,128,166,.24),0 22px 44px -14px rgba(220,120,170,.4)}
+.gb,.chip,select,.heart,.lang,.seg,input,textarea,.fab{-webkit-backdrop-filter:blur(30px) saturate(200%);backdrop-filter:blur(30px) saturate(200%)}
+.lang,.seg{background:linear-gradient(180deg,rgba(255,255,255,.66),rgba(255,232,242,.42));box-shadow:var(--g8in),var(--g8sh)}
+.lang button[aria-pressed=true],.seg i{background:var(--g8);box-shadow:var(--g8in),0 4px 12px rgba(220,115,160,.24)}
+.fab{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -2px 4px rgba(160,50,95,.25),0 0 0 .5px rgba(190,80,125,.3),0 14px 30px -6px rgba(214,96,142,.45)}
+.toast{-webkit-backdrop-filter:blur(30px) saturate(200%);backdrop-filter:blur(30px) saturate(200%)}
+.meng.bg{left:42%;opacity:.3}
+@media(max-width:760px){.meng.bg{left:50%}}
+@media(prefers-reduced-transparency:reduce){.feat,.panel{background:#fffafc}}
+/* ===== round 10: premium details ===== */
+::selection{background:rgba(246,160,196,.36)}
+.hero h1{background:linear-gradient(100deg,#c24c82 0%,#e0729f 28%,#f9c1d6 44%,#e0729f 58%,#c24c82 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fwsheen 10s ease-in-out infinite;filter:drop-shadow(0 2px 0 rgba(255,255,255,.9)) drop-shadow(0 10px 22px rgba(226,120,168,.22))}
+@keyframes fwsheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.hero .eye{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--g8);box-shadow:var(--g8in),var(--g8sh);-webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%);line-height:1.2}
+.hero .eye::before{content:"";width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f08bb5 60%,#d9568f);box-shadow:0 0 0 3px rgba(240,139,181,.18);animation:fwbeat 2.6s ease-in-out infinite}
+@keyframes fwbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.spk{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.spk i{position:absolute;font-style:normal;color:#f6a9c8;opacity:.0;text-shadow:0 0 10px rgba(255,255,255,.9);animation:fwtw 6s ease-in-out infinite}
+.spk i:nth-child(1){left:6%;top:22%;font-size:14px}
+.spk i:nth-child(2){left:31%;top:9%;font-size:10px;animation-delay:1.2s}
+.spk i:nth-child(3){left:47%;top:78%;font-size:16px;animation-delay:2.4s}
+.spk i:nth-child(4){left:88%;top:16%;font-size:12px;animation-delay:.6s}
+.spk i:nth-child(5){left:94%;top:70%;font-size:15px;animation-delay:3.3s}
+.spk i:nth-child(6){left:18%;top:86%;font-size:11px;animation-delay:4.1s}
+@keyframes fwtw{0%,100%{opacity:0;transform:translateY(6px) scale(.7) rotate(0)}40%,60%{opacity:.9;transform:translateY(-4px) scale(1) rotate(20deg)}}
+.card{position:relative}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(220px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.75),rgba(255,214,232,.28) 40%,transparent 70%);mix-blend-mode:soft-light}
+.card:hover::after{opacity:1}
+.gb.pri{overflow:hidden}
+.gb.pri::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);transition:left .7s cubic-bezier(.2,.7,.2,1)}
+.gb.pri:hover::after{left:120%}
+.gb,.chip,.heart{transition:transform .18s cubic-bezier(.3,.7,.4,1.4),box-shadow .25s ease,background .25s ease}
+.gb:active,.chip:active,.heart:active{transform:scale(.95)}
+.meng.end{animation:fwfloat 7s ease-in-out infinite}
+@keyframes fwfloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+html{scrollbar-color:#f2a9c6 transparent}
 </style>
 </head>
 <body>
 <header class="hero">
  <div class="meng bg" aria-hidden="true">𝓜𝓮𝓷𝓰</div>
+ <div class="spk" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i></div>
  <div class="hin">
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ja" aria-pressed="true">日本語</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="zh" aria-pressed="false">中文</button></div>
   <div>
@@ -1003,6 +1057,67 @@ c(   )っ ♡⊂(   )っ
 　(•ᴗ• )ﾉ　 ✧
 　/ っ💌
 [[おてがみだよ|a letter for you|给你的信]]
+~~
+    ∩   ∩
+  ( ˶•ᴗ•˶ )
+  /  >♡<  \
+ (  ∪   ∪  )
+[[ぎゅっとハート|heart squeeze|抱紧爱心]]
+~~
+     ∩   ∩
+    ( •ᴗ• )
+ ♪ ⊂(     )⊃ ♪
+     ∪   ∪
+[[うさぎダンス|bunny dance|兔兔跳舞]]
+~~
+    ∩   ∩
+   ( -ᴗ- )
+ .---------.
+ (  ⌒   ⌒  )
+ `---------'
+ ˚ ⋆ ᶻᶻᶻ ⋆ ˚
+[[おふとんうさぎ|bunny in bed|被窝里的兔兔]]
+~~
+    /\_/\
+   ( ˘ω˘ )
+  /  ~~~  \
+ (_________)
+[[まるくなるねこ|curled-up cat|团成一团的猫]]
+~~
+   /\_/\
+  ( •ω• )
+  (  ⊃☕
+   U   U
+[[ねこカフェ|cat cafe|猫咪咖啡]]
+~~
+  ʕ ᵔᴥᵔ ʔ
+ ⊂(  ♡  )⊃
+  (     )
+   U   U
+[[くまさんハグ|bear cuddle|熊熊抱抱]]
+~~
+ ʕ•ᴥ•ʔ   ʕ•ᴥ•ʔ
+  (   ⊃♡⊂   )
+  U  U   U  U
+[[くまのなかよし|bear buddies|熊熊好朋友]]
+~~
+     ( •ᴗ• )
+  .-----------.
+ (  °  ~~~  °  )
+  `-._______.-'
+[[おふろのくま|bath time|泡澡时间]]
+~~
+   /\___/\
+ ( ˶ᵔ ᵕ ᵔ˶ )
+ (  ⊃ ♡ ⊂  )
+  U       U
+[[ふわふわねこ|fluffy kitty|毛茸茸猫猫]]
+~~
+    ∩   ∩
+   ( ˃ᴗ˂ )
+ ✿ /     \ ✿
+    ∪   ∪
+[[おうえんうさぎ|cheer bunny|加油兔兔]]
 @art 大只萌物
 　　⌒⌒⌒⌒⌒
 　 (　•ᴗ•　)
@@ -1351,6 +1466,52 @@ c(   )っ ♡⊂(   )っ
 　 ૮ ˶ᵔ ᵕ ᵔ˶ ა
 　 /　づ　づ
 [[わんこがおかえりを待ってるよ|doggo is waiting for you|狗狗在等你回家]]
+~~
+  ,___,
+  (O,O)
+  /)__)
+ --"-"--
+[[ふくろうさん|little owl|小猫头鹰]]
+~~
+   ,~,
+  (•ᴗ•)
+ <(   )>
+   ^ ^
+[[ひよこのおさんぽ|chick stroll|小鸡散步]]
+~~
+    .-.
+  ( •ᴗ• )
+ /(     )\
+  `-----'
+[[ぺんぎんさん|little penguin|小企鹅]]
+~~
+     __
+  __(•ᴗ•)
+ (  ___ )>
+  ~~~~~~~~
+[[あひるのおよぎ|duck swim|鸭鸭游泳]]
+~~
+  ><(((•>
+      ˚ ｡
+    <•)))><
+[[おさかなさん|little fishes|小鱼儿]]
+~~
+   ,,,,,,,
+  ( •ᴗ•  ),,
+   `-----'
+[[ハリネズミ|tiny hedgehog|小刺猬]]
+~~
+   o   o
+  ( ᵔᴗᵔ )
+ (       )
+ ^^     ^^
+[[かえるさん|little frog|小青蛙]]
+~~
+     ∩ ∩
+  ( ˶ᵔﻌᵔ˶ )
+ (  っ🌻c  )
+   U     U
+[[ハムスターとひまわり|hamster & sunflower|仓鼠和向日葵]]
 @art 星空
 　⋆　 ˚｡　　✦
 　　☾　　　 ⋆
@@ -1371,11 +1532,55 @@ c(   )っ ♡⊂(   )っ
 　　☾　　　 ⋆
 　⋆　　✧　　 ˚
 　　 ˚　⋆　 ☆
+~~
+  ⋆ ˚ ｡ ⋆ ☾ ⋆ ｡ ˚ ⋆
+        ∩   ∩
+       ( ˘ᴗ˘ )
+    ⊂(     )⊃  ᶻᶻ
+ ⋆ ˚ ｡ ⋆     ⋆ ｡ ˚ ⋆
+[[おつきさまとねんね|sleeping with the moon|和月亮一起睡]]
+~~
+   ˚    ⋆    ˚
+     ⋆  ☆  ⋆
+ ˚   ( •ᴗ• )   ˚
+   ⋆  /   \  ⋆
+   ˚    ⋆    ˚
+[[おほしさまにおねがい|wish upon a star|对星星许愿]]
+~~
+      ☆
+     ˚ ⋆
+   ⋆ ˚ ｡
+  ( ˶•ᴗ•˶ )ﾉ
+[[ながれぼし|shooting star|流星]]
 @art 日常
 ⋆　 ᐢ ᐢ　　 ✦
 　（˶ᵔ ᵕ ᵔ˶）
 　　 ⸝⸝ ⸝⸝
 ♪　HAPPY DAY .ᐟ.ᐟ　˚
+~~
+   _______
+ /  ^   ^  \
+ |   ___   |
+ |  |   |  |
+ |__|___|__|
+[[おうちかえる|going home|回家啦]]
+~~
+   ( ˘ᴗ˘ )
+  ⊂(     )⊃☕
+  ---------
+[[ほっとひといき|coffee break|喝口咖啡歇一歇]]
+~~
+   ( •ᴗ• )
+ _|-------|_
+ |  ≡ ≡ ≡  |
+ |_________|
+[[しゅくだいちゅう|homework time|在写作业]]
+~~
+  ( ˘ᴗ˘ )  ᶻᶻ
+ .-----------.
+ |  ~~~~~~~  |
+ |___________|
+[[ベッドでごろごろ|lazy day|躺平日]]
 @art 爱心
 　♡♡　　♡♡
 ♡　　♡　　♡
@@ -1394,6 +1599,27 @@ c(   )っ ♡⊂(   )っ
 　 │ ✉︎ ♡ │
 　 └─────┘
 ⸜(｡˃ ᵕ ˂ )⸝ [[お手紙です～|you’ve got mail～|有你的信～]]
+~~
+  .-.   .-.
+ (   `v'   )
+  `.     .'
+    `. .'
+      v
+[[おおきなハート|big heart|大爱心]]
+~~
+     ♡     ♡
+   ♡   ♡ ♡   ♡
+  ♡  ( •ᴗ• )  ♡
+ ♡   ( ∪ ∪ )   ♡
+     ♡     ♡
+[[ハートにかこまれて|heart bubble|被爱心包围]]
+~~
+  _________
+ |\       /|
+ | \  ♡  / |
+ |  `---'  |
+ |_________|
+[[ラブレター|love letter|情书]]
 @art 日常
 　☁︎ ☁︎ ☁︎
 　 ⸝ ⸝ ⸝ ⸝
@@ -1436,6 +1662,25 @@ Merry Christmas ⋆
 　 ✧ ⋆ ✧
 　(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧
 [[あけおめ|happy new year|新年快乐]] ₊˚⊹
+~~
+     ★
+    /_\
+   /_o_\
+  /_o_o_\
+ /_o_o_o_\
+    [_]
+[[クリスマスツリー|little tree|小圣诞树]]
+~~
+    ( •ᴗ• )
+ _|  ⊃[♡]⊂  |_
+ |___________|
+[[プレゼントだよ|a gift for you|给你的礼物]]
+~~
+   i   i   i
+  _|___|___|_
+ |  ♡  ♡  ♡  |
+ |___________|
+[[おたんじょうびケーキ|birthday cake|生日蛋糕]]
 @txt 装饰字
 ‧₊˚✩ {} ✩˚₊‧
 ꒰ა {} ໒꒱
@@ -12511,6 +12756,7 @@ fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():nul
 const k='fuwa.rl.'+v.b;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}
 location.replace(location.pathname+'?v='+v.b+location.hash)}).catch(()=>{})})();
 window.__fuwa={items,st,draw,text};
+$('#grid').addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
 }
 </script>
 </body>
