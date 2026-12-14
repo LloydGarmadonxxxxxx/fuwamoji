@@ -484,11 +484,17 @@ background:radial-gradient(120% 70% at 12% -12%,rgba(255,255,255,.85),rgba(255,2
 .meng.end{animation:fwfloat 7s ease-in-out infinite}
 @keyframes fwfloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
 html{scrollbar-color:#f2a9c6 transparent}
+/* Meng signature band: fully visible */
+.mband{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2.4vw,30px);max-width:1180px;margin:clamp(6px,1.6vw,18px) auto clamp(-14px,-1vw,-4px);padding:0 16px;position:relative;z-index:1;pointer-events:none}
+.mband .ml{flex:1;max-width:280px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,#f3aac8 70%,#e9879f);position:relative}
+.mband .ml.r{transform:scaleX(-1)}
+.mband .ml::after{content:"✦";position:absolute;right:-4px;top:50%;transform:translateY(-52%);font-size:13px;line-height:1;color:#ec8fb5;text-shadow:0 0 10px rgba(240,139,181,.6)}
+.meng.mk{display:block;flex:none;font-size:clamp(78px,11vw,150px);padding:.24em .32em .3em;margin:-.14em -.2em -.2em;background:linear-gradient(100deg,#c24c82 0%,#e0729f 26%,#fbd0e1 44%,#e0729f 60%,#c24c82 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;animation:fwsheen 10s ease-in-out infinite;filter:drop-shadow(0 2px 0 rgba(255,255,255,.95)) drop-shadow(0 12px 26px rgba(224,127,171,.32))}
+@media(max-width:760px){.mband .ml{max-width:70px}}
 </style>
 </head>
 <body>
 <header class="hero">
- <div class="meng bg" aria-hidden="true">𝓜𝓮𝓷𝓰</div>
  <div class="spk" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i></div>
  <div class="hin">
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ja" aria-pressed="true">日本語</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="zh" aria-pressed="false">中文</button></div>
@@ -512,6 +518,8 @@ html{scrollbar-color:#f2a9c6 transparent}
   </section>
  </div>
 </header>
+
+<div class="mband" aria-hidden="true"><span class="ml"></span><span class="meng mk">𝓜𝓮𝓷𝓰</span><span class="ml r"></span></div>
 
 <main>
  <section class="panel" id="panel" data-ia="panelAria">
