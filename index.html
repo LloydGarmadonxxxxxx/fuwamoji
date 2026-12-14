@@ -506,6 +506,11 @@ html{scrollbar-color:#f2a9c6 transparent}
 .stat+.stat::before{display:inline!important}
 /* Light polish */
 .hero .lead{word-break:auto-phrase;text-wrap:pretty}
+/* Animated video background (Lloyd's own clip) */
+body{background:transparent!important}
+.bgv{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;object-fit:cover;object-position:center 30%;z-index:-2;pointer-events:none;background:#f4f1f2 url(bg/poster.jpg) center 30%/cover no-repeat}
+body::before{background:linear-gradient(180deg,rgba(255,250,252,.52) 0%,rgba(255,246,250,.6) 45%,rgba(255,248,251,.72) 100%)!important;z-index:-1!important}
+@media(prefers-reduced-motion:reduce){.bgv{display:none}html{background:#f4f1f2 url(bg/poster.jpg) center 30%/cover fixed no-repeat}}
 /* Meng signature band: fully visible */
 .mband{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2.4vw,30px);max-width:1180px;margin:clamp(6px,1.6vw,18px) auto clamp(-14px,-1vw,-4px);padding:0 16px;position:relative;z-index:1;pointer-events:none}
 .mband .ml{flex:1;max-width:280px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,#f3aac8 70%,#e9879f);position:relative}
@@ -516,6 +521,8 @@ html{scrollbar-color:#f2a9c6 transparent}
 </style>
 </head>
 <body>
+<video class="bgv" src="bg/bg.mp4" poster="bg/poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+<script>(function(){var v=document.querySelector(".bgv");if(!v)return;var r=matchMedia("(prefers-reduced-motion: reduce)");function s(){if(r.matches||document.hidden){v.pause()}else{var p=v.play();p&&p.catch(function(){})}}r.addEventListener&&r.addEventListener("change",s);document.addEventListener("visibilitychange",s);s()})();</script>
 <header class="hero">
  <div class="spk" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i></div>
  <div class="hin">
