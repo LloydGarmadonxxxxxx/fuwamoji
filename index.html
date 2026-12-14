@@ -1274,7 +1274,7 @@ const I={
 ja:{eye:'ふわもじ ୨୧ ゆるかわ顔文字',lead:'かわいい顔文字と小さな飾りが集まった素材屋さん。カードをタップするとコピーできて、気に入ったものは ♡ で保存できます。',
  stTotal:'素材 {n} 個',stFav:'お気に入り {n}',stHist:'コピー {n}',featAria:'今日の顔文字',featH:'今日のいっぴき ⋆˚✿',featNext:'チェンジ',featCopy:'これをコピー',
  panelAria:'絞り込み',qPh:'さがす：ねこ、ハート、おやすみ、ほし…',wordLbl:'飾り文字',wordPh:'好きな言葉を入力',typesLbl:'種類',tagsLbl:'テーマ',
- segAll:'すべて',segFav:'♡ お気に入り',segHist:'コピー履歴',segMine:'＋ マイ',count:'{n} 個',
+ segAll:'すべて',segFav:'♡ お気に入り',segHist:'コピー履歴',segMine:'＋ マイ',count:'{n} 個',count1:'{n} 個',
  hAll:'タップでコピー',hHist:'最近コピーした順',hMine:'あなたが追加したもの',clear:'履歴を消す',sortLbl:'並び順',
  sRec:'おすすめ順',sRand:'シャッフル',sShort:'短い順',sLong:'長い順',foot:'お気に入りとコピー履歴は、あなたのブラウザの中だけに保存されます',fab:'さがす',
  word:'今日もいい日',copyAria:'コピー：',ok:'コピーしたよ ✓',delAria:'削除',favAria:'お気に入り',
@@ -1285,7 +1285,7 @@ ja:{eye:'ふわもじ ୨୧ ゆるかわ顔文字',lead:'かわいい顔文字�
 en:{eye:'ふわもじ ୨୧ soft & fluffy kaomoji',lead:'A little shop of cute kaomoji and tiny decorations. Tap a card to copy it, and tap ♡ to save your favorites.',
  stTotal:'{n} items',stFav:'{n} saved',stHist:'{n} copied',featAria:'Today’s kaomoji',featH:'Today’s pick ⋆˚✿',featNext:'Another',featCopy:'Copy this',
  panelAria:'Filters',qPh:'Search: cat, heart, good night, star…',wordLbl:'Your word',wordPh:'Type your word',typesLbl:'Kind',tagsLbl:'Theme',
- segAll:'All',segFav:'♡ Saved',segHist:'History',segMine:'＋ Mine',count:'{n} items',
+ segAll:'All',segFav:'♡ Saved',segHist:'History',segMine:'＋ Mine',count:'{n} items',count1:'{n} item',
  hAll:'tap a card to copy',hHist:'most recent first',hMine:'added by you',clear:'Clear history',sortLbl:'Sort',
  sRec:'Recommended',sRand:'Shuffle',sShort:'Shortest first',sLong:'Longest first',foot:'Favorites and copy history are saved only in your own browser',fab:'Search',
  word:'have a nice day',copyAria:'Copy: ',ok:'Copied ✓',delAria:'Delete',favAria:'Save',
@@ -1362,7 +1362,7 @@ const adder=()=>`<div class="adder"><p>${esc(tr('addP'))}</p><textarea id="addTx
 const num=(k,n)=>esc(tr(k)).replace('{n}',`<b>${n}</b>`);
 function drawGrid(){
  const a=list();
- $('#count').innerHTML=num('count',a.length).replace(/<\/?b>/g,'');
+ $('#count').innerHTML=num(a.length===1?'count1':'count',a.length).replace(/<\/?b>/g,'');
  $('#hint').textContent=tr(st.view==='hist'?'hHist':st.view==='mine'?'hMine':'hAll');
  const pre=st.view==='mine'?adder():'';
  const keep=$('#addTx')?$('#addTx').value:'';
