@@ -120,6 +120,11 @@ transition:transform .5s var(--spring),background .25s,border-color .25s,box-sha
 .card.done .ok{opacity:1;transform:none}
 .adder{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;background:var(--card);border:1px dashed var(--onl);border-radius:22px;padding:14px}
 .adder p{grid-column:1/-1;margin:0;font-size:14px;color:var(--mut)}
+.imp{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:12px;margin-top:4px;border-top:1px dashed var(--line)}
+.imp p{flex:1 1 100%;margin:0;font-size:14px;color:var(--mut)}
+.imp .gb{min-height:40px;padding:6px 16px;font-size:14px}
+.impn{font-size:13px;color:var(--mut);font-weight:600}
+.mk{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;margin-right:6px;border-radius:999px;background:var(--on);color:var(--oni)}
 textarea{width:100%;font:16px/1.45 var(--km);color:inherit;min-height:84px;resize:vertical;border-radius:14px;border:1px solid var(--line);background:light-dark(#f6f4f8,#18161d);padding:10px 14px;outline:none;transition:box-shadow .25s,border-color .25s}
 textarea:focus{border-color:var(--hovl);background:var(--card);box-shadow:0 0 0 4px light-dark(rgba(181,204,235,.45),rgba(106,134,187,.35))}
 .del{font-size:18px;font-weight:500;color:var(--mut)}
@@ -321,6 +326,7 @@ footer b{font-weight:800}
 <footer><b>Fuwamoji</b> · made by Kɪɴɢ ୨୧<br><span data-i="foot"></span></footer>
 
 <button class="gb pri fab" id="fab" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg><span data-i="fab"></span></button>
+<input type="file" id="impFile" accept=".txt,text/plain" tabindex="-1" aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0">
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="text/plain" id="data">
@@ -330,7 +336,7 @@ footer b{font-weight:800}
 ⋆｡°✩
 ✩°｡⋆
 ˚₊‧✦‧₊˚
-⊹ ࣪ ˖
+⊹ ‧ ˖
 ✦ ⋆ ✧
 ⋆⭒˚｡⋆
 ☆彡
@@ -930,10 +936,10 @@ o(*≧▽≦)ツ
 　　 ⊥　⊥
 [[よふかしふくろう|night owl|夜猫子猫头鹰]]
 ~~
-　　　 ＿＿＿
-　　 ／ ✿✿✿ ＼
-　(•ᴗ•) ＿＿＿ ノ
-　　 ∪　　　∪
+　　　 ＿＿＿＿
+　　 ／ ✿ ✿ ✿ ＼
+(•ᴗ•)＿＿＿＿＿ノ
+　　　∪　　　∪
 [[のんびりかめ|slow turtle|慢吞吞小乌龟]]
 ~~
 　　 ＿＿
@@ -954,7 +960,7 @@ o(*≧▽≦)ツ
 　 (＿＿＿＿＿＿)
 [[かたつむりのおさんぽ|snail stroll|蜗牛散步]]
 ~~
-　　 ∩∩
+　　　∩∩
 　 (　ᵔ ᴗ ᵔ)
 　　 |　|
 　　 |　|
@@ -963,9 +969,9 @@ o(*≧▽≦)ツ
 [[アルパカ|alpaca|羊驼]]
 ~~
 　 ⌒　　　　 ⌒
-　 (　˶•ᴗ•˶　)
-　 (　 ⊂⊃　 )
-　 ●　　　　 ●
+　 (　˶•ᴥ•˶　)
+　 (　●　 ●　)
+　 　∪　　∪
 [[もーもーうし|moo cow|哞哞小牛]]
 ~~
 　 ＿＿＿＿＿＿
@@ -1044,8 +1050,9 @@ o(*≧▽≦)ツ
 　　 し―J
 [[しばいぬ|shiba|小柴犬]]
 ~~
-　 ＿＿＿＿＿
-　(　ᵔ ᴗ ᵔ　)
+　　 ＿＿＿
+　 (　ᵔ ᴗ ᵔ　)
+　(　　　　　)
 　 ￣￣￣￣￣
 [[ぷるぷるプリン|wobbly pudding|Q弹布丁]]
 ~~
@@ -1061,9 +1068,9 @@ o(*≧▽≦)ツ
 　　 ｜
 [[さんしょくだんご|dango friends|三色团子]]
 ~~
-　　 △
-　 (•ᴗ•)
-　 ▇▇▇
+　　 ／＼
+　 ／•ᴗ•＼
+　(＿▇▇＿)
 [[おにぎりくん|onigiri buddy|饭团君]]
 ~~
 　　 ⋆✿⋆
@@ -1191,7 +1198,7 @@ o(*≧▽≦)ツ
 　　☾　　　 ⋆
 　⋆　　✧　　 ˚
 　　 ˚　⋆　 ☆
-~~
+@art 日常
 ⋆　 ᐢ ᐢ　　 ✦
 　（˶ᵔ ᵕ ᵔ˶）
 　　 ⸝⸝ ⸝⸝
@@ -1269,7 +1276,7 @@ Merry Christmas ⋆
 ⸜ {} ⸝
 ❝ {} ❞
 ⋆ ☾ {} ☽ ⋆
-⊹ ࣪ ˖ {} ˖ ࣪ ⊹
+⊹ ‧ ˖ {} ˖ ‧ ⊹
 ╰┈➤ {}
 ✉︎ {} ⌯⌲
 彡☆ {} ☆彡
@@ -1766,7 +1773,7 @@ U^ェ^U
 　 ￣￣￣
 (ᴗ_ ᴗ。) [[おしごとおわり|off work|下班啦]]
 
-~~
+@art 节日
 　 ⋆ ˚ 🎈
 　 ٩(ˊᗜˋ*)و
 　 HAPPY BIRTHDAY .ᐟ
@@ -1875,7 +1882,8 @@ ja:{eye:'ふわもじ ୨୧ ゆるかわ顔文字',lead:'かわいい顔文字�
  eAll:'見つかりませんでした。ほかの言葉でさがしてみてね',eFav:'まだお気に入りがありません。カード右上の ♡ をタップしてね',eHist:'まだコピーしていません。好きなカードをタップしてみてね',eMine:'ほかで見つけた顔文字を上に貼りつけると、ここに保存できます',
  addP:'ほかで見つけた顔文字を貼りつけてね。このデバイスのブラウザにだけ保存されます ⋆',addPh:'ここに貼りつけ…',addAria:'追加する顔文字',addBtn:'＋ 追加',
  yay:['コピーしたよ ♡','コピー完了 (๑•̀ㅂ•́)و✧','どうぞ使ってね ꒰ᐢ. .ᐢ꒱','コピーできた ₊˚⊹','やったー、コピー ٩(ˊᗜˋ*)و'],
- fail:'コピーできませんでした。長押しで手動コピーしてね (｡•́︿•̀｡)',cleared:'履歴を消したよ ✓',pasteFirst:'まず何か貼りつけてね ( ˙-˙ )',dup:'これはもう追加してあるよ',added:'追加したよ ♡',deleted:'削除しました',favOn:'お気に入りに追加 ♡',favOff:'お気に入りから外しました'},
+ fail:'コピーできませんでした。長押しで手動コピーしてね (｡•́︿•̀｡)',cleared:'履歴を消したよ ✓',pasteFirst:'まず何か貼りつけてね ( ˙-˙ )',dup:'これはもう追加してあるよ',added:'追加したよ ♡',deleted:'削除しました',favOn:'お気に入りに追加 ♡',favOff:'お気に入りから外しました',
+ impP:'.txt ファイルからまとめて取り込むこともできます。このブラウザの中だけに保存され、どこにもアップロードされません ⋆',impBtn:'ファイルを読み込む',impClr:'取り込みを消す',impN:'取り込み済み {n} 個',impDone:'{n} 個取り込んだよ ♡',impNone:'新しく取り込めるものはなかったよ',impBad:'読み込めませんでした。テキストファイルを選んでね',impBig:'大きすぎて保存しきれませんでした。いまだけ表示しています',impClrQ:'取り込んだ素材をぜんぶ消しますか？',impCleared:'取り込みを消したよ',impMk:'マイ取り込み'},
 en:{eye:'ふわもじ ୨୧ soft & fluffy kaomoji',lead:'A little shop of cute kaomoji and tiny decorations. Tap a card to copy it, and tap ♡ to save your favorites.',
  stTotal:'{n} items',stFav:'{n} saved',stHist:'{n} copied',featAria:'Today’s kaomoji',featH:'Today’s pick ⋆˚✿',featNext:'Another',featCopy:'Copy this',
  panelAria:'Filters',qPh:'Search: cat, heart, good night, star…',wordLbl:'Your word',wordPh:'Type your word',typesLbl:'Kind',tagsLbl:'Theme',
@@ -1886,7 +1894,8 @@ en:{eye:'ふわもじ ୨୧ soft & fluffy kaomoji',lead:'A little shop of cute 
  eAll:'Nothing found. Try another word',eFav:'Nothing saved yet. Tap the ♡ on any card',eHist:'Nothing copied yet. Tap any card to try',eMine:'Paste a kaomoji you found elsewhere above to keep it here',
  addP:'Paste a kaomoji you found elsewhere. It’s saved only in this device’s browser ⋆',addPh:'Paste here…',addAria:'Kaomoji to add',addBtn:'＋ Add',
  yay:['Copied ♡','Copied (๑•̀ㅂ•́)و✧','All yours ꒰ᐢ. .ᐢ꒱','Copied ₊˚⊹','Yay, copied ٩(ˊᗜˋ*)و'],
- fail:'Couldn’t copy. Long-press the text to copy it (｡•́︿•̀｡)',cleared:'History cleared ✓',pasteFirst:'Paste something first ( ˙-˙ )',dup:'Already added',added:'Added ♡',deleted:'Deleted',favOn:'Saved ♡',favOff:'Removed from saved'},
+ fail:'Couldn’t copy. Long-press the text to copy it (｡•́︿•̀｡)',cleared:'History cleared ✓',pasteFirst:'Paste something first ( ˙-˙ )',dup:'Already added',added:'Added ♡',deleted:'Deleted',favOn:'Saved ♡',favOff:'Removed from saved',
+ impP:'You can also bring in a whole .txt file at once. It stays only in this browser and is never uploaded ⋆',impBtn:'Import file',impClr:'Clear import',impN:'{n} imported',impDone:'Imported {n} ♡',impNone:'Nothing new to import',impBad:'Couldn’t read that. Pick a text file',impBig:'Too big to keep. It shows for this visit only',impClrQ:'Remove everything you imported?',impCleared:'Import cleared',impMk:'my import'},
 zh:{eye:'ふわもじ ୨୧ 软乎乎的颜文字',lead:'可爱颜文字和小装饰的素材小铺。点卡片就能复制，喜欢的点 ♡ 收藏起来。',
  stTotal:'素材 {n} 个',stFav:'已收藏 {n}',stHist:'复制过 {n}',featAria:'今日颜文字',featH:'今日份的一只 ⋆˚✿',featNext:'换一只',featCopy:'复制这只',
  panelAria:'筛选',qPh:'搜一搜：猫猫、爱心、晚安、星星…',wordLbl:'装饰字',wordPh:'输入你想要的字',typesLbl:'种类',tagsLbl:'主题',
@@ -1897,7 +1906,8 @@ zh:{eye:'ふわもじ ୨୧ 软乎乎的颜文字',lead:'可爱颜文字和小�
  eAll:'没找到，换个词试试',eFav:'还没有收藏，点卡片右上角的 ♡ 吧',eHist:'还没复制过，点一张喜欢的卡片试试',eMine:'把别处看到的颜文字贴到上面，就能存在这里',
  addP:'把别处看到的颜文字贴进来，只存在这台设备的浏览器里 ⋆',addPh:'贴在这里…',addAria:'要添加的颜文字',addBtn:'＋ 添加',
  yay:['复制好啦 ♡','复制成功 (๑•̀ㅂ•́)و✧','拿去用吧 ꒰ᐢ. .ᐢ꒱','复制到啦 ₊˚⊹','耶，复制好了 ٩(ˊᗜˋ*)و'],
- fail:'复制失败了，长按文字手动复制吧 (｡•́︿•̀｡)',cleared:'记录清空啦 ✓',pasteFirst:'先贴点什么进来吧 ( ˙-˙ )',dup:'这个已经加过啦',added:'加好啦 ♡',deleted:'删掉了',favOn:'收藏好啦 ♡',favOff:'取消收藏了'}};
+ fail:'复制失败了，长按文字手动复制吧 (｡•́︿•̀｡)',cleared:'记录清空啦 ✓',pasteFirst:'先贴点什么进来吧 ( ˙-˙ )',dup:'这个已经加过啦',added:'加好啦 ♡',deleted:'删掉了',favOn:'收藏好啦 ♡',favOff:'取消收藏了',
+ impP:'也可以一次导入整个 .txt 文件，只存在这个浏览器里，不会上传到任何地方 ⋆',impBtn:'导入文件',impClr:'清除导入',impN:'已导入 {n} 个',impDone:'导入了 {n} 个 ♡',impNone:'没有可以新导入的',impBad:'读不了这个文件，请选文本文件',impBig:'太大存不下，只在这次打开时显示',impClrQ:'要清除你导入的全部素材吗？',impCleared:'导入已清除',impMk:'我导入的'}};
 const TYPEL={all:['すべて','All','全部'],short:['ミニ飾り','Mini','短装饰'],long:['ロング飾り','Long','长装饰'],kao:['顔文字','Kaomoji','颜文字'],art:['AA','Art','多行图'],txt:['文字飾り','Text deco','文字装饰'],mine:['マイ','Mine','我收的']};
 const TAGL={'大只萌物':['おおきいこ','Big cuties','大只萌物'],'星星':['ほし','Stars','星星'],'爱心':['ハート','Hearts','爱心'],'花花':['おはな','Flowers','花花'],'天气':['てんき','Weather','天气'],'音乐':['おんがく','Music','音乐'],'小物件':['こもの','Bits','小物件'],
  '分割线':['ライン','Dividers','分割线'],'星空':['よぞら','Night sky','星空'],'开心':['うれしい','Happy','开心'],'害羞':['てれる','Shy','害羞'],'哭哭':['かなしい','Sad','哭哭'],'生气':['おこる','Angry','生气'],
@@ -1926,6 +1936,29 @@ const hash=s=>{let h=5381;for(const c of s)h=(Math.imul(h,33)+c.codePointAt(0))>
  flush();
 }
 
+/* my import: a .txt file the user picks, kept only in this browser */
+const IMPK={kao:'imp-kao',short:'imp-short',long:'imp-long',art:'imp-art',txt:'imp-txt'};
+Object.assign(TAGL,{'imp-kao':['取り込み：顔文字','Import: kaomoji','导入：颜文字'],'imp-short':['取り込み：短い装飾','Import: short deco','导入：短装饰'],'imp-long':['取り込み：長い装飾','Import: long deco','导入：长装饰'],'imp-art':['取り込み：複数行','Import: multi-line','导入：多行'],'imp-txt':['取り込み：文字入れ','Import: text templates','导入：文字模板']});
+const seen=new Set(items.map(i=>i.t+'|'+i.s));
+let imp=[];const impIds=new Set();
+function parseImp(src){
+ const out=[];let t=null,multi=false,buf=[];
+ const push=v=>{if(v&&v.length<=4000&&out.length<40000)out.push({t,s:v})};
+ const flush=()=>{if(multi){while(buf.length&&!buf[0].trim())buf.shift();while(buf.length&&!buf[buf.length-1].trim())buf.pop();if(buf.length)push(buf.join('\n'))}buf=[]};
+ for(let line of src.replace(/^﻿/,'').split(/\r?\n/).slice(2)){
+  line=line.replace(/[ \t\r]+$/,'');
+  const h=line.match(/^\s*={3,}\s*(.*?)\s*={3,}\s*$/);
+  if(h){flush();const n=h[1];t=/多行|複数行/.test(n)?'art':/文字模板|文字入れ/.test(n)?'txt':/长装饰|長い装飾/.test(n)?'long':/短装饰|短い装飾/.test(n)?'short':'kao';multi=t==='art'||t==='txt';continue}
+  if(!t)continue;
+  if(/^\s*✂/.test(line)){if(multi)flush();continue}
+  if(multi)buf.push(line);else if(line.trim())push(line.trim());
+ }
+ flush();return out;
+}
+function addImp(list){let n=0;for(const m of list){if(!m||typeof m.s!=='string'||!IMPK[m.t])continue;const k=m.t+'|'+m.s;if(seen.has(k))continue;seen.add(k);
+ const id='i'+hash(k);const it={id,t:m.t,g:IMPK[m.t],s:m.s,ml:m.s.includes('\n'),imp:true};items.push(it);byId[id]=it;impIds.add(id);imp.push({t:m.t,s:m.s});n++}return n}
+const saveImp=()=>{try{localStorage.setItem('fuwa.imp',JSON.stringify(imp));return true}catch(e){return false}};
+addImp(ls.get('fuwa.imp',[]));
 const fav=new Set(ls.get('fuwa.fav',[]).filter(id=>byId[id]));
 let mine=ls.get('fuwa.mine',[]).filter(m=>m&&typeof m.s==='string');
 const mk=m=>({id:m.id,t:'mine',g:'mine',s:m.s,ml:m.s.includes('\n')});
@@ -1935,7 +1968,7 @@ const st={view:'all',type:'all',tag:'all',q:'',sort:'rec',word:ls.get('fuwa.word
 let rnd={};
 const word=()=>st.word.trim()||tr('word');
 const loc=s=>s.replace(/\[\[([^\]]*)\]\]/g,(_,x)=>{const p=x.split('|');return p[li()]??p[0]});
-const text=it=>{if(it.t==='mine')return it.s;const s=loc(it.s);return it.t==='txt'?s.split('{}').join(word()):s};
+const text=it=>{if(it.t==='mine'||it.imp)return it.s;const s=loc(it.s);return it.t==='txt'?s.split('{}').join(word()):s};
 const len=s=>[...s].length;
 const wide=it=>it.ml||len(text(it))>(it.t==='long'||it.t==='txt'?10:12);
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" stroke-linejoin="round"/></svg>';
@@ -1961,9 +1994,9 @@ function list(){
  else if(st.sort==='long')a.sort((x,y)=>len(text(y))-len(text(x)));
  return a;
 }
-const card=i=>`<div class="card t-${i.t}${i.g==='大只萌物'?' big':''}${wide(i)?' w':''}${i.ml?' ml':''}" data-id="${i.id}" tabindex="0" role="button" aria-label="${esc(tr('copyAria')+tn(i.t)+' · '+gn(i.g))}"><span class="ok">${esc(tr('ok'))}</span><pre>${esc(text(i))}</pre>${i.t==='mine'?`<button type="button" class="gb heart del" data-del="${i.id}" aria-label="${esc(tr('delAria'))}">×</button>`:`<button type="button" class="gb heart${fav.has(i.id)?' on':''}" data-fav="${i.id}" aria-label="${esc(tr('favAria'))}" aria-pressed="${fav.has(i.id)}">${HEART}</button>`}<span class="lab">${esc(tn(i.t))} · ${esc(gn(i.g))}</span></div>`;
+const card=i=>`<div class="card t-${i.t}${i.g==='大只萌物'?' big':''}${wide(i)?' w':''}${i.ml?' ml':''}" data-id="${i.id}" tabindex="0" role="button" aria-label="${esc(tr('copyAria')+tn(i.t)+' · '+gn(i.g))}"><span class="ok">${esc(tr('ok'))}</span><pre>${esc(text(i))}</pre>${i.t==='mine'?`<button type="button" class="gb heart del" data-del="${i.id}" aria-label="${esc(tr('delAria'))}">×</button>`:`<button type="button" class="gb heart${fav.has(i.id)?' on':''}" data-fav="${i.id}" aria-label="${esc(tr('favAria'))}" aria-pressed="${fav.has(i.id)}">${HEART}</button>`}<span class="lab">${i.imp?`<span class="mk">${esc(tr('impMk'))}</span>`:''}${esc(tn(i.t))} · ${esc(gn(i.g))}</span></div>`;
 const EMPTY={all:['(｡•́︿•̀｡)','eAll'],fav:['ʕ•ᴥ•ʔ ♡','eFav'],hist:['( ˘ω˘ )','eHist'],mine:['꒰ᐢ. .ᐢ꒱','eMine']};
-const adder=()=>`<div class="adder"><p>${esc(tr('addP'))}</p><textarea id="addTx" placeholder="${esc(tr('addPh'))}" aria-label="${esc(tr('addAria'))}"></textarea><button type="button" class="gb pri" id="addBtn">${esc(tr('addBtn'))}</button></div>`;
+const adder=()=>`<div class="adder"><p>${esc(tr('addP'))}</p><textarea id="addTx" placeholder="${esc(tr('addPh'))}" aria-label="${esc(tr('addAria'))}"></textarea><button type="button" class="gb pri" id="addBtn">${esc(tr('addBtn'))}</button><div class="imp"><p>${esc(tr('impP'))}</p><button type="button" class="gb" id="impBtn">${esc(tr('impBtn'))}</button>${impIds.size?`<button type="button" class="gb" id="impClr">${esc(tr('impClr'))}</button><span class="impn">${esc(tr('impN')).replace('{n}',impIds.size)}</span>`:''}</div></div>`;
 const num=(k,n)=>esc(tr(k)).replace('{n}',`<b>${n}</b>`);
 function drawGrid(){
  const a=list();
@@ -1986,7 +2019,7 @@ function seg(){
  pill.style.width=b.offsetWidth+'px';pill.style.transform=`translateX(${b.offsetLeft-4}px)`;
 }
 const now=new Date();
-const arts=items.filter(i=>i.t==='art');
+const arts=items.filter(i=>i.t==='art'&&!i.imp);
 let fi=Math.floor((now-new Date(2026,0,1))/864e5)%arts.length;if(fi<0)fi+=arts.length;
 const drawFeat=()=>{$('#feat pre').textContent=text(arts[fi])};
 function applyLang(){
@@ -2032,6 +2065,11 @@ $('#grid').addEventListener('click',e=>{
   if(mine.some(m=>m.s===v)){toast(tr('dup'));return}
   const m={id:'u'+Date.now().toString(36),s:v,at:Date.now()};mine.unshift(m);byId[m.id]=mk(m);ls.set('fuwa.mine',mine);
   $('#addTx').value='';drawGrid();counts();toast(tr('added'));return}
+ if(e.target.closest('#impBtn')){$('#impFile').click();return}
+ if(e.target.closest('#impClr')){if(!confirm(tr('impClrQ')))return;
+  for(let k=items.length-1;k>=0;k--)if(items[k].imp){seen.delete(items[k].t+'|'+items[k].s);delete byId[items[k].id];items.splice(k,1)}
+  impIds.forEach(id=>fav.delete(id));hist=hist.filter(id=>!impIds.has(id));impIds.clear();imp=[];
+  try{localStorage.removeItem('fuwa.imp')}catch(_){}ls.set('fuwa.fav',[...fav]);ls.set('fuwa.hist',hist);draw();toast(tr('impCleared'));return}
  if(e.target.closest('#addTx'))return;
  const d=e.target.closest('[data-del]');
  if(d){e.stopPropagation();mine=mine.filter(m=>m.id!==d.dataset.del);ls.set('fuwa.mine',mine);hist=hist.filter(x=>x!==d.dataset.del);ls.set('fuwa.hist',hist);drawGrid();counts();toast(tr('deleted'));return}
@@ -2043,6 +2081,11 @@ $('#grid').addEventListener('click',e=>{
 });
 $('#grid').addEventListener('keydown',e=>{if(e.target.id==='addTx'&&e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();$('#addBtn').click();return}if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card')){e.preventDefault();doCopy(byId[e.target.dataset.id],e.target)}});
 
+$('#impFile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ let src='';try{if(f.size>20e6)throw 0;src=await f.text()}catch(_){toast(tr('impBad'));return}
+ const n=addImp(parseImp(src));
+ if(!n){toast(tr('impNone'));return}
+ const kept=saveImp();draw();toast(kept?tr('impDone').replace('{n}',n):tr('impBig'))});
 $('#featNext').addEventListener('click',()=>{let n=fi;while(arts.length>1&&n===fi)n=Math.floor(Math.random()*arts.length);fi=n;drawFeat()});
 $('#featCopy').addEventListener('click',()=>doCopy(arts[fi],null));
 
